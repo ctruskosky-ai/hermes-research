@@ -1,0 +1,174 @@
+{
+ "tempo_bpm": 90.0,
+ "time_signature": "4/4",
+ "beats": 16,
+ "sr": 44100,
+ "bars": 4,
+ "notes": [
+  {
+   "id": 1,
+   "pitch": 72,
+   "audible_onset": 0.0,
+   "steady_onset": 0.0,
+   "offset": 0.62,
+   "dur": 0.62,
+   "vel": 90,
+   "voice": "lead",
+   "slide": false
+  },
+  {
+   "id": 2,
+   "pitch": 75,
+   "audible_onset": 0.68,
+   "steady_onset": 0.68,
+   "offset": 1.1,
+   "dur": 0.42,
+   "vel": 95,
+   "voice": "lead",
+   "slide": false
+  },
+  {
+   "id": 3,
+   "pitch": 77,
+   "audible_onset": 1.1,
+   "steady_onset": 1.34,
+   "offset": 1.94,
+   "dur": 0.84,
+   "vel": 86,
+   "voice": "lead",
+   "slide": true
+  },
+  {
+   "id": 4,
+   "pitch": 79,
+   "audible_onset": 2.01,
+   "steady_onset": 2.01,
+   "offset": 3.29,
+   "dur": 1.28,
+   "vel": 92,
+   "voice": "lead",
+   "slide": false
+  },
+  {
+   "id": 5,
+   "pitch": 75,
+   "audible_onset": 3.36,
+   "steady_onset": 3.36,
+   "offset": 3.96,
+   "dur": 0.6,
+   "vel": 84,
+   "voice": "lead",
+   "slide": false
+  },
+  {
+   "id": 6,
+   "pitch": 72,
+   "audible_onset": 4.02,
+   "steady_onset": 4.02,
+   "offset": 4.96,
+   "dur": 0.94,
+   "vel": 88,
+   "voice": "lead",
+   "slide": false
+  },
+  {
+   "id": 7,
+   "pitch": 70,
+   "audible_onset": 5.0,
+   "steady_onset": 5.0,
+   "offset": 5.6,
+   "dur": 0.6,
+   "vel": 78,
+   "voice": "lead",
+   "slide": false
+  },
+  {
+   "id": 8,
+   "pitch": 67,
+   "audible_onset": 5.7,
+   "steady_onset": 5.7,
+   "offset": 6.9,
+   "dur": 1.2,
+   "vel": 82,
+   "voice": "lead",
+   "slide": false
+  },
+  {
+   "id": 9,
+   "pitch": 72,
+   "audible_onset": 7.0,
+   "steady_onset": 7.0,
+   "offset": 7.58,
+   "dur": 0.58,
+   "vel": 90,
+   "voice": "lead",
+   "slide": false
+  },
+  {
+   "id": 10,
+   "pitch": 74,
+   "audible_onset": 7.45,
+   "steady_onset": 7.67,
+   "offset": 8.22,
+   "dur": 0.77,
+   "vel": 85,
+   "voice": "lead",
+   "slide": true
+  },
+  {
+   "id": 11,
+   "pitch": 75,
+   "audible_onset": 8.34,
+   "steady_onset": 8.34,
+   "offset": 10.64,
+   "dur": 2.3,
+   "vel": 93,
+   "voice": "lead",
+   "slide": false
+  },
+  {
+   "id": 12,
+   "pitch": 48,
+   "audible_onset": 4.02,
+   "steady_onset": 4.02,
+   "offset": 4.97,
+   "dur": 0.95,
+   "vel": 65,
+   "voice": "bass",
+   "slide": false
+  },
+  {
+   "id": 13,
+   "pitch": 48,
+   "audible_onset": 7.0,
+   "steady_onset": 7.0,
+   "offset": 10.66,
+   "dur": 3.66,
+   "vel": 70,
+   "voice": "bass",
+   "slide": false
+  }
+ ],
+ "glides": [
+  {
+   "id": 3,
+   "from_pitch": 75,
+   "to_pitch": 77,
+   "start": 1.1,
+   "end": 1.34,
+   "overlaps_held": []
+  },
+  {
+   "id": 10,
+   "from_pitch": 72,
+   "to_pitch": 74,
+   "start": 7.45,
+   "end": 7.67,
+   "overlaps_held": [
+    9,
+    13
+   ]
+  }
+ ],
+ "duration_s": 11.2
+}

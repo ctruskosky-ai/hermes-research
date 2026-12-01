@@ -1,0 +1,134 @@
+{
+ "channel_decomposition": {
+  "hue": {
+   "per_shot": {
+    "A_S1": 0.409,
+    "A_S2": 0.0197,
+    "A_S3": 0.0076,
+    "B_S1": 0.0112,
+    "B_S2": 0.0117,
+    "B_S3": 0.0148,
+    "C_S1": 0.0092,
+    "C_S2": 0.0124,
+    "C_S3": 0.0167
+   },
+   "spearman_rho_vs_face_score": -0.1069,
+   "arm_means": {
+    "A": 0.1454,
+    "B": 0.0126,
+    "C": 0.0128
+   },
+   "arm_order_C_lt_B_lt_A": false
+  },
+  "sat": {
+   "per_shot": {
+    "A_S1": 0.3688,
+    "A_S2": 0.4743,
+    "A_S3": 0.4209,
+    "B_S1": 0.2346,
+    "B_S2": 0.2964,
+    "B_S3": 0.2888,
+    "C_S1": 0.1411,
+    "C_S2": 0.1254,
+    "C_S3": 0.1492
+   },
+   "spearman_rho_vs_face_score": -0.7216,
+   "arm_means": {
+    "A": 0.4213,
+    "B": 0.2733,
+    "C": 0.1386
+   },
+   "arm_order_C_lt_B_lt_A": true
+  },
+  "val": {
+   "per_shot": {
+    "A_S1": 0.4865,
+    "A_S2": 0.225,
+    "A_S3": 0.0551,
+    "B_S1": 0.0691,
+    "B_S2": 0.0617,
+    "B_S3": 0.0631,
+    "C_S1": 0.0244,
+    "C_S2": 0.0392,
+    "C_S3": 0.0473
+   },
+   "spearman_rho_vs_face_score": -0.7661,
+   "arm_means": {
+    "A": 0.2555,
+    "B": 0.0646,
+    "C": 0.037
+   },
+   "arm_order_C_lt_B_lt_A": true
+  }
+ },
+ "hair_stripped": {
+  "hair_frac_dropped": 0.4,
+  "per_shot": {
+   "A_S1": 0.5405,
+   "A_S2": 0.4259,
+   "A_S3": 0.3538,
+   "B_S1": 0.2038,
+   "B_S2": 0.2062,
+   "B_S3": 0.321,
+   "C_S1": 0.2044,
+   "C_S2": 0.2071,
+   "C_S3": 0.1888
+  },
+  "spearman_rho_vs_face_score": -0.6414,
+  "arm_means": {
+   "A": 0.4401,
+   "B": 0.2437,
+   "C": 0.2001
+  },
+  "arm_order_C_lt_B_lt_A": true,
+  "rho_gain_vs_whole_frame": -0.3507
+ },
+ "box_jitter": {
+  "jitter_fraction": 0.1,
+  "variants": {
+   "dilate_10pct": {
+    "per_shot": {
+     "A_S1": 0.6998,
+     "A_S2": 0.5645,
+     "A_S3": 0.4209,
+     "B_S1": 0.2949,
+     "B_S2": 0.3118,
+     "B_S3": 0.3527,
+     "C_S1": 0.1753,
+     "C_S2": 0.177,
+     "C_S3": 0.1791
+    },
+    "spearman_rho_vs_face_score": -0.7661,
+    "arm_means": {
+     "A": 0.5618,
+     "B": 0.3198,
+     "C": 0.1771
+    },
+    "arm_order_C_lt_B_lt_A": true,
+    "rho_gain_vs_whole_frame": -0.4754
+   },
+   "erode_10pct": {
+    "per_shot": {
+     "A_S1": 0.6513,
+     "A_S2": 0.507,
+     "A_S3": 0.4993,
+     "B_S1": 0.3343,
+     "B_S2": 0.3358,
+     "B_S3": 0.4191,
+     "C_S1": 0.2606,
+     "C_S2": 0.2362,
+     "C_S3": 0.2154
+    },
+    "spearman_rho_vs_face_score": -0.7661,
+    "arm_means": {
+     "A": 0.5525,
+     "B": 0.3631,
+     "C": 0.2374
+    },
+    "arm_order_C_lt_B_lt_A": true,
+    "rho_gain_vs_whole_frame": -0.4754
+   }
+  }
+ },
+ "note": "Post-hoc diagnostics, run after the pre-registered result was fixed. They do not alter results.json or the adopted verdict; they characterise what the adopted distance responds to. Hair-stripping and box jitter are hand-set parameters in the same sense as the original boxes."
+}

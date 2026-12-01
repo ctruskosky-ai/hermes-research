@@ -1,0 +1,332 @@
+{
+  "dataset": "VUA All POS official train targets only; not official test or DeepMet",
+  "question": "On the t_54370dae protocol, does removing the punctuation the current feature stream carries change the pooled out-of-fold F1 of the class_weight=\"balanced\" poslemma arm?",
+  "decision_rule_preregistered": "The punctuation ablation is DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (baseline_retained - punct_stripped) excludes 0; otherwise NOT DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping. The barrier ablation is outside this rule: the arm has no context features, so no sentence barrier exists to remove, and it is reported as NOT_APPLICABLE_NO_CONTEXT_FEATURES rather than substituted with an invented arm.",
+  "fold_rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+  "folds": 5,
+  "fold_assignment": {
+    "rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+    "documents": 68,
+    "per_fold_document_counts": [
+      14,
+      14,
+      14,
+      13,
+      13
+    ],
+    "targets_total": 72611,
+    "positives_total": 11044
+  },
+  "premise_audit": {
+    "punctuation": {
+      "feature_scope": "centre token only: exactly three keys per row (C: centre surface, P: CLAWS type, LM: lemma)",
+      "sentence_tokens_in_training_fragments": 181488,
+      "punctuation_only_tokens": 24007,
+      "punctuation_only_token_share": 0.132279,
+      "tokens_mixing_alnum_and_punctuation": 5055,
+      "targets_total": 72611,
+      "target_centres_that_are_punctuation_only": 0,
+      "target_centres_with_punctuation_characters": 955,
+      "target_lemmas_with_punctuation_characters": 1848,
+      "rows_whose_baseline_feature_dict_differs_after_stripping": 1851,
+      "distinct_pos_labels_containing_a_hyphen": 25,
+      "pos_labels_left_unchanged_note": "P: keys are annotation labels (multi-tag types such as AJ0-NN1), not token text, and are untouched",
+      "targets_with_a_punctuation_only_token_within_pm1": 19000
+    },
+    "barrier": {
+      "status": "NOT_APPLICABLE_NO_CONTEXT_FEATURES",
+      "feature_keys_per_row": 3,
+      "neighbour_keys_in_arm": 0,
+      "runner_barrier": "vua-neighbor-window.features_from() limits L*/R* lookups to one sentence token list and emits <BOS>/<EOS> at its edges; the poslemma arm requests no window, so no context feature is built and no sentence or fragment boundary can be crossed or removed.",
+      "sentence_edge_positions_where_sentinels_would_apply": 21788,
+      "targets_with_a_punctuation_only_token_within_pm1": 19000,
+      "note": "Reported explicitly rather than substituted with an invented context arm; the ablation does not exist for this feature set."
+    }
+  },
+  "arms": {
+    "baseline_retained": "Current chain: C: casefolded centre surface, P: CLAWS type, LM: casefolded lemma, punctuation characters kept; class_weight=\"balanced\", positive iff logit > 0.",
+    "punct_stripped": "Same three keys with every non-alphanumeric character removed from the C: surface and LM: lemma keys; P: unchanged; class_weight=\"balanced\", positive iff logit > 0."
+  },
+  "common_protocol": "Identical rows, fold split, casefolded surface tokens, DictVectorizer(sort=True) train-only vocabulary, LogisticRegression (lbfgs, C=1, max_iter=1000, tol=1e-6, random_state=0), class_weight=\"balanced\", single thread, ConvergenceWarning as error; arms differ only in the centre feature dict.",
+  "gates": {
+    "window1_confusion": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "window1_confusion_expected": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "lookup_f1_on_2026_11_23_split": 0.453125,
+    "poslemma_f1_on_2026_11_23_split": 0.41859070464767617,
+    "poslemma_f1_expected": 0.41859070464767617,
+    "fit_split": {
+      "documents": 57,
+      "fragments": 75,
+      "targets": 58702,
+      "positives": 8697
+    },
+    "holdout_split": {
+      "documents": 11,
+      "fragments": 15,
+      "targets": 13909,
+      "positives": 2347
+    },
+    "split_sizes_match_2026_11_23": true,
+    "baseline_pooled_reproduces_t_54370dae": true,
+    "baseline_folds_reproduce_t_54370dae": true,
+    "gate_phase_completed_before_ablation_fits": true
+  },
+  "fold_table": [
+    {
+      "fold": 0,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 11212,
+      "positives": 1695,
+      "training_documents": 54,
+      "training_targets": 61399,
+      "baseline_retained": {
+        "tp": 1284,
+        "fp": 1894,
+        "tn": 7623,
+        "fn": 411,
+        "positive_precision": 0.4040276903713027,
+        "positive_recall": 0.7575221238938054,
+        "positive_f1": 0.5269854299199672
+      },
+      "punct_stripped": {
+        "tp": 1286,
+        "fp": 1895,
+        "tn": 7622,
+        "fn": 409,
+        "positive_precision": 0.40427538509902544,
+        "positive_recall": 0.7587020648967552,
+        "positive_f1": 0.527481542247744
+      },
+      "delta_baseline_minus_stripped": -0.000496112328,
+      "predictions_disagreeing": 3
+    },
+    {
+      "fold": 1,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 13102,
+      "positives": 2174,
+      "training_documents": 54,
+      "training_targets": 59509,
+      "baseline_retained": {
+        "tp": 1625,
+        "fp": 1925,
+        "tn": 9003,
+        "fn": 549,
+        "positive_precision": 0.45774647887323944,
+        "positive_recall": 0.7474701011959521,
+        "positive_f1": 0.5677847658979734
+      },
+      "punct_stripped": {
+        "tp": 1626,
+        "fp": 1926,
+        "tn": 9002,
+        "fn": 548,
+        "positive_precision": 0.4577702702702703,
+        "positive_recall": 0.7479300827966882,
+        "positive_f1": 0.5679357317499126
+      },
+      "delta_baseline_minus_stripped": -0.000150965852,
+      "predictions_disagreeing": 2
+    },
+    {
+      "fold": 2,
+      "documents": 14,
+      "fragments": 16,
+      "targets": 12326,
+      "positives": 2164,
+      "training_documents": 54,
+      "training_targets": 60285,
+      "baseline_retained": {
+        "tp": 1575,
+        "fp": 1501,
+        "tn": 8661,
+        "fn": 589,
+        "positive_precision": 0.5120286085825748,
+        "positive_recall": 0.727818853974122,
+        "positive_f1": 0.601145038167939
+      },
+      "punct_stripped": {
+        "tp": 1578,
+        "fp": 1498,
+        "tn": 8664,
+        "fn": 586,
+        "positive_precision": 0.5130039011703511,
+        "positive_recall": 0.7292051756007394,
+        "positive_f1": 0.6022900763358778
+      },
+      "delta_baseline_minus_stripped": -0.001145038168,
+      "predictions_disagreeing": 8
+    },
+    {
+      "fold": 3,
+      "documents": 13,
+      "fragments": 19,
+      "targets": 22547,
+      "positives": 2555,
+      "training_documents": 55,
+      "training_targets": 50064,
+      "baseline_retained": {
+        "tp": 1824,
+        "fp": 4029,
+        "tn": 15963,
+        "fn": 731,
+        "positive_precision": 0.31163505894413124,
+        "positive_recall": 0.713894324853229,
+        "positive_f1": 0.43387250237868696
+      },
+      "punct_stripped": {
+        "tp": 1827,
+        "fp": 4039,
+        "tn": 15953,
+        "fn": 728,
+        "positive_precision": 0.31145584725536996,
+        "positive_recall": 0.7150684931506849,
+        "positive_f1": 0.4339152119700748
+      },
+      "delta_baseline_minus_stripped": -4.2709591e-05,
+      "predictions_disagreeing": 15
+    },
+    {
+      "fold": 4,
+      "documents": 13,
+      "fragments": 15,
+      "targets": 13424,
+      "positives": 2456,
+      "training_documents": 55,
+      "training_targets": 59187,
+      "baseline_retained": {
+        "tp": 1688,
+        "fp": 1930,
+        "tn": 9038,
+        "fn": 768,
+        "positive_precision": 0.4665561083471531,
+        "positive_recall": 0.6872964169381107,
+        "positive_f1": 0.5558116562397103
+      },
+      "punct_stripped": {
+        "tp": 1688,
+        "fp": 1931,
+        "tn": 9037,
+        "fn": 768,
+        "positive_precision": 0.46642718983144515,
+        "positive_recall": 0.6872964169381107,
+        "positive_f1": 0.5557201646090535
+      },
+      "delta_baseline_minus_stripped": 9.1491631e-05,
+      "predictions_disagreeing": 1
+    }
+  ],
+  "pooled_out_of_fold": {
+    "targets": 72611,
+    "positives": 11044,
+    "baseline_retained": {
+      "tp": 7996,
+      "fp": 11279,
+      "tn": 50288,
+      "fn": 3048,
+      "positive_precision": 0.4148378728923476,
+      "positive_recall": 0.7240130387540746,
+      "positive_f1": 0.527458029618391
+    },
+    "punct_stripped": {
+      "tp": 8005,
+      "fp": 11289,
+      "tn": 50278,
+      "fn": 3039,
+      "positive_precision": 0.4148958225355033,
+      "positive_recall": 0.7248279608837378,
+      "positive_f1": 0.5277210099545125
+    },
+    "delta_baseline_minus_stripped": -0.000262980336
+  },
+  "bootstrap": {
+    "seed": 20261130,
+    "draws": 2000,
+    "unit": "document (68 clusters), percentile 2.5/97.5",
+    "note": "Pooled out-of-fold predictions frozen before resampling; count-based cluster resampler asserted identical to a direct row-concatenating resampler on the first 25 draws.",
+    "iid_per_target_secondary_draws": 1000,
+    "cluster": {
+      "per_arm": {
+        "baseline_retained": [
+          0.450129,
+          0.590609
+        ],
+        "punct_stripped": [
+          0.450315,
+          0.590707
+        ]
+      },
+      "delta": {
+        "baseline_retained-punct_stripped": [
+          -0.000747,
+          0.000129
+        ],
+        "punct_stripped-baseline_retained": [
+          -0.000129,
+          0.000747
+        ]
+      }
+    },
+    "iid": {
+      "baseline_retained": [
+        0.520919,
+        0.534086
+      ],
+      "punct_stripped": [
+        0.521215,
+        0.534392
+      ]
+    }
+  },
+  "effect_diagnostics": {
+    "rows_with_changed_baseline_features": 1851,
+    "predictions_disagreeing_pooled": 29,
+    "folds_with_any_disagreeing_prediction": 5
+  },
+  "decision": {
+    "rule": "The punctuation ablation is DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (baseline_retained - punct_stripped) excludes 0; otherwise NOT DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping. The barrier ablation is outside this rule: the arm has no context features, so no sentence barrier exists to remove, and it is reported as NOT_APPLICABLE_NO_CONTEXT_FEATURES rather than substituted with an invented arm.",
+    "ablation_run": "punctuation (centre surface + lemma keys stripped)",
+    "ablation_not_run": "barrier (status NOT_APPLICABLE_NO_CONTEXT_FEATURES)",
+    "interval_baseline_minus_stripped": [
+      -0.000747,
+      0.000129
+    ],
+    "interval_excludes_zero": false,
+    "pooled_delta_baseline_minus_stripped": -0.000262980336,
+    "verdict": "NOT_DISTINGUISHABLE",
+    "verdict_domain": "closed set {DISTINGUISHABLE, NOT_DISTINGUISHABLE} for the punctuation ablation only"
+  },
+  "selection_discipline": {
+    "holdout_used_for_selection": false,
+    "parameter_tuned_on_out_of_fold_predictions": false,
+    "tuned_quantities": [],
+    "arm_of_record": "baseline_retained (untuned class_weight=\"balanced\")"
+  },
+  "versions": {
+    "lxml": "6.0.2",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "input_sha256": {
+    "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+    "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+    "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+    "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb",
+    "gold.zip": "dabe7386ba29f222a0be299002b1b0f2954c99099518f7b23543c47e6641cb27"
+  },
+  "input_note": "current.xml, starter.zip, train.zip and baby.zip are verified by vua-neighbor-window.build() before parsing; gold.zip is hashed here and never parsed or scored (official test gold is not touched by this card)."
+}

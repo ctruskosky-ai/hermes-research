@@ -1,0 +1,543 @@
+{
+ "task": "t_7940bfa6",
+ "generated_by": "face-metric/measure.py",
+ "interpreter": "/home/charles/venvs/unsloth-nvfp4/bin/python",
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.4.6",
+  "pillow": "13.0.0"
+ },
+ "protocol": "protocol.json (crop boxes, metric definitions and decision rule frozen before measuring)",
+ "crop_boxes_px": {
+  "A_S1": {
+   "source_px": [
+    1024,
+    1024
+   ],
+   "box_px": [
+    323,
+    5,
+    589,
+    282
+   ],
+   "crop_px": [
+    266,
+    277
+   ]
+  },
+  "A_S2": {
+   "source_px": [
+    1024,
+    1024
+   ],
+   "box_px": [
+    256,
+    0,
+    768,
+    717
+   ],
+   "crop_px": [
+    512,
+    717
+   ]
+  },
+  "A_S3": {
+   "source_px": [
+    1024,
+    1024
+   ],
+   "box_px": [
+    379,
+    31,
+    614,
+    287
+   ],
+   "crop_px": [
+    235,
+    256
+   ]
+  },
+  "B_S1": {
+   "source_px": [
+    1024,
+    1536
+   ],
+   "box_px": [
+    348,
+    23,
+    635,
+    369
+   ],
+   "crop_px": [
+    287,
+    346
+   ]
+  },
+  "B_S2": {
+   "source_px": [
+    1024,
+    1536
+   ],
+   "box_px": [
+    348,
+    23,
+    635,
+    384
+   ],
+   "crop_px": [
+    287,
+    361
+   ]
+  },
+  "B_S3": {
+   "source_px": [
+    1024,
+    1536
+   ],
+   "box_px": [
+    348,
+    23,
+    635,
+    369
+   ],
+   "crop_px": [
+    287,
+    346
+   ]
+  },
+  "C_S1": {
+   "source_px": [
+    832,
+    1280
+   ],
+   "box_px": [
+    291,
+    38,
+    532,
+    384
+   ],
+   "crop_px": [
+    241,
+    346
+   ]
+  },
+  "C_S2": {
+   "source_px": [
+    832,
+    1280
+   ],
+   "box_px": [
+    291,
+    32,
+    532,
+    384
+   ],
+   "crop_px": [
+    241,
+    352
+   ]
+  },
+  "C_S3": {
+   "source_px": [
+    832,
+    1280
+   ],
+   "box_px": [
+    291,
+    32,
+    532,
+    371
+   ],
+   "crop_px": [
+    241,
+    339
+   ]
+  },
+  "REF": {
+   "source_px": [
+    1024,
+    1536
+   ],
+   "box_px": [
+    348,
+    31,
+    635,
+    415
+   ],
+   "crop_px": [
+    287,
+    384
+   ]
+  }
+ },
+ "per_shot": {
+  "A_S1": {
+   "arm": "A",
+   "shot": "S1",
+   "file": "shots/A_S1.png",
+   "face_score": 3,
+   "d_whole_frame_hsv": 0.8692,
+   "d_face_crop_hsv": 0.6791,
+   "ssim_raw": 0.0505,
+   "d_face_crop_ssim": 0.4747,
+   "published_whole_frame": 0.8692,
+   "reproduces_published": true,
+   "crop": {
+    "source_px": [
+     1024,
+     1024
+    ],
+    "box_px": [
+     323,
+     5,
+     589,
+     282
+    ],
+    "crop_px": [
+     266,
+     277
+    ]
+   }
+  },
+  "A_S2": {
+   "arm": "A",
+   "shot": "S2",
+   "file": "shots/A_S2.png",
+   "face_score": 3,
+   "d_whole_frame_hsv": 0.4297,
+   "d_face_crop_hsv": 0.5469,
+   "ssim_raw": 0.0883,
+   "d_face_crop_ssim": 0.4558,
+   "published_whole_frame": 0.4297,
+   "reproduces_published": true,
+   "crop": {
+    "source_px": [
+     1024,
+     1024
+    ],
+    "box_px": [
+     256,
+     0,
+     768,
+     717
+    ],
+    "crop_px": [
+     512,
+     717
+    ]
+   }
+  },
+  "A_S3": {
+   "arm": "A",
+   "shot": "S3",
+   "file": "shots/A_S3.png",
+   "face_score": 3,
+   "d_whole_frame_hsv": 0.1371,
+   "d_face_crop_hsv": 0.4555,
+   "ssim_raw": 0.2506,
+   "d_face_crop_ssim": 0.3747,
+   "published_whole_frame": 0.1371,
+   "reproduces_published": true,
+   "crop": {
+    "source_px": [
+     1024,
+     1024
+    ],
+    "box_px": [
+     379,
+     31,
+     614,
+     287
+    ],
+    "crop_px": [
+     235,
+     256
+    ]
+   }
+  },
+  "B_S1": {
+   "arm": "B",
+   "shot": "S1",
+   "file": "shots/B_S1.png",
+   "face_score": 3,
+   "d_whole_frame_hsv": 0.1089,
+   "d_face_crop_hsv": 0.3128,
+   "ssim_raw": 0.2343,
+   "d_face_crop_ssim": 0.3828,
+   "published_whole_frame": 0.1089,
+   "reproduces_published": true,
+   "crop": {
+    "source_px": [
+     1024,
+     1536
+    ],
+    "box_px": [
+     348,
+     23,
+     635,
+     369
+    ],
+    "crop_px": [
+     287,
+     346
+    ]
+   }
+  },
+  "B_S2": {
+   "arm": "B",
+   "shot": "S2",
+   "file": "shots/B_S2.png",
+   "face_score": 4,
+   "d_whole_frame_hsv": 0.1094,
+   "d_face_crop_hsv": 0.323,
+   "ssim_raw": 0.2573,
+   "d_face_crop_ssim": 0.3714,
+   "published_whole_frame": 0.1094,
+   "reproduces_published": true,
+   "crop": {
+    "source_px": [
+     1024,
+     1536
+    ],
+    "box_px": [
+     348,
+     23,
+     635,
+     384
+    ],
+    "crop_px": [
+     287,
+     361
+    ]
+   }
+  },
+  "B_S3": {
+   "arm": "B",
+   "shot": "S3",
+   "file": "shots/B_S3.png",
+   "face_score": 4,
+   "d_whole_frame_hsv": 0.1123,
+   "d_face_crop_hsv": 0.3844,
+   "ssim_raw": 0.2256,
+   "d_face_crop_ssim": 0.3872,
+   "published_whole_frame": 0.1123,
+   "reproduces_published": true,
+   "crop": {
+    "source_px": [
+     1024,
+     1536
+    ],
+    "box_px": [
+     348,
+     23,
+     635,
+     369
+    ],
+    "crop_px": [
+     287,
+     346
+    ]
+   }
+  },
+  "C_S1": {
+   "arm": "C",
+   "shot": "S1",
+   "file": "shots/C_S1_still-f24.png",
+   "face_score": 5,
+   "d_whole_frame_hsv": 0.1351,
+   "d_face_crop_hsv": 0.2096,
+   "ssim_raw": 0.1744,
+   "d_face_crop_ssim": 0.4128,
+   "published_whole_frame": 0.1351,
+   "reproduces_published": true,
+   "crop": {
+    "source_px": [
+     832,
+     1280
+    ],
+    "box_px": [
+     291,
+     38,
+     532,
+     384
+    ],
+    "crop_px": [
+     241,
+     346
+    ]
+   }
+  },
+  "C_S2": {
+   "arm": "C",
+   "shot": "S2",
+   "file": "shots/C_S2_still-f24.png",
+   "face_score": 4,
+   "d_whole_frame_hsv": 0.1118,
+   "d_face_crop_hsv": 0.1959,
+   "ssim_raw": 0.2697,
+   "d_face_crop_ssim": 0.3652,
+   "published_whole_frame": 0.1118,
+   "reproduces_published": true,
+   "crop": {
+    "source_px": [
+     832,
+     1280
+    ],
+    "box_px": [
+     291,
+     32,
+     532,
+     384
+    ],
+    "crop_px": [
+     241,
+     352
+    ]
+   }
+  },
+  "C_S3": {
+   "arm": "C",
+   "shot": "S3",
+   "file": "shots/C_S3_still-f24.png",
+   "face_score": 5,
+   "d_whole_frame_hsv": 0.1123,
+   "d_face_crop_hsv": 0.1921,
+   "ssim_raw": 0.2802,
+   "d_face_crop_ssim": 0.3599,
+   "published_whole_frame": 0.1123,
+   "reproduces_published": true,
+   "crop": {
+    "source_px": [
+     832,
+     1280
+    ],
+    "box_px": [
+     291,
+     32,
+     532,
+     371
+    ],
+    "crop_px": [
+     241,
+     339
+    ]
+   }
+  }
+ },
+ "arm_means": {
+  "A": {
+   "d_whole_frame_hsv": 0.4787,
+   "d_face_crop_hsv": 0.5605,
+   "d_face_crop_ssim": 0.4351
+  },
+  "B": {
+   "d_whole_frame_hsv": 0.1102,
+   "d_face_crop_hsv": 0.3401,
+   "d_face_crop_ssim": 0.3805
+  },
+  "C": {
+   "d_whole_frame_hsv": 0.1197,
+   "d_face_crop_hsv": 0.1992,
+   "d_face_crop_ssim": 0.3793
+  }
+ },
+ "arm_means_face_score": {
+  "A": 3.0,
+  "B": 3.7,
+  "C": 4.7
+ },
+ "spearman": {
+  "d_whole_frame_hsv": {
+   "spearman_rho_vs_face_score": -0.2907,
+   "perm_p_two_sided": 0.4452,
+   "permutations": 362880
+  },
+  "d_face_crop_hsv": {
+   "spearman_rho_vs_face_score": -0.7661,
+   "perm_p_two_sided": 0.0222,
+   "permutations": 362880
+  },
+  "d_face_crop_ssim": {
+   "spearman_rho_vs_face_score": -0.4633,
+   "perm_p_two_sided": 0.2063,
+   "permutations": 362880
+  }
+ },
+ "decision": {
+  "condition_1_rho_gain": {
+   "rule": "rho(face_crop) <= rho(whole_frame) - 0.3",
+   "rho_whole_frame": -0.2907,
+   "rho_face_crop": -0.7661,
+   "gain": -0.4754,
+   "passed": true
+  },
+  "condition_2_arm_order": {
+   "rule": "mean face-crop distance orders C < B < A",
+   "observed_order": [
+    "C",
+    "B",
+    "A"
+   ],
+   "means": {
+    "A": 0.5605,
+    "B": 0.3401,
+    "C": 0.1992
+   },
+   "passed": true,
+   "ssim_variant_order": [
+    "C",
+    "B",
+    "A"
+   ],
+   "ssim_variant_passed": true
+  },
+  "adopted": true
+ },
+ "a_s1_identity_failure_check": {
+  "whole_frame": 0.8692,
+  "face_crop": 0.6791,
+  "arm_A_face_range": [
+   0.4555,
+   0.6791
+  ],
+  "arm_B_face_range": [
+   0.3128,
+   0.3844
+  ],
+  "arm_C_face_range": [
+   0.1921,
+   0.2096
+  ],
+  "rank_by_whole_frame": 9,
+  "rank_by_face_crop": 9,
+  "whole_frame_ranking_farthest_first": [
+   "A_S1",
+   "A_S2",
+   "A_S3",
+   "C_S1",
+   "C_S3",
+   "B_S3",
+   "C_S2",
+   "B_S2",
+   "B_S1"
+  ],
+  "face_crop_ranking_farthest_first": [
+   "A_S1",
+   "A_S2",
+   "A_S3",
+   "B_S3",
+   "B_S2",
+   "B_S1",
+   "C_S1",
+   "C_S2",
+   "C_S3"
+  ],
+  "worse_than_every_B_and_C_shot": true,
+  "interpretation": "the head crop cuts A_S1's distance from 0.869 to 0.679 but it stays the farthest of the nine shots (rank 9 of 9 both before and after), i.e. the crop removes most of the background penalty without rescuing arm A's identity"
+ },
+ "import_side_effects": {
+  "files_checked": 10,
+  "changed_by_import": [],
+  "identical": true
+ }
+}

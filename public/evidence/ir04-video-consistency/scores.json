@@ -1,0 +1,26 @@
+{
+  "scorer": "qwen3.8-flash vision, single pass per shot, fixed rubric (params/rubric.json), paired reference|shot composites",
+  "scores": {
+    "A_S1": {"face": 3, "costume": 5, "palette": 4, "expression": 5, "brief_followed": "scene+gesture+expression YES; waist-up framing NO (full body)", "hands": "both palms out, 5+5 fingers clean", "palette_dist": 0.8692},
+    "A_S2": {"face": 3, "costume": 5, "palette": 3, "expression": 5, "brief_followed": "close-up YES, brow/smirk YES", "hands": "n/a", "palette_dist": 0.4297},
+    "A_S3": {"face": 3, "costume": 5, "palette": 4, "expression": 5, "brief_followed": "glance-back YES; night/streetlamp NO", "hands": "fist + open hand, plausible", "palette_dist": 0.1371},
+    "B_S1": {"face": 3, "costume": 5, "palette": 5, "expression": 4, "brief_followed": "NO — arms at sides, no alley, full-body re-render", "hands": "not raised", "palette_dist": 0.1089},
+    "B_S2": {"face": 4, "costume": 4, "palette": 3, "expression": 4, "brief_followed": "NO — close-up ignored; duplicate-figure panel artifact", "hands": "n/a", "palette_dist": 0.1094},
+    "B_S3": {"face": 4, "costume": 5, "palette": 3, "expression": 5, "brief_followed": "NO — night/scene ignored; pose held from reference", "hands": "at sides", "palette_dist": 0.1123},
+    "C_S1": {"face": 5, "costume": 5, "palette": 5, "expression": 5, "brief_followed": "gesture+surprise YES (rotated to frontal!); scene NO", "hands": "clean stop gesture, 5+5 fingers", "palette_dist": 0.1351},
+    "C_S2": {"face": 4, "costume": 5, "palette": 5, "expression": 4, "brief_followed": "smirk/brow YES; close-up framing NO (stayed wide)", "hands": "static, clean", "palette_dist": 0.1118},
+    "C_S3": {"face": 5, "costume": 5, "palette": 5, "expression": 4, "brief_followed": "mostly NO — near-static hold of reference pose; night scene absent", "hands": "finger shapes simplified, consistent", "palette_dist": 0.1123}
+  },
+  "means": {
+    "A": {"face": 3.0, "costume": 5.0, "palette": 3.7, "expression": 5.0, "identity_avg": 4.2},
+    "B": {"face": 3.7, "costume": 4.7, "palette": 3.7, "expression": 4.3, "identity_avg": 4.0},
+    "C": {"face": 4.7, "costume": 5.0, "palette": 5.0, "expression": 4.3, "identity_avg": 4.9}
+  },
+  "observations": [
+    "Arm A drift is COHERENT: hair shifted brown->bright red tight curls identically in all 3 cuts — drifted away from reference yet consistent ACROSS cuts; scene briefs mostly executed.",
+    "Arm B (img2img denoise 0.65) holds identity but cannot cut: 3/3 shots ignored framing/scene briefs and re-rendered the reference composition; 1/3 shipped a duplicate-figure artifact.",
+    "Arm C (first-frame conditioning) best identity (4.7 face, 5.0 costume/palette) and executed expression/gesture beats inside the clip (rotated to frontal for stop-gesture), but resisted scene/environment change at 49f/2s and could not re-frame (C_S3 near-static).",
+    "Whole-frame palette histogram distance is confounded by background area (A_S1 0.87 = real brick alley, not identity failure); rubric scores are the identity ground truth here.",
+    "Timing on free RTX 5090: Arm A 30s/shot, B 40s/shot, C ~265s per 2s clip. One-time env repair ~25 min (see skill local-comfy-generation)."
+  ]
+}

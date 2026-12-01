@@ -1,1 +1,241 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta name='robots' content='noindex, nofollow'><title>Interests Research · Staging Gate</title></head><body style='font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;line-height:1.6'><h1>Interests Research</h1><p>Production branch initialized. Active drafts are published by Hermes to the <code>staging</code> preview branch awaiting approval.</p></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Interests research — ten answered questions</title>
+<link rel="stylesheet" href="styles.css"><script defer src="wiki.js"></script></head><body class="home">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="index.html">Interests research</a><span class="site-scope">Local research notes &middot; not published</span></header>
+<div class="wiki-layout">
+<aside class="topic-sidebar">
+<details class="topic-menu" open><summary>Browse topics</summary>
+<nav class="topic-nav" aria-label="Topics">
+<ul><li><a href="index.html" aria-current="page">Topic index</a></li></ul>
+<p>Models &amp; agents</p>
+<ul>
+<li><a href="llms.html">LLMs</a></li>
+<li><a href="affordable-local-inference.html">Affordable local inference</a></li>
+<li><a href="autonomous-agents.html">Autonomous agents</a></li>
+<li><a href="ai-harnesses.html">AI harnesses</a></li>
+</ul>
+<p>Language &amp; analysis</p>
+<ul>
+<li><a href="syntax-parsers.html">Syntax parsers</a></li>
+<li><a href="rhetoric-models.html">AI for rhetorical analysis</a></li>
+</ul>
+<p>Creative work</p>
+<ul>
+<li><a href="music-production.html">Music production</a></li>
+<li><a href="video-production.html">Video production</a></li>
+</ul>
+<p>Business</p>
+<ul>
+<li><a href="money-with-ai.html">Making money with AI</a></li>
+<li><a href="hosting.html">Web hosting</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main-content" tabindex="-1">
+<h1>Ten research questions, answered from primary sources</h1>
+<p>Each topic page gives the current verdict first. The evidence follows it: vendor documents, papers, or output from tests on this machine. The coverage is a snapshot, not a completion checklist.</p>
+
+<section class="findings-strip" id="coverage" aria-labelledby="latest">
+<h2 id="latest">Latest verified findings <span class="asof">30 Nov 2026</span></h2>
+<ol>
+<li class="finding">
+<span class="finding-date"><time datetime="2026-11-30">30 Nov</time></span>
+<span class="finding-body"><a href="hosting.html#agreements">On the free tier, eligibility decides Vercel — not quota</a>
+<p>Vercel&rsquo;s Terms of Service section 4 limits Hobby to &ldquo;personal or non-commercial use&rdquo;. Cloudflare&rsquo;s and Netlify&rsquo;s agreements have no commercial-use clause. This is a quotation audit, not legal advice.</p></span>
+<span class="finding-metric">2 of 3</span>
+</li>
+<li class="finding">
+<span class="finding-date"><time datetime="2026-11-30">30 Nov</time></span>
+<span class="finding-body"><a href="video-production.html#structural-metric">Every local identity metric so far ranks brightness</a>
+<p>Masked SSIM on the head crops tracks the rubric face score (&rho; &minus;0.77, p&nbsp;0.022). A plain luminance control on the same crops tracks it better (&rho; &minus;0.87, p&nbsp;0.005).</p></span>
+<span class="finding-metric">&rho; &minus;0.87</span>
+</li>
+<li class="finding">
+<span class="finding-date"><time datetime="2026-11-29">29 Nov</time></span>
+<span class="finding-body"><a href="hosting.html#heavy-workload">A heavier hosting workload breaks all three free tiers</a>
+<p>At 250,000 views and 693.7&nbsp;GB of egress, Cloudflare, Netlify and Vercel each exceed a named limit. Cloudflare fails at deploy time, before any traffic.</p></span>
+<span class="finding-metric">693.7&nbsp;GB</span>
+</li>
+<li class="finding">
+<span class="finding-date"><time datetime="2026-11-29">29 Nov</time></span>
+<span class="finding-body"><a href="autonomous-agents.html#session-retrieval">Firsthand session-search benchmark on real history</a>
+<p>Seventeen probes against the Hermes message store gave 67% lexical recall@10. Most successes came from the any-term fallback. Vector retrieval is still untested.</p></span>
+<span class="finding-metric">67%</span>
+</li>
+</ol>
+</section>
+
+<div class="filter-bar" hidden>
+<div class="filter-group" role="group" aria-labelledby="flt-domain">
+<span class="filter-legend" id="flt-domain">Domain</span>
+<button type="button" class="filter-btn" data-filter="domain" data-value="all" aria-pressed="true">All</button>
+<button type="button" class="filter-btn" data-filter="domain" data-value="models" aria-pressed="false">Models &amp; agents</button>
+<button type="button" class="filter-btn" data-filter="domain" data-value="language" aria-pressed="false">Language</button>
+<button type="button" class="filter-btn" data-filter="domain" data-value="creative" aria-pressed="false">Creative</button>
+<button type="button" class="filter-btn" data-filter="domain" data-value="business" aria-pressed="false">Business</button>
+</div>
+<div class="filter-group" role="group" aria-labelledby="flt-tier">
+<span class="filter-legend" id="flt-tier">Evidence</span>
+<button type="button" class="filter-btn" data-filter="tier" data-value="all" aria-pressed="true">Any</button>
+<button type="button" class="filter-btn" data-filter="tier" data-value="executed" aria-pressed="false">Executed</button>
+<button type="button" class="filter-btn" data-filter="tier" data-value="docs" aria-pressed="false">Docs</button>
+<button type="button" class="filter-btn" data-filter="tier" data-value="paper" aria-pressed="false">Paper</button>
+<button type="button" class="filter-btn" data-filter="tier" data-value="founder" aria-pressed="false">Founder</button>
+</div>
+<span class="filter-count" role="status">10 of 10 topics</span>
+</div>
+<p class="empty-note" hidden>No topic matches both filters. Clear one to see the rest.</p>
+
+<section class="domain" id="models">
+<h2>Models &amp; agents <span class="domain-count">4 topics</span></h2>
+<div class="topic-grid">
+
+<article class="topic-card" data-domain="models" data-tier="docs">
+<h3><a href="llms.html">LLMs: subscriptions or metered APIs?</a></h3>
+<p class="card-meta"><span class="badge">Primary docs</span><time datetime="2026-11-23">23 Nov 2026</time></p>
+<p class="card-finding">This page checks OpenAI, Google and Anthropic plan terms, API rates and quotas against vendor sources. Eligible ChatGPT Pro API credits are separate from the signed-in Codex allowance.</p>
+<p class="card-metric">3 vendors <span>plan terms against metered API, no performance test</span></p>
+<p class="card-open"><b>Open question</b>Which route delivers the lowest cost per accepted research brief or code fix? No workload benchmark yet.</p>
+</article>
+
+<article class="topic-card" data-domain="models" data-tier="executed">
+<h3><a href="affordable-local-inference.html">Affordable local inference</a></h3>
+<p class="card-meta"><span class="badge badge--pass">Executed locally</span><time datetime="2026-11-23">23 Nov 2026</time></p>
+<p class="card-finding">This page gives a US price snapshot and firsthand benchmarks for Mac, Strix Halo, multi-GPU CUDA and Intel Arc. The $3,099 Bosgame M5 had the lowest price per GB among the complete systems checked.</p>
+<p class="card-metric">$3,099 <span>Bosgame M5, lowest price per GB checked</span></p>
+<p class="card-open"><b>Open question</b>Which is fastest and cheapest on the same model, quant, context and power budget?</p>
+</article>
+
+<article class="topic-card" data-domain="models" data-tier="executed paper">
+<h3><a href="autonomous-agents.html">Autonomous agents</a></h3>
+<p class="card-meta"><span class="badge badge--pass">Executed locally</span><span class="badge badge--open">Paper audit</span><time datetime="2026-11-29">29 Nov 2026</time></p>
+<p class="card-finding">Documentation and local checks distinguish profiles, gateway scheduling and session retrieval. The page audits two Strategic Verification papers against their own tables. v1 is explicitly illustrative. The later v2 does report the missing no-verifier arm.</p>
+<p class="card-metric">67% <span>lexical recall@10 across 17 real-history probes</span></p>
+<p class="card-open"><b>Open question</b>Can Hermes produce independently accepted work across two weeks and recover after an outage? The pilot is proposed, not started.</p>
+</article>
+
+<article class="topic-card" data-domain="models" data-tier="executed">
+<h3><a href="ai-harnesses.html">AI harnesses</a></h3>
+<p class="card-meta"><span class="badge badge--pass">Executed locally</span><time datetime="2026-11-29">29 Nov 2026</time></p>
+<p class="card-finding">Executed tests and pinned sources compare OpenCode, T3 Code, Goose and DeepSeek Harness. In the interrupt test, T3 paused a failed-check run and refused completion. On restart it replayed only the interrupted step. Goose accepted a failed tool step as <code>completed</code>.</p>
+<p class="card-metric">1 step <span>replayed by T3 after restart. Goose re-asked instead.</span></p>
+<p class="card-open"><b>Open question</b>Does T3&rsquo;s agent-step <code>held</code>/timeout pause behave like the code-step gate, and do the 20/80-minute auto-retries fire unattended?</p>
+</article>
+
+</div>
+</section>
+
+<section class="domain" id="language">
+<h2>Language &amp; analysis <span class="domain-count">2 topics</span></h2>
+<div class="topic-grid">
+
+<article class="topic-card" data-domain="language" data-tier="paper">
+<h3><a href="syntax-parsers.html">Syntax parsers</a></h3>
+<p class="card-meta"><span class="badge badge--open">Paper audit</span><time datetime="2026-11-23">23 Nov 2026</time></p>
+<p class="card-finding">The page checks the full ICLR 2017 paper against its methods and tables. The deep classifier ran at 410.91 sentences/sec. The matched shallow variant ran at 298.99. Labeled attachment was 94.22% against 94.00%. These are the authors&rsquo; results, not results reproduced here.</p>
+<p class="card-metric">410.9 /s <span>deep classifier against 299.0 shallow, PTB-SD test</span></p>
+<p class="card-open"><b>Open question</b>Does the deep classifier still improve labeled accuracy or speed with the same modern pretrained encoder?</p>
+</article>
+
+<article class="topic-card" data-domain="language" data-tier="executed paper">
+<h3><a href="rhetoric-models.html">AI for rhetorical analysis</a></h3>
+<p class="card-meta"><span class="badge badge--pass">Executed locally</span><span class="badge badge--open">Paper audit</span><time datetime="2026-11-29">29 Nov 2026</time></p>
+<p class="card-finding">Adjacent-word models trailed the fixed lookup on the VUA holdout. Matched windows show that one word adds +0.026 F1. They also show that two words add nothing more. The published epanaphora advantage did not reproduce on a constructed double-annotated holdout.</p>
+<p class="card-metric">0.528 <span>balanced poslemma F1, 68-doc cross-validation, against 0.426 lookup</span></p>
+<p class="card-open"><b>Open question</b>The chiasmus test gold <em>is</em> published in the same repository. Can the Table 7 scores be replicated exactly against it? Does a human spot-check confirm the constructed epanaphora labels?</p>
+</article>
+
+</div>
+</section>
+
+<section class="domain" id="creative">
+<h2>Creative work <span class="domain-count">2 topics</span></h2>
+<div class="topic-grid">
+
+<article class="topic-card" data-domain="creative" data-tier="executed">
+<h3><a href="music-production.html">Computerized music production</a></h3>
+<p class="card-meta"><span class="badge badge--pass">Executed locally</span><time datetime="2026-11-29">29 Nov 2026</time></p>
+<p class="card-finding">This page reports three executed Basic Pitch tests. On a 4-bar phrase with two portamentos, transcription plus cleanup beat the from-scratch arm on fidelity. It also beat that arm on active time after scripted fix-ups under a second. The MuseScore MIDI import rendered every bend as a step.</p>
+<p class="card-metric">12 / 13 <span>notes exact after cleanup, 6.3&nbsp;ms render</span></p>
+<p class="card-open"><b>Open question</b>Does a human (not agent) baseline with a real hummed take and a bend-faithful DAW change the ranking?</p>
+</article>
+
+<article class="topic-card" data-domain="creative" data-tier="executed">
+<h3><a href="video-production.html">Computerized video production</a></h3>
+<p class="card-meta"><span class="badge badge--pass">Executed locally</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+<p class="card-finding">The test used one Chester reference, three shot briefs and three arms. First-frame conditioning held identity across cuts. It resisted scene and framing changes. The structural metric test then undercut the obvious measurement: luminance beats masked SSIM at predicting the rubric.</p>
+<p class="card-metric">4.7 / 5 <span>face identity across three cuts, first-frame arm</span></p>
+<p class="card-open"><b>Open question</b>Can first-frame conditioning get scene and camera control back? Does an offline face-embedding model separate the arms where SSIM and HSV cannot?</p>
+</article>
+
+</div>
+</section>
+
+<section class="domain" id="business">
+<h2>Business <span class="domain-count">2 topics</span></h2>
+<div class="topic-grid">
+
+<article class="topic-card" data-domain="business" data-tier="docs founder">
+<h3><a href="money-with-ai.html">Making money with AI</a></h3>
+<p class="card-meta"><span class="badge">Primary docs</span><span class="badge badge--warn">Founder-reported</span><time datetime="2026-11-23">23 Nov 2026</time></p>
+<p class="card-finding">The page prices three documented solo launches against four checkout rails. One schema compares fees, refunds, disputes and time to cash, and it comes from platform documentation. A rejected-source log records income content that failed verification.</p>
+<p class="card-metric">$15 + $15 <span>dispute-received and response fee, per chargeback</span></p>
+<p class="card-open"><b>Open question</b>Own-site Stripe is now the anchored rail on documented economics. Can a dated processor export from a live operator supply the missing firsthand conversion data? Can an instrumented checkout supply it?</p>
+</article>
+
+<article class="topic-card" data-domain="business" data-tier="docs">
+<h3><a href="hosting.html">Web hosting for AI content</a></h3>
+<p class="card-meta"><span class="badge">Primary docs</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+<p class="card-finding">The page costs two named AI-content workloads against Cloudflare Pages + Workers, Netlify and Vercel. The costs come from each host&rsquo;s own documentation. On the heavy workload all three exceed a named limit. The agreements then decide eligibility. Vercel limits Hobby to non-commercial use.</p>
+<p class="card-metric">$9/mo <span>Netlify Personal, the real floor for the light workload</span></p>
+<p class="card-open"><b>Open question</b>Do measured CPU time and peak memory for a real endpoint fit under the Cloudflare 10&nbsp;ms and 128&nbsp;MB limits? Or does per-request compute keep even the paid Workers plan out of reach?</p>
+</article>
+
+</div>
+</section>
+
+<h2 id="evidence">How to read the evidence</h2>
+<p>Every finding has one of five labels. A label shows the kind of support behind a claim. The label does not show confidence.</p>
+<dl>
+<dt><span class="badge badge--pass">Executed locally</span> Direct observation</dt><dd>The page checked a local command, test or log. This evidence supports only the behavior and conditions observed.</dd>
+<dt><span class="badge">Primary docs</span> Primary documentation, source code, or papers</dt><dd>This evidence shows what the maintainers describe, what the inspected code implements, or what the researchers report. Reading is not a runtime test and not a replication.</dd>
+<dt><span class="badge badge--open">Paper audit</span> Full-text check against methods and tables</dt><dd>The page checks the numbers that the paper reports against the paper&rsquo;s context. The page keeps these numbers separate from results reproduced here. An audit is still reading.</dd>
+<dt><span class="badge badge--warn">Founder-reported</span> Community accounts, vendor claims, and secondary guides</dt><dd>These are useful leads. They are not independent verification of performance, duration or outcomes.</dd>
+<dt><span class="badge">Metadata only</span> Metadata or listings only</dt><dd>This evidence supports bibliographic details and the claims of a listing. It does not support the contents of an unread article. An inaccessible source does not support a finding.</dd>
+</dl>
+
+<details class="method-fold">
+<summary>Every finding as previously recorded on the topic index</summary>
+<ul class="topic-index">
+<li><a href="autonomous-agents.html">Autonomous agents</a><p>Documentation and local checks distinguish profiles, gateway scheduling and session retrieval. A <a href="autonomous-agents.html#session-retrieval">firsthand 17-probe benchmark on real history</a> (2026-11-29) measured 67% recall@10 for lexical session search. Most of those successes came from the any-term fallback. Vector retrieval remains untested. Community durations are self-reported. The <a href="autonomous-agents.html#strategic-verification-v1">Strategic Verification v1 full text</a> (audited 2026-11-23) is explicitly illustrative: non-empirical percentages, no no-verifier arm and no run artifacts. The v2 Study 2 <a href="autonomous-agents.html#strategic-verification-v2">does report a no-verification arm</a> (231 episodes per condition, 77 tasks, gold-answer scoring). Its run artifacts are author-request only. Its equality claims do not reconcile with Table 4 (audited 2026-11-29).</p>
+<p class="open-question"><strong>Open question:</strong> Can Hermes produce independently accepted work across two weeks and recover after an outage? The pilot is proposed, not started.</p></li>
+<li><a href="syntax-parsers.html">Syntax parsers</a><p>The page checks the full ICLR 2017 paper against its methods and tables. The authors’ benchmark and classifier-ablation results are reported, not reproduced.</p>
+<p class="open-question"><strong>Open question:</strong> Does the deep classifier still improve labeled accuracy or speed with the same modern pretrained encoder?</p></li>
+<li><a href="rhetoric-models.html">AI for rhetorical analysis</a><p>On a separate <a href="rhetoric-models.html#vua-all-pos-document-context">VUA source-document holdout</a>, adjacent-word logistic regression trailed the fixed lookup (positive F1: 0.3354 vs. 0.4531). Matched window models (<a href="rhetoric-models.html#vua-neighbor-window">2026-11-29 follow-up</a>) isolate the effect. A ±1 word window adds only +0.026 F1 (CI +0.007–+0.057). A ±2 word window adds nothing more. The center lemma+POS accounts for most of the remaining gap (+0.109 over center-only). Unseen-form recall is 0 for every word-window model and 0.043 with lemma/POS. The Europarl epanaphora test judgments were confirmed unpublished (2026-11-29). The authors' exact extracts were located byte-identically. The models were re-scored on a <a href="rhetoric-models.html#epanaphora-constructed-holdout">constructed double-annotated holdout</a>. The published DoS-swap advantage did not reproduce there (F 0.405 tie, seven-feature model best at 0.541).</p>
+<p class="open-question"><strong>Open question:</strong> The chiasmus test gold <em>is</em> published in the same repository. Can the Table 7 chiasmus scores be replicated exactly against it? Does a human spot-check confirm the constructed epanaphora labels?</p></li>
+<li><a href="video-production.html">Computerized video production</a><p>The page measured this locally on 2026-11-29 (<a href="video-production.html#crosscut-test">cross-cut test</a>): one Chester reference, three shot briefs, three arms. First-frame conditioning (Wan 2.2 TI2V) held identity across cuts (face 4.7/5, costume 5/5). It executed the stop-gesture with clean hands. It also resisted scene and framing changes. Seed-locked text-to-image scored the best expression legibility (5/5) and followed scenes. The face drifted (3/5), and the same drift occurred in all three cuts. Reference img2img at denoise 0.65 followed 0 of 3 shot briefs. The <a href="video-production.html#structural-metric">structural metric test</a> then undercut the obvious way to measure identity. Masked SSIM on the head crops tracks the rubric face score (&rho; &minus;0.77, p&nbsp;0.022). A plain luminance control on the same crops tracks it better (&rho; &minus;0.87, p&nbsp;0.005). Every local distance measured so far ranks the arms by brightness, not by identity.</p>
+<p class="open-question"><strong>Open question:</strong> Can first-frame conditioning get scene and camera control back (longer/motion-heavier clips, or scene-first then character)? Does the cloud reference-workflow arm (Runway Gen-4 / Act-Two, pending Captain-approved account) beat it on the same rubric? The offline face-embedding model is the one untested metric that tolerates pose and lighting by construction. Does it separate the arms where SSIM and HSV cannot?</p></li>
+<li><a href="money-with-ai.html">Making money with AI</a><p>The page prices three documented solo launches (TypingMind, Chatbase, Photo AI) against four checkout rails. One schema compares fees, refunds, disputes and time to cash, and it comes from platform documentation. The page includes operator receipts and a rejected-source log for income content that failed verification. It also labels founder-reported revenue as founder-reported.</p>
+<p class="open-question"><strong>Open question:</strong> Own-site Stripe is now the anchored rail on documented economics. Can a dated processor export from a live operator supply the firsthand conversion data still missing? Can Captain's own instrumented checkout supply it?</p></li>
+<li><a href="hosting.html">Web hosting</a><p>The page costs two named AI-content workloads against Cloudflare Pages + Workers, Netlify and Vercel. Every cost comes from each host&rsquo;s own documentation (<a href="hosting.html#derivation">first arithmetic</a>, <a href="hosting.html#heavy-workload">heavier workload</a>, <a href="hosting.html#agreements">agreements audit</a>, 2026-11-29). On the light workload (300 pages, 50,000 views, 60,000 LLM calls), the Cloudflare and Vercel free tiers cover it on volume. The Netlify credit-metered Free plan needs 703.5 of 300 credits ($9/month floor). On the image-heavy streaming workload (250,000 views, 693.7 GB egress, 28 MiB asset), <em>all three</em> exceed a named limit. Cloudflare exceeds the 25 MiB per-file ceiling, the 128 MB isolate memory and the 10 ms CPU. Vercel exceeds 100 GB transfer at 652.5%. Netlify exceeds 15,857 credits. R2 prices the oversized asset at $0.15/month for 20 GB stored and 200 GB egress. The binding agreements then decide eligibility. Vercel&rsquo;s Terms of Service &sect;4 limits Hobby to &ldquo;personal or non-commercial use&rdquo; (a quotation audit, not legal advice). The Cloudflare and Netlify agreements contain no commercial-use clause.</p>
+<p class="open-question"><strong>Open question:</strong> Do measured CPU time and peak memory for a real endpoint fit under the Cloudflare 10&nbsp;ms and 128&nbsp;MB limits? Or does per-request compute keep even the paid Workers plan out of reach?</p></li>
+<li><a href="affordable-local-inference.html">Affordable local inference</a><p>The page gives a US price snapshot and firsthand benchmarks for Mac, Strix Halo, multi-GPU CUDA, and Intel Arc. The $3,099 Bosgame M5 had the lowest price per GB among the complete systems checked.</p>
+<p class="open-question"><strong>Open question:</strong> Which is fastest and cheapest on the same model, quant, context and power budget?</p></li>
+<li><a href="llms.html">LLMs</a><p>This page checks OpenAI, Google and Anthropic plan terms, API rates and quotas against vendor sources. Eligible ChatGPT Pro API credits are separate from the signed-in Codex allowance.</p>
+<p class="open-question"><strong>Open question:</strong> Which route delivers the lowest cost per accepted research brief or code fix? No workload benchmark yet.</p></li>
+<li><a href="ai-harnesses.html">AI harnesses</a><p>Executed tests and pinned sources compare OpenCode, T3 Code, Goose and DeepSeek Harness. In the <a href="ai-harnesses.html#interrupt-resume">2026-11-29 interrupt test</a>, the T3 Code engine paused a failed-check run and refused completion. On restart it replayed only the interrupted step. Goose accepted a failed tool step as <code>completed</code> and refused only on a declared recipe check. It resumed by re-asking the conversation.</p>
+<p class="open-question"><strong>Open question:</strong> Does T3's agent-step <code>held</code>/timeout pause behave like the code-step gate, and do the 20/80-minute auto-retries fire unattended?</p></li>
+<li><a href="music-production.html">Computerized music production</a><p>The page reports three executed Basic Pitch tests. The <a href="music-production.html#ir04-timed-comparison">2026-11-29 timed comparison</a> used a 4-bar phrase with two portamentos. Transcription + cleanup beat the from-scratch arm on fidelity (12/13 exact, 6.3 ms vs a uniform-octave DSP failure). It also beat that arm on active time (≈7.0 vs ≈7.5 min, agents, anecdotal), after scripted fix-ups under a second. The MuseScore 4.7.5 MIDI import rendered every bend as a step. Audible-glide playback remains unconfirmed.</p>
+<p class="open-question"><strong>Open question:</strong> Does a human (not agent) baseline with a real hummed take and a bend-faithful DAW change the ranking?</p></li>
+</ul>
+</details>
+
+<footer class="colophon">
+<p>Site check, <time datetime="2026-11-30">30 November 2026</time>: 297 section ids are all unique. 549 same-page fragments and 238 local link targets resolve on disk. 203 source entries stand against 504 citation markers. No id is a duplicate.</p>
+<p>Local only. Not published.</p>
+</footer>
+<!-- Operational note kept for the record, not shown on the page: on 29 November the host rebooted with the GPU back at its ~103 W power limit and vLLM initially cold, which blocked re-dispatched workers until the environment moved to hosted models. The tenth topic (web hosting) joined the index late that day, costed from three hosts' own pricing and limits pages. -->
+</main>
+</div>
+</body></html>

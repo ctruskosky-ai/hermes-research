@@ -1,0 +1,724 @@
+{
+  "task": "t_b9b2761c IR-06 hosting: per-invocation CPU time and peak isolate memory against 10 ms / 128 MB",
+  "generated_at_utc": "2026-11-30T20:11:54.567Z",
+  "started_at_utc": "2026-11-30T20:11:23.697Z",
+  "preregistration_excerpt": "Harness docstring, written before the first scored run: CPU (not wall) decides; Node process.cpuUsage() deltas are the per-invocation p95 source; workerd aggregate CPU per invocation is a cross-check that may only strengthen a failure; 500 scored samples per endpoint after 20 warm-ups; p95 nearest-rank; thresholds 10 ms CPU and 128 MB peak RSS; 5 runs; cold start on its own row.",
+  "thresholds": {
+    "cpu_ms_p95": 10,
+    "peak_memory_mb": 128,
+    "percentile": 95,
+    "scored_samples_per_endpoint_per_run": 500,
+    "runs": 5
+  },
+  "host": {
+    "hostname": "charles-AORUS-Master-16-BZH",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "cores": 24,
+    "ram_gb": 33,
+    "kernel": "7.0.0-42-generic"
+  },
+  "runtimes": {
+    "workerd": {
+      "version": "workerd 2026-11-29",
+      "binary": "node_modules/@cloudflare/workerd-linux-64/bin/workerd",
+      "binary_sha256": "74d744abf04cb154c2ba92b1a28d1de7a470ac9bd415d3f9208e8221b7e27a8b",
+      "module": "worker.generated.mjs (same bytes as the Node route)"
+    },
+    "node": {
+      "version": "v26.12.1",
+      "v8": "14.6.202.34-node.40"
+    }
+  },
+  "workload": {
+    "page_bytes": 60000,
+    "css_bytes": 30000,
+    "js_bytes": 120000,
+    "image_count": 6,
+    "image_bytes_each": 400000,
+    "image_bytes_total": 2400000,
+    "json_small_bytes": 4000,
+    "json_large_bytes": 200000,
+    "sse_bytes": 200000,
+    "sse_chunks": 200,
+    "sse_chunk_bytes": 1000,
+    "manifest_pages": 300,
+    "manifest_json_bytes": 55603
+  },
+  "endpoints": {
+    "/html": {
+      "cpu_ms_node": {
+        "n": 500,
+        "p50": 0.033,
+        "p95": 0.666,
+        "p99": 1.169,
+        "max": 2.217,
+        "mean": 0.1477,
+        "min": 0.025
+      },
+      "cpu_ms_node_pooled_5_runs": {
+        "n": 2500,
+        "p50": 0.03,
+        "p95": 0.611,
+        "p99": 1.011,
+        "max": 2.217,
+        "mean": 0.13,
+        "min": 0.022
+      },
+      "cpu_ms_node_p95_by_run": [
+        0.666,
+        0.625,
+        0.699,
+        0.572,
+        0.556
+      ],
+      "cpu_ms_node_p95_median": 0.625,
+      "cpu_ms_node_p95_range": [
+        0.556,
+        0.699
+      ],
+      "cpu_ms_node_p50_by_run_median": 0.029,
+      "wall_ms_node": {
+        "n": 2500,
+        "p50": 0.0291,
+        "p95": 0.111,
+        "p99": 0.1347,
+        "max": 0.5461,
+        "mean": 0.039,
+        "min": 0.0217
+      },
+      "wall_ms_workerd": {
+        "n": 2500,
+        "p50": 0.2815,
+        "p95": 0.9291,
+        "p99": 1.488,
+        "max": 4.3807,
+        "mean": 0.3805,
+        "min": 0.1335
+      },
+      "wall_ms_workerd_p95_by_run": [
+        0.9584,
+        1.0479,
+        0.7482,
+        1.0109,
+        0.7499
+      ],
+      "wall_ms_workerd_p95_median": 0.9584,
+      "peak_rss_mb_node": 87.84,
+      "peak_rss_mb_node_after_gc": 86.11,
+      "peak_rss_mb_workerd": 252.27,
+      "rss_settled_mb_node": 69.68,
+      "rss_settled_mb_workerd": 102.93,
+      "rss_delta_over_baseline_mb_node": 19.26,
+      "rss_delta_over_baseline_mb_workerd": 44.68,
+      "warmed_memory_mb_node": 16.45,
+      "warmed_memory_mb_workerd": 4.39,
+      "warmed_rss_mb_node": 66.87,
+      "warmed_rss_mb_workerd": 62.64,
+      "cpu_ms_workerd_mean_per_invocation": 0.16,
+      "response_bytes_node": {
+        "bytes": 60000,
+        "expected": 60000,
+        "status": 200
+      },
+      "response_bytes_workerd": {
+        "bytes": 60000,
+        "status": 200
+      },
+      "samples": {
+        "scored_per_run": 500,
+        "runs": 5,
+        "warmup_discarded_per_run": 20
+      }
+    },
+    "/json-4k": {
+      "cpu_ms_node": {
+        "n": 500,
+        "p50": 0.013,
+        "p95": 0.531,
+        "p99": 0.733,
+        "max": 1.359,
+        "mean": 0.09,
+        "min": 0.009
+      },
+      "cpu_ms_node_pooled_5_runs": {
+        "n": 2500,
+        "p50": 0.013,
+        "p95": 0.48,
+        "p99": 0.713,
+        "max": 1.44,
+        "mean": 0.0833,
+        "min": 0.009
+      },
+      "cpu_ms_node_p95_by_run": [
+        0.531,
+        0.476,
+        0.466,
+        0.485,
+        0.442
+      ],
+      "cpu_ms_node_p95_median": 0.476,
+      "cpu_ms_node_p95_range": [
+        0.442,
+        0.531
+      ],
+      "cpu_ms_node_p50_by_run_median": 0.013,
+      "wall_ms_node": {
+        "n": 2500,
+        "p50": 0.0107,
+        "p95": 0.0863,
+        "p99": 0.0995,
+        "max": 0.1685,
+        "mean": 0.02,
+        "min": 0.0087
+      },
+      "wall_ms_workerd": {
+        "n": 2500,
+        "p50": 0.1127,
+        "p95": 0.3525,
+        "p99": 0.8614,
+        "max": 2.8127,
+        "mean": 0.1391,
+        "min": 0.0547
+      },
+      "wall_ms_workerd_p95_by_run": [
+        0.254,
+        0.6128,
+        0.4384,
+        0.1062,
+        0.2741
+      ],
+      "wall_ms_workerd_p95_median": 0.2741,
+      "peak_rss_mb_node": 87.84,
+      "peak_rss_mb_node_after_gc": 86.11,
+      "peak_rss_mb_workerd": 252.27,
+      "rss_settled_mb_node": 74,
+      "rss_settled_mb_workerd": 107.29,
+      "rss_delta_over_baseline_mb_node": 23.56,
+      "rss_delta_over_baseline_mb_workerd": 49.04,
+      "warmed_memory_mb_node": 19.26,
+      "warmed_memory_mb_workerd": 45,
+      "warmed_rss_mb_node": 69.68,
+      "warmed_rss_mb_workerd": 103.25,
+      "cpu_ms_workerd_mean_per_invocation": 0.08,
+      "response_bytes_node": {
+        "bytes": 4000,
+        "expected": 4000,
+        "status": 200
+      },
+      "response_bytes_workerd": {
+        "bytes": 4000,
+        "status": 200
+      },
+      "samples": {
+        "scored_per_run": 500,
+        "runs": 5,
+        "warmup_discarded_per_run": 20
+      }
+    },
+    "/json-200k": {
+      "cpu_ms_node": {
+        "n": 500,
+        "p50": 0.256,
+        "p95": 1.242,
+        "p99": 1.483,
+        "max": 2.274,
+        "mean": 0.2961,
+        "min": 0.057
+      },
+      "cpu_ms_node_pooled_5_runs": {
+        "n": 2500,
+        "p50": 0.26,
+        "p95": 1.285,
+        "p99": 1.599,
+        "max": 2.57,
+        "mean": 0.2919,
+        "min": 0.053
+      },
+      "cpu_ms_node_p95_by_run": [
+        1.242,
+        0.995,
+        1.055,
+        1.323,
+        1.362
+      ],
+      "cpu_ms_node_p95_median": 1.242,
+      "cpu_ms_node_p95_range": [
+        0.995,
+        1.362
+      ],
+      "cpu_ms_node_p50_by_run_median": 0.261,
+      "wall_ms_node": {
+        "n": 2500,
+        "p50": 0.1858,
+        "p95": 0.3013,
+        "p99": 0.3457,
+        "max": 1.2669,
+        "mean": 0.1853,
+        "min": 0.0532
+      },
+      "wall_ms_workerd": {
+        "n": 2500,
+        "p50": 0.5662,
+        "p95": 1.2911,
+        "p99": 2.3101,
+        "max": 3.8296,
+        "mean": 0.6694,
+        "min": 0.2865
+      },
+      "wall_ms_workerd_p95_by_run": [
+        1.2045,
+        1.2492,
+        1.2949,
+        1.2988,
+        1.3397
+      ],
+      "wall_ms_workerd_p95_median": 1.2949,
+      "peak_rss_mb_node": 87.84,
+      "peak_rss_mb_node_after_gc": 86.11,
+      "peak_rss_mb_workerd": 252.27,
+      "rss_settled_mb_node": 77.03,
+      "rss_settled_mb_workerd": 181.91,
+      "rss_delta_over_baseline_mb_node": 26.59,
+      "rss_delta_over_baseline_mb_workerd": 123.64,
+      "warmed_memory_mb_node": 32.31,
+      "warmed_memory_mb_workerd": 49.31,
+      "warmed_rss_mb_node": 82.73,
+      "warmed_rss_mb_workerd": 107.56,
+      "cpu_ms_workerd_mean_per_invocation": 0.34,
+      "response_bytes_node": {
+        "bytes": 200000,
+        "expected": 200000,
+        "status": 200
+      },
+      "response_bytes_workerd": {
+        "bytes": 200000,
+        "status": 200
+      },
+      "samples": {
+        "scored_per_run": 500,
+        "runs": 5,
+        "warmup_discarded_per_run": 20
+      }
+    },
+    "/sse": {
+      "cpu_ms_node": {
+        "n": 500,
+        "p50": 0.189,
+        "p95": 1.372,
+        "p99": 1.592,
+        "max": 2.009,
+        "mean": 0.3467,
+        "min": 0.136
+      },
+      "cpu_ms_node_pooled_5_runs": {
+        "n": 2500,
+        "p50": 0.195,
+        "p95": 1.474,
+        "p99": 1.688,
+        "max": 2.236,
+        "mean": 0.3654,
+        "min": 0.136
+      },
+      "cpu_ms_node_p95_by_run": [
+        1.372,
+        1.54,
+        1.487,
+        1.51,
+        1.435
+      ],
+      "cpu_ms_node_p95_median": 1.487,
+      "cpu_ms_node_p95_range": [
+        1.372,
+        1.54
+      ],
+      "cpu_ms_node_p50_by_run_median": 0.197,
+      "wall_ms_node": {
+        "n": 2500,
+        "p50": 0.1923,
+        "p95": 0.3019,
+        "p99": 0.3413,
+        "max": 0.5649,
+        "mean": 0.2021,
+        "min": 0.1354
+      },
+      "wall_ms_workerd": {
+        "n": 2500,
+        "p50": 1.829,
+        "p95": 3.5829,
+        "p99": 5.5766,
+        "max": 12.9298,
+        "mean": 2.0672,
+        "min": 1.5345
+      },
+      "wall_ms_workerd_p95_by_run": [
+        3.8781,
+        3.0705,
+        3.4516,
+        3.6775,
+        2.9554
+      ],
+      "wall_ms_workerd_p95_median": 3.4516,
+      "peak_rss_mb_node": 87.84,
+      "peak_rss_mb_node_after_gc": 86.11,
+      "peak_rss_mb_workerd": 252.27,
+      "rss_settled_mb_node": 85.36,
+      "rss_settled_mb_workerd": 244.44,
+      "rss_delta_over_baseline_mb_node": 34.92,
+      "rss_delta_over_baseline_mb_workerd": 185.9,
+      "warmed_memory_mb_node": 33.05,
+      "warmed_memory_mb_workerd": 132.23,
+      "warmed_rss_mb_node": 83.49,
+      "warmed_rss_mb_workerd": 190.5,
+      "cpu_ms_workerd_mean_per_invocation": 1.9,
+      "response_bytes_node": {
+        "bytes": 200000,
+        "expected": 200000,
+        "status": 200
+      },
+      "response_bytes_workerd": {
+        "bytes": 200000,
+        "status": 200
+      },
+      "samples": {
+        "scored_per_run": 500,
+        "runs": 5,
+        "warmup_discarded_per_run": 20
+      }
+    },
+    "/manifest": {
+      "cpu_ms_node": {
+        "n": 500,
+        "p50": 0.083,
+        "p95": 0.918,
+        "p99": 1.171,
+        "max": 1.241,
+        "mean": 0.1722,
+        "min": 0.076
+      },
+      "cpu_ms_node_pooled_5_runs": {
+        "n": 2500,
+        "p50": 0.084,
+        "p95": 0.954,
+        "p99": 1.241,
+        "max": 1.522,
+        "mean": 0.1779,
+        "min": 0.076
+      },
+      "cpu_ms_node_p95_by_run": [
+        0.918,
+        0.924,
+        1.106,
+        0.671,
+        1.11
+      ],
+      "cpu_ms_node_p95_median": 0.924,
+      "cpu_ms_node_p95_range": [
+        0.671,
+        1.11
+      ],
+      "cpu_ms_node_p50_by_run_median": 0.084,
+      "wall_ms_node": {
+        "n": 2500,
+        "p50": 0.0833,
+        "p95": 0.185,
+        "p99": 0.1991,
+        "max": 0.2279,
+        "mean": 0.0948,
+        "min": 0.0756
+      },
+      "wall_ms_workerd": {
+        "n": 2500,
+        "p50": 0.1493,
+        "p95": 0.5383,
+        "p99": 0.8746,
+        "max": 1.745,
+        "mean": 0.21,
+        "min": 0.0987
+      },
+      "wall_ms_workerd_p95_by_run": [
+        0.6623,
+        0.58,
+        0.5123,
+        0.5371,
+        0.3125
+      ],
+      "wall_ms_workerd_p95_median": 0.5371,
+      "peak_rss_mb_node": 87.84,
+      "peak_rss_mb_node_after_gc": 86.11,
+      "peak_rss_mb_workerd": 252.27,
+      "rss_settled_mb_node": 86.11,
+      "rss_settled_mb_workerd": 244.86,
+      "rss_delta_over_baseline_mb_node": 35.67,
+      "rss_delta_over_baseline_mb_workerd": 186.32,
+      "warmed_memory_mb_node": 35.49,
+      "warmed_memory_mb_workerd": 186.1,
+      "warmed_rss_mb_node": 85.93,
+      "warmed_rss_mb_workerd": 244.64,
+      "cpu_ms_workerd_mean_per_invocation": 0.14,
+      "response_bytes_node": {
+        "bytes": 219,
+        "expected": null,
+        "status": 200
+      },
+      "response_bytes_workerd": {
+        "bytes": 219,
+        "status": 200
+      },
+      "samples": {
+        "scored_per_run": 500,
+        "runs": 5,
+        "warmup_discarded_per_run": 20
+      }
+    }
+  },
+  "cold_start": {
+    "node": [
+      {
+        "run": 1,
+        "wall_ms": 1.876,
+        "cpu_ms": 2.868,
+        "rss_mb": 63.22,
+        "bytes": 60000
+      },
+      {
+        "run": 2,
+        "wall_ms": 1.234,
+        "cpu_ms": 1.249,
+        "rss_mb": 63.2,
+        "bytes": 60000
+      },
+      {
+        "run": 3,
+        "wall_ms": 1.251,
+        "cpu_ms": 1.268,
+        "rss_mb": 63.35,
+        "bytes": 60000
+      },
+      {
+        "run": 4,
+        "wall_ms": 1.771,
+        "cpu_ms": 2.637,
+        "rss_mb": 63.27,
+        "bytes": 60000
+      },
+      {
+        "run": 5,
+        "wall_ms": 1.97,
+        "cpu_ms": 2.68,
+        "rss_mb": 63.68,
+        "bytes": 60000
+      }
+    ],
+    "workerd": [
+      {
+        "run": 1,
+        "wall_ms": 21.661,
+        "cpu_ticks_ms": 0,
+        "rss_mb": 61.61,
+        "bytes": 60000
+      },
+      {
+        "run": 2,
+        "wall_ms": 3.121,
+        "cpu_ticks_ms": 0,
+        "rss_mb": 61.42,
+        "bytes": 60000
+      },
+      {
+        "run": 3,
+        "wall_ms": 2.922,
+        "cpu_ticks_ms": 10,
+        "rss_mb": 61.35,
+        "bytes": 60000
+      },
+      {
+        "run": 4,
+        "wall_ms": 2.612,
+        "cpu_ticks_ms": 0,
+        "rss_mb": 61.43,
+        "bytes": 60000
+      },
+      {
+        "run": 5,
+        "wall_ms": 2.96,
+        "cpu_ticks_ms": 0,
+        "rss_mb": 61.15,
+        "bytes": 60000
+      }
+    ]
+  },
+  "verdict": {
+    "token": "MEASURED_UNDER_CEILING",
+    "binding_endpoint_cpu": "/sse",
+    "worst_p95_cpu_ms": 1.372,
+    "worst_workerd_mean_cpu_ms": 1.9,
+    "peak_memory_mb": 98.34,
+    "peak_memory_route": "node",
+    "peak_memory_mb_without_gc": 252.27,
+    "rss_settled_absolute_mb": 244.86,
+    "memory_statistic": "peak RSS of a fresh isolate serving one endpoint (40 invocations), max across endpoints, replicates and routes; phase 1 process-RSS figures are kept under memory_phase_1_process_rss",
+    "cpu_headroom_pct": 86.3,
+    "memory_headroom_pct": 23.2,
+    "cpu_fails": false,
+    "memory_fails": false,
+    "note": "Headroom is computed against the deciding statistic: the highest per-endpoint p95 CPU (Node, 500 scored samples) and the highest fresh-isolate peak RSS across both routes."
+  },
+  "assumptions": {
+    "first_pass_8ms": {
+      "assumed_ms": 8,
+      "measured_p95_ms": 1.372,
+      "label": "CONSERVATIVE"
+    },
+    "second_pass_25ms": {
+      "assumed_ms": 25,
+      "measured_p95_ms": 1.372,
+      "label": "CONSERVATIVE"
+    },
+    "assumed_512mb_isolate": {
+      "assumed_mb": 512,
+      "measured_peak_mb": 186.1,
+      "note": "The 512 MB figure was an assumption; the published ceiling is 128 MB. Measured peak is reported against 128 MB for the verdict and against 512 MB only to show how far the assumption was from the code's actual footprint."
+    }
+  },
+  "repeatability": {
+    "method": "Timer noise makes byte-identical repeat runs impossible, so 5 independent runs per route are published with the median and range of each endpoint's p95.",
+    "runs_per_route": 5
+  },
+  "inputs_sha256": {
+    "Website/hosting.html": "87a37c5f8a2aba6c0e427f568d816e5a5f4640d8daba1dd45d2f125487489d05",
+    "Website/styles.css": "34bd2818418d552e5479d5e7880b86306fba693b3969bbae99a8f49cf0e9a622",
+    "Website/wiki.js": "8ba17303fd3d0c548f6d293d38bec0f5c36c41d96708226a53e72368153a056e",
+    "inputs.json": "c249afbcc19d149604f6e597c1ca049c6cca5f6b64bce1e5976803d783871561",
+    "worker.generated.mjs": "bc3bf2a0b24e7b6c41530ebfd1f1eb8c091dd21e0274faafe285d2448255fcbb",
+    "harness.mjs": "bbf5c52c419e3ac221e2e8ab11e4653f98c8d7bef2957d111546771ac0e5d82e",
+    "make-inputs.mjs": "871b8af18cacc3472c4de2b4561d86d8aaf365131d0489d1fcd6c37cbd5d2b57",
+    "node-route.mjs": "15ee79478c50a57f77dfe7459b480340f468ed25f5d5a7d989367ad786a5e83e",
+    "run.mjs": "b83757526be98d0390d265338a0440aad46931da00645d71688231f9def6af07",
+    "workerd.capnp": "67bd08d71508824f4de65ade9f625116e39396a4146e24adfa1d9943a6d30ac0"
+  },
+  "results_sha256_note": "sha256 of this file as written (excluding this field) is recorded in the handoff and in inputs-manifest.json.results_sha256.",
+  "memory_phase_1_process_rss": {
+    "statistic": "peak process RSS during the 500-invocation scored block (phase 1)",
+    "peak_memory_mb": 186.1,
+    "peak_memory_mb_without_gc": 252.27,
+    "rss_settled_absolute_mb": 244.86,
+    "token_if_used": "MEMORY_BINDS",
+    "why_replaced": "process RSS over 1,000 back-to-back 200 KB responses rises with garbage not yet collected (no isolate heap limit is reached at 4 GB), so it measures the runner's garbage debt, not the isolate's requirement",
+    "per_endpoint": {
+      "/html": {
+        "peak_rss_mb_node": 87.84,
+        "peak_rss_mb_workerd": 252.27,
+        "rss_settled_mb_node": 69.68,
+        "rss_settled_mb_workerd": 102.93,
+        "warmed_rss_mb_node": 66.87,
+        "warmed_rss_mb_workerd": 62.64
+      },
+      "/json-4k": {
+        "peak_rss_mb_node": 87.84,
+        "peak_rss_mb_workerd": 252.27,
+        "rss_settled_mb_node": 74,
+        "rss_settled_mb_workerd": 107.29,
+        "warmed_rss_mb_node": 69.68,
+        "warmed_rss_mb_workerd": 103.25
+      },
+      "/json-200k": {
+        "peak_rss_mb_node": 87.84,
+        "peak_rss_mb_workerd": 252.27,
+        "rss_settled_mb_node": 77.03,
+        "rss_settled_mb_workerd": 181.91,
+        "warmed_rss_mb_node": 82.73,
+        "warmed_rss_mb_workerd": 107.56
+      },
+      "/sse": {
+        "peak_rss_mb_node": 87.84,
+        "peak_rss_mb_workerd": 252.27,
+        "rss_settled_mb_node": 85.36,
+        "rss_settled_mb_workerd": 244.44,
+        "warmed_rss_mb_node": 83.49,
+        "warmed_rss_mb_workerd": 190.5
+      },
+      "/manifest": {
+        "peak_rss_mb_node": 87.84,
+        "peak_rss_mb_workerd": 252.27,
+        "rss_settled_mb_node": 86.11,
+        "rss_settled_mb_workerd": 244.86,
+        "warmed_rss_mb_node": 85.93,
+        "warmed_rss_mb_workerd": 244.64
+      }
+    }
+  },
+  "memory_phase_2_fresh_isolate": {
+    "method": "fresh isolate per endpoint, 40 invocations, RSS sampled after each, baseline = pre-invocation RSS of the same process",
+    "replicates_per_endpoint_per_route": 3,
+    "burst_invocations": 40,
+    "sampling": "RSS read from /proc/<pid>/status after every invocation; Node route collects (--expose-gc) before each read; baseline = same process before its first invocation",
+    "per_endpoint": {
+      "/html": {
+        "workerd": {
+          "peak_mb": 63.53,
+          "delta_mb": 5.1,
+          "baseline_mb": 58.57
+        },
+        "node": {
+          "peak_mb": 90.73,
+          "delta_mb": 0,
+          "baseline_mb": 90.73
+        }
+      },
+      "/json-4k": {
+        "workerd": {
+          "peak_mb": 61.83,
+          "delta_mb": 3.46,
+          "baseline_mb": 58.35
+        },
+        "node": {
+          "peak_mb": 81.09,
+          "delta_mb": 0,
+          "baseline_mb": 81.09
+        }
+      },
+      "/json-200k": {
+        "workerd": {
+          "peak_mb": 68.93,
+          "delta_mb": 10.43,
+          "baseline_mb": 58.54
+        },
+        "node": {
+          "peak_mb": 98.34,
+          "delta_mb": 0,
+          "baseline_mb": 98.34
+        }
+      },
+      "/sse": {
+        "workerd": {
+          "peak_mb": 87.49,
+          "delta_mb": 29.32,
+          "baseline_mb": 58.22
+        },
+        "node": {
+          "peak_mb": 97.82,
+          "delta_mb": 0,
+          "baseline_mb": 97.82
+        }
+      },
+      "/manifest": {
+        "workerd": {
+          "peak_mb": 66.36,
+          "delta_mb": 7.98,
+          "baseline_mb": 57.93
+        },
+        "node": {
+          "peak_mb": 95.98,
+          "delta_mb": 0,
+          "baseline_mb": 95.98
+        }
+      }
+    },
+    "peak": {
+      "workerd_mb": 87.49,
+      "node_mb": 98.34,
+      "workerd_delta_mb": 29.32,
+      "node_delta_mb": 0
+    }
+  }
+}

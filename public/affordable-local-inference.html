@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Affordable local inference — Interests</title>
+<link rel="stylesheet" href="styles.css"><script defer src="wiki.js"></script></head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="index.html">Interests research</a><span class="site-scope">Local research wiki</span></header>
+<div class="wiki-layout">
+<aside class="topic-sidebar">
+<details class="topic-menu" open><summary>Browse topics</summary>
+<nav class="topic-nav" aria-label="Topics">
+<ul><li><a href="index.html">Topic index</a></li></ul>
+<p>Models &amp; agents</p>
+<ul>
+<li><a href="llms.html">LLMs</a></li>
+<li><a href="affordable-local-inference.html" aria-current="page">Affordable local inference</a></li>
+<li><a href="autonomous-agents.html">Autonomous agents</a></li>
+<li><a href="ai-harnesses.html">AI harnesses</a></li>
+</ul>
+<p>Language &amp; analysis</p>
+<ul>
+<li><a href="syntax-parsers.html">Syntax parsers</a></li>
+<li><a href="rhetoric-models.html">AI for rhetorical analysis</a></li>
+</ul>
+<p>Creative work</p>
+<ul>
+<li><a href="music-production.html">Music production</a></li>
+<li><a href="video-production.html">Video production</a></li>
+</ul>
+<p>Business</p>
+<ul>
+<li><a href="money-with-ai.html">Making money with AI</a></li>
+<li><a href="hosting.html">Web hosting</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main-content" tabindex="-1"><h1>Affordable local inference</h1>
+<p><strong>Best capacity value among the complete systems checked:</strong> the 128 GB Bosgame M5 at $3,099. It costs $400 more than the cheaper 64 GB M5 Pro Mac mini configuration checked. It costs $2,300 less than the 128 GB M5 Max Mac Studio.<sup class="citation"><a href="#s28">[28]</a><a href="#s29">[29]</a><a href="#s30">[30]</a></sup></p>
+<p>If faster MLX inference is worth the price on your workload, choose the Studio. A same-chip laptop benchmark supports testing that option. It does not support treating the laptop rate as a Studio measurement.<sup class="citation"><a href="#s23">[23]</a></sup></p>
+<h2>Purchase price and fast memory</h2>
+<p>US prices checked on November 23, 2026, before tax and shipping unless noted. Dollars per GB use the marketed memory capacity. Unified memory is shared with the OS. Separate GPUs have separate VRAM pools. The nominal capacities do not deduct space for the KV cache, runtime buffers or other applications. Card-only figures omit the host, cooling and power. Bandwidth is peak per chip or per card. It is not additive across a rig.</p>
+<div class="table-scroll" role="region" aria-label="Price per advertised GB, not price per GB of model weights" tabindex="0"><table><caption>Price per advertised GB, not price per GB of model weights</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Memory and peak bandwidth</th><th scope="col">Price basis</th><th scope="col">$/GB</th></tr></thead><tbody>
+<tr><th scope="row">Mac mini M5 Pro</th><td>64 GB shared, 307 GB/s</td><td>$2,699 (16 GPU cores, 512 GB SSD); $3,199 (20 GPU cores, 1 TB SSD; benchmark configuration by GPU and RAM)</td><td>$42.17 / $49.98<sup class="citation"><a href="#s9">[9]</a><a href="#s26">[26]</a><a href="#s30">[30]</a></sup></td></tr>
+<tr><th scope="row">Bosgame M5, Ryzen AI Max+ 395</th><td>128 GB shared, 256 GB/s theoretical; ~215 GB/s GPU bandwidth measured on a different Strix Halo system</td><td>$3,099 (128 GB/2 TB, US variant shown in stock); reviewer assigned 96 GB to the GPU under Windows</td><td>$24.21 installed; $32.28 per GB assigned in that Windows setup<sup class="citation"><a href="#s2">[2]</a><a href="#s14">[14]</a><a href="#s28">[28]</a></sup></td></tr>
+<tr><th scope="row">Mac Studio M5 Max (40 GPU cores)</th><td>128 GB shared, 614 GB/s</td><td>$5,399 (1 TB SSD)</td><td>$42.18<sup class="citation"><a href="#s8">[8]</a><a href="#s29">[29]</a></sup></td></tr>
+<tr><th scope="row">Used RTX 3090 CUDA rig</th><td>24 GB per card; 3 cards = 72 GB, 4 = 96 GB nominal. 936 GB/s per ASUS Strix 3090 (19.5 Gbps × 384 ÷ 8).</td><td>$1,300 for one non-parts listing on Jawa; three/four at that price would be $3,900/$5,200 before the host. Not a bundle quote or a completed sale.</td><td>$54.17 cards only<sup class="citation"><a href="#s10">[10]</a><a href="#s25">[25]</a></sup></td></tr>
+<tr><th scope="row">Sparkle Intel Arc Pro B60 blower</th><td>24 GB dedicated, 456 GB/s per card</td><td>$799 US launch MSRP; current US street price not verified. Separately, the benchmark author records an A$1,240 Australian price on October 7 (A$51.67/GB; not converted).</td><td>$33.29 at US MSRP, card only<sup class="citation"><a href="#s5">[5]</a><a href="#s20">[20]</a><a href="#s21">[21]</a></sup></td></tr>
+</tbody></table></div>
+<h2>Measured prefill and generation</h2>
+<p>All throughput figures are tokens/s, reported by the people who ran the tests. <code>pp512</code> and <code>tg128</code> mean processing 512 prompt tokens and generating 128 tokens. The llama.cpp microbenchmarks usually measure those phases separately. The MLX harness decodes after the prompt. Different quantizations, context depths and runtimes prevent a clean speed ranking.</p>
+<div class="table-scroll" role="region" aria-label="Selected firsthand runs, not a common leaderboard" tabindex="0"><table><caption>Selected firsthand runs, not a common leaderboard</caption><thead><tr><th scope="col">Machine / runtime</th><th scope="col">Model</th><th scope="col">Prompt processing</th><th scope="col">Generation</th></tr></thead><tbody>
+<tr><th scope="row">M5 Pro Mac mini, 20 GPU cores / llama.cpp Metal</th><td>Qwen3.8-27B Q8_0</td><td>414.75 pp512; 191.74 at 64K depth</td><td>10.12 tg128; 8.28 at 64K depth<sup class="citation"><a href="#s31">[31]</a></sup></td></tr>
+<tr><th scope="row">Beelink Strix Halo / llama.cpp b11146 Vulkan</th><td>gpt-oss-120b MXFP4</td><td>772.03 pp512; 289.95 pp65536 (one run)</td><td>56.14 tg128<sup class="citation"><a href="#s1">[1]</a></sup></td></tr>
+<tr><th scope="row">Framework Strix Halo / llama.cpp HIP</th><td>Shisa V2 70B i1-Q4_K_M (dense)</td><td>94.7 pp512</td><td>4.5 tg128 in the same run; 41,522 MiB peak observed<sup class="citation"><a href="#s2">[2]</a></sup></td></tr>
+<tr><th scope="row">Bosgame M5 / llama.cpp server with MTP</th><td>Qwen3.8 Q8</td><td>26.77 s to first token for distinct uncached prompts of about 6.3K tokens; not pure prefill tok/s</td><td>15.22 streamed output tok/s<sup class="citation"><a href="#s37">[37]</a></sup></td></tr>
+<tr><th scope="row">M5 Max MacBook Pro, 128 GB / mlxcel (MLX)</th><td>gpt-oss-120b-4bit</td><td>1,585.03, 512-token prompt</td><td>113.56, 128 tokens after prompt; same M5 Max chip family, not a Mac Studio run<sup class="citation"><a href="#s23">[23]</a></sup></td></tr>
+<tr><th scope="row">M2 Ultra Mac Studio-class, 192 GB / llama.cpp Metal</th><td>gpt-oss-120b MXFP4</td><td>1,244.57 pp2048</td><td>79.68 tg128; older Apple desktop silicon, not an M5 proxy<sup class="citation"><a href="#s17">[17]</a></sup></td></tr>
+<tr><th scope="row">4× RTX 3090 / llama.cpp-derived TurboPrefill project</th><td>gpt-oss-120b; separately Llama-3-70B</td><td>At 16K: 1,477 → 2,758 for gpt-oss; 400 → 1,208 for Llama-3, pipeline baseline → custom fork</td><td>Not reported for these runs<sup class="citation"><a href="#s16">[16]</a></sup></td></tr>
+<tr><th scope="row">2× RTX 3090 (one external) / llama.cpp CUDA + CPU</th><td>gpt-oss-120b MXFP4, 24 layers offloaded</td><td>544.36 pp2048</td><td>7.09 tg128 at the same 2,048-token microbatch setting; not representative of a fully resident rig<sup class="citation"><a href="#s3">[3]</a></sup></td></tr>
+<tr><th scope="row">3× RTX 4090 / llama.cpp CUDA</th><td>gpt-oss-120b MXFP4, fully in VRAM</td><td>5,499.52 pp4096</td><td>180.29 tg128; one run, not a result for the priced 3090 cards<sup class="citation"><a href="#s33">[33]</a></sup></td></tr>
+<tr><th scope="row">1× Arc Pro B60 / unpatched llama.cpp b11524 Vulkan</th><td>Qwen3.8-27B UD-Q4_K_M</td><td>589 at empty context, 118 at 32K depth; patched run: 420 at 32K</td><td>16.01 tg32 at empty context, 14.45 at 32K; no drafter<sup class="citation"><a href="#s5">[5]</a></sup></td></tr>
+</tbody></table></div>
+<h2>What to buy for the workload</h2>
+<ul>
+<li><strong>About 30B:</strong> If the target quant fits in 24 GB with your context, a B60 is a lower-upfront-cost upgrade for an existing compatible PC. Its tested 27B Q4 workload fit. The 27B Q8 file from the separate Mac mini test alone was ~27 GiB. Choose the 64 GB mini for heavier quants, context headroom or macOS. Do not choose it because its Q8 speed beats the B60’s Q4 result.<sup class="citation"><a href="#s5">[5]</a><a href="#s21">[21]</a><a href="#s31">[31]</a></sup></li>
+<li><strong>Dense 70B:</strong> The 128 GB Strix Halo tier buys memory headroom, not necessarily fast dense decode. A measured example used ~41 GiB and generated 4.5 tok/s. If multi-GPU CUDA is already available, test it on the intended quant and context before you buy a new system. The four-3090 result establishes a prefill advantage from a custom fork. It does not establish a verified decode rate.<sup class="citation"><a href="#s2">[2]</a><a href="#s16">[16]</a></sup></li>
+<li><strong>120B-class MoE:</strong> The tested gpt-oss GGUF alone is 59.02 GiB. A 64 GB unified system leaves little room beyond the weights. Even 72 GB of split VRAM must be checked with the intended cache and per-card allocations. OpenAI lists 117B total and 5.1B active parameters. Its decode rate is therefore not a proxy for denser models or for every 120B MoE. On one 128 GB Strix Halo run, Nemotron 3 Super 120B-A12B at UD-IQ4_XS measured 18.24 tg128. gpt-oss measured 56.14 with another build and quant.<sup class="citation"><a href="#s1">[1]</a><a href="#s17">[17]</a><a href="#s32">[32]</a></sup></li>
+<li><strong>Buying a multi-GPU host from scratch:</strong> At the observed 3090 ask, three cards alone exceed the complete Bosgame price. At MSRP, three B60s cost $2,397 for 72 GB nominal before the host. That is price arithmetic. It is not evidence of a working 120B configuration or of its speed. Before you buy either rig, require a measured fit and speed on your exact backend and PCIe layout.<sup class="citation"><a href="#s10">[10]</a><a href="#s20">[20]</a><a href="#s21">[21]</a></sup></li>
+</ul>
+<p><strong>Next test:</strong> Match the exact gpt-oss-120b MXFP4 GGUF, llama.cpp revision, cache precision and context on three systems. The systems are a retail Bosgame M5, the configured M5 Max Studio and a fully resident multi-GPU CUDA/Arc rig. Record 512- and 8,192-token prefill, decode with an 8K cache, time to first token, peak device memory and wall power. A second matched dense 70B run can test whether the buying order holds beyond MoE. No comparable ownership cost or purchase checkout was measured here.</p>
+<h2>Sources</h2>
+<ol>
+<li id="s1" value="1"><a href="https://raw.githubusercontent.com/Strix-Halo/strix-halo-guide/main/BENCHMARKS.md">Strix Halo Guide — Beelink b11146 re-check and Nemotron runs</a></li>
+<li id="s2" value="2"><a href="https://raw.githubusercontent.com/lhl/strix-halo-testing/main/llm-bench/README.md">Lawrence Lee — Framework Desktop performance logs and GPU bandwidth</a></li>
+<li id="s3" value="3"><a href="https://gist.githubusercontent.com/slewsys/da27a118587b6a50abe1218c55f215a0/raw">slewsys — direct llama-bench logs on internal and external RTX 3090s</a></li>
+<li id="s5" value="5"><a href="https://edagher92-coder.github.io/arc-llm-lab">Elie Dagher — B60 bench logs, variants, and dated Australian price notes</a></li>
+<li id="s8" value="8"><a href="https://www.apple.com/mac-studio/specs">Apple — Mac Studio specifications</a></li>
+<li id="s9" value="9"><a href="https://www.apple.com/mac-mini/specs">Apple — Mac mini specifications</a></li>
+<li id="s10" value="10"><a href="https://www.jawa.gg/parts/gpus/geforce-rtx-3090-5e593">Jawa — RTX 3090 marketplace listings</a></li>
+<li id="s14" value="14"><a href="https://hwbusters.com/systems/bosgame-m5-ai-pc-review-strix-halo-vs-asus-gx10/8">Hardware Busters — Bosgame Windows memory allocation and configuration</a></li>
+<li id="s16" value="16"><a href="https://raw.githubusercontent.com/sergey-automation/TurboPrefill/main/README.md">TurboPrefill author — RTX 3090 pipeline and fork prefill results</a></li>
+<li id="s17" value="17"><a href="https://github.com/ggml-org/llama.cpp/discussions/15396">llama.cpp maintainers and contributors — gpt-oss benchmark thread (M2 Ultra section)</a></li>
+<li id="s20" value="20"><a href="https://download.intel.com/newsroom/2025/client-computing/Intel-Arc-Pro-B60-Data-Sheet.pdf">Intel — Arc Pro B60 data sheet</a></li>
+<li id="s21" value="21"><a href="https://sparkle.com.tw/en/sparkle-news/view/93E0b95ea8A0">Sparkle — B60 blower launch MSRP</a></li>
+<li id="s23" value="23"><a href="https://raw.githubusercontent.com/lablup/mlxcel/main/docs/benchmark_results/model_tests_m5max.md">Lablup — M5 Max mlxcel tables and run methods</a></li>
+<li id="s25" value="25"><a href="https://rog.asus.com/graphics-cards/graphics-cards/rog-strix/rog-strix-rtx3090-o24g-gaming-model/spec">ASUS — ROG Strix RTX 3090 memory speed and interface</a></li>
+<li id="s26" value="26"><a href="https://www.apple.com/shop/buy-mac/mac-mini/m5-pro-chip-18-core-cpu-20-core-gpu-64gb-memory-1tb-storage">Apple US — Mac mini M5 Pro 20-GPU-core 64 GB configuration</a></li>
+<li id="s28" value="28"><a href="https://www.bosgame.com/products/bosgame-m5-ai-mini-desktop-ryzen-ai-max-395-96gb-128gb-2tb?variant=46726110675107">Bosgame US — 128 GB/2 TB listing</a></li>
+<li id="s29" value="29"><a href="https://www.apple.com/shop/buy-mac/mac-studio/m5-max-chip-18-core-cpu-40-core-gpu-128gb-memory-1tb-storage">Apple US — Mac Studio M5 Max 128 GB configuration</a></li>
+<li id="s30" value="30"><a href="https://www.apple.com/shop/buy-mac/mac-mini/m5-pro-chip-15-core-cpu-16-core-gpu-64gb-memory-512gb-storage">Apple US — Mac mini M5 Pro 16-GPU-core 64 GB configuration</a></li>
+<li id="s31" value="31"><a href="https://raw.githubusercontent.com/eltoncarr/mac-mini-benchmarks/main/results/20261010-1905_Qwen3.8-27B_q8_0_final/summary.md">Elton Carr — M5 Pro Mac mini Q8 run and context-depth sweep</a></li>
+<li id="s32" value="32"><a href="https://raw.githubusercontent.com/openai/gpt-oss/main/README.md">OpenAI — gpt-oss reference model specs</a></li>
+<li id="s33" value="33"><a href="https://github.com/ggml-org/llama.cpp/discussions/18049">Johannes Gaessler — llama.cpp fitting benchmark for 1–4 RTX 4090s</a></li>
+<li id="s37" value="37"><a href="https://hwbusters.com/systems/bosgame-m5-ai-pc-review-strix-halo-vs-asus-gx10/4">Hardware Busters — firsthand Bosgame M5 server workload</a></li>
+</ol>
+</main>
+</div></body></html>

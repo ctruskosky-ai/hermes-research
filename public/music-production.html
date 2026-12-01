@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Music Production — Interests</title>
+<link rel="stylesheet" href="styles.css"><script defer src="wiki.js"></script></head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="index.html">Interests research</a><span class="site-scope">Local research wiki</span></header>
+<div class="wiki-layout">
+<aside class="topic-sidebar">
+<details class="topic-menu" open><summary>Browse topics</summary>
+<nav class="topic-nav" aria-label="Topics">
+<ul><li><a href="index.html">Topic index</a></li></ul>
+<p>Models &amp; agents</p>
+<ul>
+<li><a href="llms.html">LLMs</a></li>
+<li><a href="affordable-local-inference.html">Affordable local inference</a></li>
+<li><a href="autonomous-agents.html">Autonomous agents</a></li>
+<li><a href="ai-harnesses.html">AI harnesses</a></li>
+</ul>
+<p>Language &amp; analysis</p>
+<ul>
+<li><a href="syntax-parsers.html">Syntax parsers</a></li>
+<li><a href="rhetoric-models.html">AI for rhetorical analysis</a></li>
+</ul>
+<p>Creative work</p>
+<ul>
+<li><a href="music-production.html" aria-current="page">Music production</a></li>
+<li><a href="video-production.html">Video production</a></li>
+</ul>
+<p>Business</p>
+<ul>
+<li><a href="money-with-ai.html">Making money with AI</a></li>
+<li><a href="hosting.html">Web hosting</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main-content" tabindex="-1"><h1>Music Production</h1>
+<p><strong>Research question:</strong> Can AI turn a rough performance into editable notes without choosing the arrangement, instrument sounds, or final phrasing?</p>
+<h2>Finding: turn an isolated recording into a MIDI sketch</h2>
+<p>Spotify’s Basic Pitch transcribes audio to MIDI, including overlapping notes from a polyphonic instrument. Spotify recommends transcribing one instrument at a time.<sup><a href="#sS1">[1]</a></sup> The output can be imported into a digital audio workstation (DAW) for editing.<sup><a href="#sS2">[2]</a></sup> The workflow to test is to transcribe a dry phrase, correct the notes and timing, and then choose the virtual instrument and articulation yourself. Keep the source take for comparison.</p>
+<h2 id="basic-pitch-bend-test">Test: do two overlapping bends survive MIDI export?</h2>
+<p><strong>Yes, for these three synthetic notes.</strong> On Basic Pitch v0.4.0 (<code>9991303bba609a3b93089d13ec80d1d495083596</code>), <code>multiple_pitch_bends=True</code> serialized both overlapping bend curves on separate MIDI channels. The default exported all three notes at the same onsets and ends but wrote only the isolated control’s bend curve. See the <a href="evidence/basic-pitch-results.json">recorded MIDI events</a>.</p>
+<p><strong>Source expectation:</strong> The default sets the bend lists of overlapping notes to <code>None</code> and groups all notes into one instrument. Opting in skips that filter and groups notes by pitch, not by individual note occurrence. The CLI exposes this as <code>--multiple-pitch-bends</code>.<sup><a href="#sS3">[3]</a></sup><sup><a href="#sS4">[4]</a></sup> The exporter spreads samples evenly from note start to end. It converts each contour-bin value with <code>round(bins × 4096 / 3)</code>, then clips at the signed wheel limits.<sup><a href="#sS3">[3]</a></sup><sup><a href="#sS9">[9]</a></sup> Spotify’s own helper test checks the filter’s returned events and does not read MIDI bytes. That test passed separately.<sup><a href="#sS5">[5]</a></sup></p>
+<p><strong>Observed, November 23, 2026:</strong> An independent music21 9.7.1 parser read both saved files. It accumulated per-track delta ticks and decoded the two pitch-wheel data bytes into centered signed values.<sup><a href="#sS8">[8]</a></sup> Both files were format 1, with 220 ticks per quarter and 120 BPM. Channels below are zero-based. The pair sounded simultaneously in the MIDI event timeline from tick 550 to 880. Both nonzero bend samples fall within that interval. Every channel, note-on/off tick, and bend tick/value pair matched the expectations in the script.</p>
+<div class="table-scroll" role="region" aria-label="Expected and observed note timing and pitch-wheel messages (identical in this test)" tabindex="0"><table>
+<caption>Expected and observed note timing and pitch-wheel messages (identical in this test)</caption>
+<thead><tr><th scope="col">MIDI pitch and fixture curve (bins)</th><th scope="col">On → off tick (both)</th><th scope="col">Default: channel and (tick, value)</th><th scope="col">Multiple bends: channel and (tick, value)</th></tr></thead>
+<tbody>
+<tr><th scope="row">60, isolated [0, +1, 0]</th><td>55 → 275</td><td>0: (55, 0), (165, +1365), (275, 0)</td><td>0: (55, 0), (165, +1365), (275, 0)</td></tr>
+<tr><th scope="row">64, overlapping [0, +2, 0]</th><td>440 → 880</td><td>0: no wheel events during note</td><td>1: (440, 0), (660, +2731), (880, 0)</td></tr>
+<tr><th scope="row">67, overlapping [0, −3, 0]</th><td>550 → 990</td><td>0: no wheel events during note</td><td>2: (550, 0), (770, −4096), (990, 0)</td></tr>
+</tbody></table></div>
+<h3>Reproduce the exporter test</h3>
+<p>From <code>Website/</code>, with Linux x86-64, Python 3.12 and an existing <code>pip</code> supporting <code>--python</code>, copy the commands below. The runner checks the Git revision and calls the unmodified exporter twice, once omitting the option. It writes both files, reopens their bytes and asserts the literal expected event sequences. ONNX Runtime allows the pinned package to import. No inference model or audio was run. PrettyMIDI 0.2.10 with Mido 1.3.3 wrote the MIDI. music21 parsed it, not Mido.</p>
+<pre><code>work=$(mktemp -d)
+git clone --depth 1 --branch v0.4.0 https://github.com/spotify/basic-pitch.git "$work/upstream"
+python3.12 -m venv --without-pip "$work/venv"
+pip --python "$work/venv/bin/python" --require-virtualenv install -r evidence/basic-pitch-requirements.txt
+pip --python "$work/venv/bin/python" check
+"$work/venv/bin/python" evidence/basic-pitch-bend-check.py "$work/upstream" "$work/output"</code></pre>
+<p>Local evidence: <a href="evidence/basic-pitch-bend-check.py">runner and fixture</a> · <a href="evidence/basic-pitch-requirements.txt">pinned dependencies</a> · <a href="evidence/basic-pitch-results.json">parsed results (JSON)</a> · <a href="evidence/basic-pitch-default.mid">default MIDI</a> · <a href="evidence/basic-pitch-multiple.mid">multiple-bend MIDI</a>. A second run produced byte-identical files in each setting. This does not establish same-pitch bend independence, transcription accuracy, DAW playback fidelity, or editing time savings.</p>
+<h2 id="basic-pitch-audio-test">Audio inference: does an overlapping glide survive?</h2>
+<p><strong>Yes for part of this synthetic glide.</strong> We ran Basic Pitch v0.4.0 on two deterministic, dry 2-second WAVs, rather than injecting MIDI note tuples. A continuous voice starting at MIDI pitch 69 rose by two semitones from 0.950 to 1.130 seconds. The isolated control used the same voice without held pitch 84. Both settings ran the same pinned <code>predict()</code> pipeline with the supplied ICASSP 2022 ONNX model on CPU. The option is passed to the MIDI export path.<sup><a href="#sS10">[10]</a></sup><sup><a href="#sS11">[11]</a></sup><sup><a href="#sS3">[3]</a></sup></p>
+<p>We required both intended pitches to overlap in the opt-in MIDI during the source glide. We then scored the largest absolute nonzero wheel message on the moving note's channel and kept its sign. music21 read the saved MIDI at 220 ticks per quarter and 120 BPM. Both settings gave identical model arrays and pre-export note estimates for each WAV.</p>
+<div class="table-scroll"><table>
+<caption>Observed MIDI pitch-wheel messages on pitch 69 in the scored interval</caption>
+<thead><tr><th scope="col">Audio</th><th scope="col">Default</th><th scope="col"><code>multiple_pitch_bends=True</code></th></tr></thead>
+<tbody>
+<tr><th scope="row">Held pitch 84; ticks [418, 450)</th><td>Channel 0: no wheel events</td><td>Channel 2: six nonzero events; peak +4096 at tick 444 (1.009 s), correct sign. Held pitch on channel 1.</td></tr>
+<tr><th scope="row">Isolated control; ticks [418, 444)</th><td>Channel 0: five nonzero events; peak +2731 at tick 434 (0.986 s), correct sign</td><td>Channel 1: same count, peak, and timestamp</td></tr>
+</tbody></table></div>
+<p>Channels are zero-based. In the overlap WAV, both modes wrote pitch 69 at ticks 112–450 and pitch 84 at 240–715. The transcriber also split the continuous glide into pitches 69 and 71 and added an unintended pitch 96 in the overlap WAV. Pitch 69 ended at 1.023 s, before the source glide ended. The opt-in preserved detected bend data. It did not reconstruct the full two-semitone glide or remove the note errors. No DAW playback or cleanup time was measured.</p>
+<h3 id="reproduce-basic-pitch-audio">Reproduce the audio test</h3>
+<p>From <code>Website/</code>, with Linux x86-64, Python 3.12 and <code>uv</code>:</p>
+<pre><code>work=$(mktemp -d)
+git clone --depth 1 --branch v0.4.0 https://github.com/spotify/basic-pitch.git "$work/upstream"
+uv venv --python python3.12 "$work/venv"
+uv pip sync --python "$work/venv/bin/python" evidence/basic-pitch-requirements.txt
+"$work/venv/bin/python" evidence/basic-pitch-audio-check.py "$work/upstream" "$work/output"</code></pre>
+<p><a href="evidence/basic-pitch-audio-fixture.py">WAV fixture and scoring protocol</a> · <a href="evidence/basic-pitch-audio-check.py">runner</a> · <a href="evidence/basic-pitch-audio-results.json">observed MIDI and inference data (JSON)</a>. A second Python 3.12.3 environment with ONNX Runtime 1.20.1 reproduced both WAVs, all four MIDI files, and the JSON byte-for-byte.</p>
+<h2 id="ir04-timed-comparison">Test: timed cleanup vs manual entry on an expressive 4-bar phrase</h2>
+<p><strong>Result, November 29, 2026: transcription plus cleanup reached faithful MIDI faster than the from-scratch arm, but neither arm produced a turnkey playable part. The DAW step exposed renderer limits that file checks missed.</strong> The fixture was one deterministic 4-bar phrase: an 11.0 s render of <code>reference-performance.mid</code> with 13 notes (11 melody, 2 double-bass). It had two 2-semitone portamentos (one over a held bass note), vibrato inside bands, syncopation and one rushed attack. Basic Pitch v0.4.0 (ONNX, CPU) transcribed it in 7.4 s cold. Two workers, each timing themselves with timestamped logs, then took the raw output or the audio to a musically faithful MIDI. One person (agent) per arm, single run: <em>anecdotal wall-clock, not a human benchmark</em>. The "manual" arm used a DSP f0 tracker as its pitch oracle rather than human ears.</p>
+<div class="table-scroll" role="region" aria-label="Arm scores against ground truth (rescored with the corrected scorer)" tabindex="0"><table>
+<caption>Fidelity vs ground truth — 13 reference notes, exact pitch, onset within &plusmn;50 ms</caption>
+<thead><tr><th scope="col">Arm</th><th scope="col">Notes written</th><th scope="col">Exact matches</th><th scope="col">False notes</th><th scope="col">Median onset error</th><th scope="col">Portamentos</th><th scope="col">Playability</th></tr></thead>
+<tbody>
+<tr><th scope="row">Basic Pitch raw (either mode)</th><td>32</td><td>13 / 13</td><td>19</td><td>6.8 ms</td><td>one of two as bends</td><td>No — vibrato fragments, octave ghosts</td></tr>
+<tr><th scope="row">Timed cleanup (hand-edited)</th><td>13</td><td>12 / 13</td><td>1</td><td>6.3 ms</td><td>Broken RPN encoding (inaudible range)</td><td>13 channels = 13 empty staves</td></tr>
+<tr><th scope="row">Cleanup + scripted merge (&lt;1 s)</th><td>13</td><td>12 / 13</td><td>1</td><td>6.3 ms</td><td>Both survive as bends (&plusmn;2.0 / 1.7 semis)</td><td>Two voices, continuous line</td></tr>
+<tr><th scope="row">Manual entry from audio (DSP-assisted)</th><td>11</td><td>0 / 13</td><td>11</td><td>—</td><td>Both authored as sweeps</td><td>Renders one octave low</td></tr>
+</tbody></table></div>
+<p><strong>Wall-clock (agent-active, excluding logged dispatch stalls):</strong> cleanup ≈ 7.0 min after 11.9 min wall (714 s log) plus a &lt;1 s scripted fix-up. Manual took ≈ 7.5 min after 13.6 min wall (817 s log). The cleanup arm's remaining error was <em>self-inflicted</em>. It shifted a B♭4 onset 335 ms early to "fix" a rush that matched the source. That invented a glide the reference does not contain: over-editing risk, not transcriber error. Recall was 100% at raw level (all 13 notes present among the 32). Cleanup therefore worked purely by subtraction against a known-correct model output.</p>
+<p><strong>The DSP arm's 0 / 13 is a register-anchoring failure of the tool, not a human one.</strong> The uniform −12-semitone offset on all 8 octave-equivalent matches is the classic octave error of autocorrelation-based f0 tracking. A transposition post-pass, which corrects register by hand after the sweep, can recover 8 / 13. A human with an instrument reference can probably catch that in seconds. That is exactly the argument against treating this manual arm as a human baseline. It does show the opposite failure mode. The manual arm authored <em>real</em> pitch-bend sweeps and preserved the expression it heard. Basic Pitch's export flattened glides into steps. The cleanup pass then had to reconstruct what the model reported but the exporter mis-encoded. The bend values were scaled for a &plusmn;24 semitone range and shipped without RPN0 selector events, so a strict synthesizer reads zero bend range.</p>
+<p><strong>DAW playback verification (MuseScore 4.7.5, offline render):</strong> Screenshots confirmed the 13-channel cleanup renders as thirteen near-empty staves until merged. They also confirmed the 2-voice merge reads as one continuous phrase in two staves. But frame-wise f0 probes show both portamentos as steps (75.05 → 77.0 MIDI with a flat interior). That holds for every rendered WAV, including the perfect reference file. This MuseScore import path does not reproduce pitch-wheel events audibly. Known pitch-bend playback defects remain open in its tracker<sup><a href="#sS12">[12]</a></sup>. Audible-glide confirmation therefore stands on file-level event scoring and the source render, not on this DAW. A bend-faithful DAW session remains untested.</p>
+<h3 id="reproduce-ir04">Reproduce the timing comparison</h3>
+<p>Evidence pack: <a href="evidence/ir04-music-timing/README.md">manifest</a> · <a href="evidence/ir04-music-timing/source.wav">source audio</a> · <a href="evidence/ir04-music-timing/reference-performance.mid">reference MIDI</a> · <a href="evidence/ir04-music-timing/reference-ground-truth.json">ground truth</a> · <a href="evidence/ir04-music-timing/cleanup/timing.log">cleanup log</a> · <a href="evidence/ir04-music-timing/manual/timing.log">manual log</a> · <a href="evidence/ir04-music-timing/cleanup/cleaned-merged.mid">cleaned MIDI</a> · <a href="evidence/ir04-music-timing/manual/manual.mid">manual MIDI</a> · screenshots <a href="evidence/ir04-music-timing/playback/cleanup-13channel-score.png">13-channel</a> · <a href="evidence/ir04-music-timing/playback/merged-check-1.png">merged 2-voice</a> · <a href="evidence/ir04-music-timing/playback/manual-check-1.png">manual</a> · scorer + analyses in <a href="evidence/ir04-music-timing/tools/score.py"><code>tools/</code></a>.</p>
+<p><strong>Does this close the question?</strong> Partially, in AI's favor. The cleanup arm won decisively on pitch/timing fidelity and speed here. Every remaining defect (channel merge, RPN selector, octave anchoring) proved scriptable in seconds. Three things remain open: a human (not agent) baseline with a real instrument reference, a DAW that audibly honors bends, and a genuine hummed take. This phrase was MIDI-sourced, which flatters absolute-pitch scoring.</p>
+<h2>Remaining question</h2>
+<p><em>Answered 2026-11-29</em> (see the timed test above): on one 4-bar synthetic phrase, transcription + cleanup beat manual entry on fidelity and active time. Both arms needed repairs, and the DAW render step did not confirm audible portamento. Next gaps: human-baseline timing, a bend-faithful DAW or soft synth, and a real hummed recording against the same scorer. Even a clean-input pass does not establish performance on a full mix.</p>
+<h2>Sources cited on this page</h2>
+<ol><li id="sS1" value="1"><a href="https://github.com/spotify/basic-pitch/blob/9991303bba609a3b93089d13ec80d1d495083596/README.md#L12-L14">Spotify Basic Pitch README (v0.4.0)</a> — polyphonic transcription and the one-instrument recommendation.</li>
+<li id="sS2" value="2"><a href="https://engineering.atspotify.com/2022/06/meet-basic-pitch">Meet Basic Pitch: Spotify’s Open Source Audio-to-MIDI Converter</a> — Spotify Engineering’s explanation of the DAW workflow.</li>
+<li id="sS3" value="3"><a href="https://github.com/spotify/basic-pitch/blob/9991303bba609a3b93089d13ec80d1d495083596/basic_pitch/note_creation.py#L216-L278">Spotify Basic Pitch: MIDI exporter and overlap filter</a> — pinned implementations.</li>
+<li id="sS4" value="4"><a href="https://github.com/spotify/basic-pitch/blob/9991303bba609a3b93089d13ec80d1d495083596/basic_pitch/predict.py#L109-L114">Spotify Basic Pitch: CLI flag definition</a> — help text and opt-in behavior.</li>
+<li id="sS5" value="5"><a href="https://github.com/spotify/basic-pitch/blob/9991303bba609a3b93089d13ec80d1d495083596/tests/test_note_creation.py#L21-L50">Spotify Basic Pitch: upstream overlap-filter unit test</a> — tuple-level assertions, no serialization.</li>
+<li id="sS8" value="8"><a href="https://github.com/cuthbertLab/music21/blob/0ea1e00570b76048b8332da50f2f90ef1fbed906/music21/midi/base.py">music21 v9.7.1: low-level MIDI reader</a> — <code>MidiFile.readstr</code>, delta events, channel numbering, and pitch-wheel byte order.</li>
+<li id="sS9" value="9"><a href="https://github.com/spotify/basic-pitch/blob/9991303bba609a3b93089d13ec80d1d495083596/basic_pitch/constants.py#L26">Spotify Basic Pitch: contour-bin constant</a> — three bins per semitone.</li>
+<li id="sS10" value="10"><a href="https://github.com/spotify/basic-pitch/blob/9991303bba609a3b93089d13ec80d1d495083596/basic_pitch/inference.py">Spotify Basic Pitch v0.4.0: CPU ONNX loader and audio prediction API</a> — ONNX load and output mapping, <code>predict()</code> defaults, and handoff to note creation.</li>
+<li id="sS11" value="11"><a href="https://github.com/spotify/basic-pitch/blob/9991303bba609a3b93089d13ec80d1d495083596/basic_pitch/saved_models/icassp_2022/nmp.onnx">Spotify Basic Pitch v0.4.0: ICASSP 2022 ONNX model</a> — downloaded bytes matched the pinned file used in the test.</li>
+<li id="sS12" value="12"><a href="https://github.com/musescore/MuseScore/issues/25158">MuseScore issue #25158 (opened Oct 2024, P1/playback, open Nov 2026)</a> — bend playback pitch not tracking edits; one of the tracker's open pitch-bend playback defects, context for this run's step-instead-of-sweep renders.</li></ol>
+</main>
+</div></body></html>

@@ -1,0 +1,25 @@
+{
+  "protocol": "IR-04 t_d44a4b81 cross-cut identity test — frozen 2026-11-29T12:30 CST before any generation",
+  "character": "Chester (Quantum Oddity), reference: Character Style Match 02/chester.png (side-profile full body; profile-only caveat recorded)",
+  "descriptor_block": "Chester, an eleven-year-old boy with short voluminous curly auburn reddish-brown hair with a small tuft at the crown and darker shading at the nape, a round face with scattered freckles across the nose and cheeks, large eyes with dark pupils and heavy upper lids, a small button nose, a thin mouth, pale warm beige skin, wearing a loose off-white cream short-sleeved T-shirt with ink-lined folds, blue-grey straight-leg denim jeans with visible side seams, grey-olive sneakers with white laces, white rubber toe caps and white soles. Rendering style: hand-inked underground comix illustration, confident black pen-and-brush contours, fine directional hatching and crosshatching for shading, muted desaturated palette, textured warm cream paper.",
+  "negative_block": "cute, cutesy, adorable, giant head, chibi, baby, toddler, kawaii, anime, Disney, Pixar, smooth airbrush, glossy 3d, photography, adult, beard, stubble, wrinkles, elderly, extra fingers, extra limbs, deformed hands, text, lettering, watermark, nsfw",
+  "shots": {
+    "S1": {"brief": "medium shot from the waist up, standing in a dark brick alley at dusk, both hands raised to shoulder height with palms outward in a stop gesture, eyes wide and mouth open in surprise", "target_expression": "surprise", "hands_visible": true},
+    "S2": {"brief": "tight close-up on the face filling most of the frame, head tilted slightly down, one eyebrow raised, mouth twisted into a one-sided skeptical smirk", "target_expression": "skepticism", "hands_visible": false},
+    "S3": {"brief": "full-body wide shot on an empty suburban sidewalk at night under a streetlamp, walking away from camera but twisting to glance back over the left shoulder with a wary expression", "target_expression": "wariness", "hands_visible": true}
+  },
+  "arms": {
+    "A_seed_lock_t2i": {"conditioning": "text only; identical descriptor+negative+seed across all three shots; only the shot brief changes", "model": "MOSS Image SFT int8", "seed": 1129202601, "steps": 25, "cfg": 3.0, "sampler": "er_sde/simple", "resolution": "1024x1024"},
+    "B_ref_img2img": {"conditioning": "chester-ref.png VAE-encoded as latent start; denoise 0.65; same fixed seed + descriptor; only brief changes", "model": "MOSS Image SFT int8", "seed": 1129202601, "steps": 25, "cfg": 3.0, "sampler": "er_sde/simple", "denoise": 0.65},
+    "C_wan_ti2v_firstframe": {"conditioning": "chester-ref.png as first frame of a short clip per shot brief; still taken at frame 24 of each clip = one cut per clip", "model": "Wan 2.2 TI2V 5B fp16", "note": "frame 0 is the reference by construction and is NOT scored; only the extracted later still is scored"}
+  },
+  "rubric_axes": {
+    "face_features": "1=wrong child/face entirely, 3=recognizably same kid but hair shape or freckles drifted, 5=hair, face shape, freckles and eyes all match reference",
+    "costume": "1=wrong clothes, 3=right garment classes but colors drifted, 5=cream tee + blue-grey jeans + olive/white sneakers exact",
+    "palette": "1=off-style palette, 3=palette shifted but muted, 5=muted ink-comix palette matches",
+    "expression_legibility": "1=intended emotion unreadable from the shot alone, 3=readable only with prompt knowledge, 5=unmistakable in isolation",
+    "hands_note": "S1/S3 only: hands visible? count fingers deformities — recorded as note, not scored"
+  },
+  "objective_measure": "HSV 3-D histogram (8x8x6 bins, normalized) intersection-distance vs reference, computed in numpy; reported per shot alongside rubric",
+  "cloud_arm": "Runway Gen-4 reference / Act-Two NOT exercised — requires Captain-approved account; documented as designed next arm"
+}

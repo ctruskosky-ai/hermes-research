@@ -1,0 +1,70 @@
+{
+  "protocol": "IR-04 video face-region identity metric",
+  "frozen": "2026-11-29, before any distance was computed on these crop boxes",
+  "task": "t_7940bfa6",
+  "question": "Does a head-region-restricted identity distance against reference/chester.png rank the nine scored stills in the same order as the VLM rubric face scores (C 4.7 > B 3.7 > A 3.0), and stop flagging arm A's brick-alley shot A_S1 (whole-frame distance 0.87) as an identity failure?",
+  "inputs": {
+    "reference": "reference/chester.png",
+    "shots": {
+      "A_S1": "shots/A_S1.png", "A_S2": "shots/A_S2.png", "A_S3": "shots/A_S3.png",
+      "B_S1": "shots/B_S1.png", "B_S2": "shots/B_S2.png", "B_S3": "shots/B_S3.png",
+      "C_S1": "shots/C_S1_still-f24.png", "C_S2": "shots/C_S2_still-f24.png", "C_S3": "shots/C_S3_still-f24.png"
+    },
+    "note": "C arm uses the scored frame 24 still (_still-f24.png), identical to the frames the VLM rubric scored."
+  },
+  "crop_boxes": {
+    "method": "manual, hand-set",
+    "provenance": "Boxes were seeded numerically from a background-subtracted foreground mask (border-ring median colour, RGB distance > 40, 5x5 open / 9x9 close, cv2.connectedComponentsWithStats) which isolates the hair mass but not skin (skin tone is close to the cream paper), then extended downward/outward and verified by rendering every crop and inspecting it. Three verification passes were made (candidate v0 -> v1 -> v2 -> v3) with no distance computed at any point; the boxes below are the frozen v4 set. They are a hand-set parameter, not a learned detector.",
+    "coordinate_system": "fractions of source image width/height, [x0, y0, x1, y1]",
+    "boxes": {
+      "REF":  [0.340, 0.020, 0.620, 0.270],
+      "A_S1": [0.315, 0.005, 0.575, 0.275],
+      "A_S2": [0.250, 0.000, 0.750, 0.700],
+      "A_S3": [0.370, 0.030, 0.600, 0.280],
+      "B_S1": [0.340, 0.015, 0.620, 0.240],
+      "B_S2": [0.340, 0.015, 0.620, 0.250],
+      "B_S3": [0.340, 0.015, 0.620, 0.240],
+      "C_S1": [0.350, 0.030, 0.640, 0.300],
+      "C_S2": [0.350, 0.025, 0.640, 0.300],
+      "C_S3": [0.350, 0.025, 0.640, 0.290]
+    },
+    "known_defects": {
+      "A_S2": "the source image itself crops the top of the hair (hair mass touches row 0); the box starts at y=0 so nothing is discarded further",
+      "REF_A_S2_scale": "A_S2 is a close-up, so its box covers most of the frame while full-body shots get a small head box; HSV histograms are normalised so scale does not enter the colour distance, but the SSIM term is scale-normalised by resize (see ssim settings)"
+    }
+  },
+  "metrics": {
+    "whole_frame_hsv": {
+      "function": "metrics.hist_distance(metrics.hsv_hist(REF), metrics.hsv_hist(shot))",
+      "source": "Website/evidence/ir04-video-consistency/metrics.py, imported unchanged",
+      "role": "baseline; must reproduce metrics-palette.json"
+    },
+    "face_crop_hsv": {
+      "function": "same imported hsv_hist/hist_distance, applied to the head crop written as a PNG",
+      "bins": [8, 8, 6],
+      "note": "no new maths: crop is saved and passed through metrics.hsv_hist unchanged"
+    },
+    "face_crop_ssim": {
+      "implementation": "local to measure.py (no skimage/scipy available in the PIL+numpy interpreter)",
+      "steps": "crop -> PIL convert L -> resize 128x128 bilinear -> float64 / 255 -> windowed SSIM (8x8 non-overlapping windows, K1=0.01, K2=0.03, L=1.0) -> mean over windows",
+      "distance": "(1 - mean_ssim) / 2, so 0 = identical and 1 = maximally anti-correlated; keeps the term on the same 0-1 scale as the histogram distances"
+    }
+  },
+  "correlation": {
+    "statistic": "Spearman rho between distance and rubric face score over the 9 shots (mean ranks for ties; Pearson on ranks, implemented here because scipy is absent)",
+    "sign_convention": "distance should be NEGATIVELY correlated with face score (closer identity = higher score); 'materially better' therefore means rho_face_crop <= rho_whole_frame - 0.3",
+    "p_value": "exhaustive permutation over all 9! = 362880 label permutations, two-sided"
+  },
+  "decision_rule": {
+    "adopted_if": [
+      "rho(face_crop_distance, face_score) <= rho(whole_frame_distance, face_score) - 0.3",
+      "mean face-crop distance orders C < B < A"
+    ],
+    "rejected_if": "either condition fails; the failure is reported as the finding and the crop boxes are not re-tuned"
+  },
+  "reference_scores": {
+    "source": "Website/evidence/ir04-video-consistency/scores.json",
+    "per_shot_face": {"A_S1": 3, "A_S2": 3, "A_S3": 3, "B_S1": 3, "B_S2": 4, "B_S3": 4, "C_S1": 5, "C_S2": 4, "C_S3": 5},
+    "arm_means_face": {"A": 3.0, "B": 3.7, "C": 4.7}
+  }
+}

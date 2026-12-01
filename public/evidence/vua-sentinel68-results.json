@@ -1,0 +1,853 @@
+{
+  "dataset": "VUA All POS official train targets only; not official test or DeepMet",
+  "question": "With punctuation-only neighbour keys neutralised, does the sentinel cue (R - A) or the crossing lexeme (B - A) carry the +-2 sentence-barrier effect, by a 68-document-cluster 95% CI that excludes zero?",
+  "decision_rule_preregistered": "Delta1 = R - A (sentinel slot: cue vs neutral key, lexeme absent in both) and Delta2 = B - A (crossing lexeme vs neutral key, cue absent in both). Both are pooled out-of-fold F1 differences with a paired 68-document cluster bootstrap (the published resampler: 2,000 draws, seed 20261130, percentile 2.5/97.5). Closed set: SENTINEL_CARRIES if Delta1 excludes 0 and Delta2 contains 0; LEXEMES_CARRY if Delta2 excludes 0 and Delta1 contains 0; BOTH_CONTRIBUTE if both exclude 0 with the same sign; NEITHER if both contain 0; NOT_RUNNABLE if a gate fails. Pre-registered coverage fallback: both excluding 0 with opposite signs matches no member and is reported as NOT_RUNNABLE, flagged as rule coverage, not a build failure. Two-sided; no post-hoc arm swapping; the sign is always reported and never relabelled.",
+  "descriptive_rule": "R - B is the published total for these two arms (t_d09b78f3 P - PB, 0.006067239585) and must equal Delta1 - Delta2 as an arithmetic identity. Fold signs, flip counts, iid intervals, vocabulary sizes and the identity are descriptive only and never decisive. The card text quotes 0.00738 for this total; that is (B0 - PB), a different pair, and the discrepancy is reported as arithmetic rather than repaired.",
+  "anchor_rule": "A holds the neutral key <P> at a crossing slot where R holds <BOS>/<EOS> and B holds the real crossing lexeme (or <P> if that lexeme is punctuation only). A is otherwise identical to R: centre keys, in-sentence neighbours and document-edge sentinels are untouched. <P> is neutral but present, so Delta1 measures the sentinel plus whatever <P> provides in-sentence and is not a pure sentinel decomposition.",
+  "neutralisation_rule": "A neighbour key whose surface contains no alphanumeric character is replaced by the single neutral key <P> under its own position prefix; the centre key C: is never touched; <BOS>/<EOS> contain alphanumerics and keep their identity. Neutralisation removes which punctuation mark is present, not where it is.",
+  "fold_rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+  "folds": 5,
+  "fold_assignment": {
+    "rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+    "documents": 68,
+    "per_fold_document_counts": [
+      14,
+      14,
+      14,
+      13,
+      13
+    ],
+    "targets_total": 72611,
+    "positives_total": 11044
+  },
+  "barrier_definition": "Barrier off = the document token stream: the sentences of a document, in the asserted document order, concatenated into one token sequence (a token-free sentence contributes nothing), with every neighbour position read at that document position; <BOS>/<EOS> only at a document edge. Barrier on = positions outside the target token's own sentence are <BOS>/<EOS>. No row, label, tokenisation or fold changes.",
+  "premise_audit": {
+    "feature_scope": "window2: five position-specific binary keys per row (C: centre, L1:/L2: left, R1:/R2: right); arms differ only in neighbour-key surfaces and in where neighbours are read",
+    "neutralisation_rule": "A neighbour key whose surface contains no alphanumeric character is replaced by the single neutral key <P> under its own position prefix; the centre key C: is never touched; <BOS>/<EOS> contain alphanumerics and keep their identity. Neutralisation removes which punctuation mark is present, not where it is.",
+    "anchor_rule": "A holds the neutral key <P> at a crossing slot where R holds <BOS>/<EOS> and B holds the real crossing lexeme (or <P> if that lexeme is punctuation only). A is otherwise identical to R: centre keys, in-sentence neighbours and document-edge sentinels are untouched. <P> is neutral but present, so Delta1 measures the sentinel plus whatever <P> provides in-sentence and is not a pure sentinel decomposition.",
+    "barrier_definition": "Barrier off = the document token stream: the sentences of a document, in the asserted document order, concatenated into one token sequence (a token-free sentence contributes nothing), with every neighbour position read at that document position; <BOS>/<EOS> only at a document edge. Barrier on = positions outside the target token's own sentence are <BOS>/<EOS>. No row, label, tokenisation or fold changes.",
+    "targets_total": 72611,
+    "window2_neighbour_keys_total": 290444,
+    "keys_per_row_all_arms": 5,
+    "centre_keys_untouched": true,
+    "crossing_positions": {
+      "definition": "neighbour positions that are <BOS>/<EOS> with the barrier on and a real token with the barrier off",
+      "crossing_tokens": 19676,
+      "punctuation_only": 7568,
+      "punctuation_share": 0.384631,
+      "rows_changed": 14546,
+      "positions_changed": 19676,
+      "unchanged_positions": 270768,
+      "surviving_sentinels": 0,
+      "fragment_edges": 50,
+      "most_common_surfaces": [
+        [
+          ".",
+          5388
+        ],
+        [
+          "the",
+          702
+        ],
+        [
+          "?",
+          626
+        ],
+        [
+          "\u2019",
+          462
+        ],
+        [
+          "\u2018",
+          445
+        ]
+      ]
+    },
+    "anchor_audit": {
+      "definition": "R with <P> at every crossing slot where R holds a sentinel and B holds a real token; every other position, including document-edge sentinels, is copied from R",
+      "slots_replaced": 19676,
+      "rows_with_replacement": 14546,
+      "row_share": 0.200328,
+      "by_prefix": {
+        "L1": 3275,
+        "L2": 7428,
+        "R1": 781,
+        "R2": 8192
+      },
+      "by_sentinel_surface": {
+        "<BOS>": 10703,
+        "<EOS>": 8973
+      },
+      "document_edge_sentinels_kept": 169,
+      "differs_from_r_at": 19676,
+      "differs_from_r_nowhere_else": true,
+      "differs_from_b_at": 12108,
+      "non_punctuation_crossings": 12108,
+      "differs_from_b_nowhere_else": true
+    },
+    "sentence_order": {
+      "fragments": 90,
+      "sentences": 12122,
+      "fragments_with_int_order_mismatch": 0,
+      "documents_with_fragment_order_mismatch": 0,
+      "non_numeric_sentence_numbers": 2,
+      "duplicate_sentence_numbers_within_fragment": 0,
+      "documents": 68,
+      "sentences_in_sequence": 12122,
+      "documents_with_multiple_fragments": 11,
+      "max_sentences_in_a_document": 1227,
+      "min_sentences_in_a_document": 15,
+      "sequence_covers_neutral_token_map": true,
+      "sentences_with_no_tokens": 13,
+      "document_tokens_in_stream": 181488
+    }
+  },
+  "arms": {
+    "r": "Reproduction arm = t_d09b78f3 (P): barrier on, every punctuation-only neighbour surface replaced by <P> under its prefix; a crossing slot holds <BOS>/<EOS>.",
+    "a": "New anchor: identical to R except that a sentinel at a crossing slot (R reads <BOS>/<EOS>, B reads a real token) is replaced by <P> under the same prefix. Document-edge sentinels are kept.",
+    "b": "Reproduction arm = t_d09b78f3 (PB): barrier off (document token stream) with the same <P> neutralisation; a crossing slot holds the crossing lexeme, or <P> if punctuation-only."
+  },
+  "common_protocol": "Identical rows, fold split, casefolded surface tokens, DictVectorizer(sort=True) train-only vocabulary, LogisticRegression (lbfgs, C=1, max_iter=1000, tol=1e-6, random_state=0, class_weight=None), single thread, ConvergenceWarning as error, positive iff logit > 0; arms differ only in neighbour-key surfaces and the barrier.",
+  "gates": {
+    "input_digests": {
+      "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+      "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+      "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+      "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb",
+      "gold.zip": "dabe7386ba29f222a0be299002b1b0f2954c99099518f7b23543c47e6641cb27"
+    },
+    "window1_confusion_on_2026_11_23_split": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "window1_confusion_expected": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "window1_fit_features": 26500,
+    "lookup_f1_on_2026_11_23_split": 0.453125,
+    "poslemma_f1_on_2026_11_23_split": 0.41859070464767617,
+    "poslemma_f1_expected": 0.41859070464767617,
+    "fit_split": {
+      "documents": 57,
+      "fragments": 75,
+      "targets": 58702,
+      "positives": 8697
+    },
+    "holdout_split": {
+      "documents": 11,
+      "fragments": 15,
+      "targets": 13909,
+      "positives": 2347
+    },
+    "poslemma_balanced_pooled_confusion": {
+      "tp": 7996,
+      "fp": 11279,
+      "tn": 50288,
+      "fn": 3048
+    },
+    "poslemma_balanced_pooled_f1": 0.527458029618391,
+    "poslemma_balanced_fold_f1": [
+      0.52698542992,
+      0.567784765898,
+      0.601145038168,
+      0.433872502379,
+      0.55581165624
+    ],
+    "window1_68doc_pooled_confusion": {
+      "tp": 2489,
+      "fp": 1699,
+      "tn": 59868,
+      "fn": 8555
+    },
+    "window1_68doc_pooled_f1": 0.32681197478991597,
+    "window1_68doc_fold_confusions": [
+      {
+        "tp": 418,
+        "fp": 199,
+        "tn": 9318,
+        "fn": 1277
+      },
+      {
+        "tp": 472,
+        "fp": 229,
+        "tn": 10699,
+        "fn": 1702
+      },
+      {
+        "tp": 448,
+        "fp": 144,
+        "tn": 10018,
+        "fn": 1716
+      },
+      {
+        "tp": 649,
+        "fp": 898,
+        "tn": 19094,
+        "fn": 1906
+      },
+      {
+        "tp": 502,
+        "fp": 229,
+        "tn": 10739,
+        "fn": 1954
+      }
+    ],
+    "window1_68doc_fold_f1": [
+      0.361591695502,
+      0.328347826087,
+      0.325108853411,
+      0.316431009264,
+      0.315029808597
+    ],
+    "b0_pooled_confusion": {
+      "tp": 2530,
+      "fp": 1798,
+      "tn": 59769,
+      "fn": 8514
+    },
+    "b0_pooled_f1": 0.32916991933385376,
+    "b0_fold_f1": [
+      0.346620450607,
+      0.352093342485,
+      0.328390596745,
+      0.306579898771,
+      0.325710754017
+    ],
+    "b0_cluster_interval": [
+      0.299917,
+      0.357737
+    ],
+    "b0_reproduces_t_d09b78f3": true,
+    "r_reproduces_t_d09b78f3": true,
+    "b_reproduces_t_d09b78f3": true,
+    "published_cells_asserted_before_arm_a_fit": true,
+    "premise_audit_before_any_arm_fit": true,
+    "gate_phase_completed_before_new_arm_fits": true
+  },
+  "fold_table": [
+    {
+      "fold": 0,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 11212,
+      "positives": 1695,
+      "training_documents": 54,
+      "training_targets": 61399,
+      "b0": {
+        "tp": 400,
+        "fp": 213,
+        "tn": 9304,
+        "fn": 1295,
+        "positive_precision": 0.6525285481239804,
+        "positive_recall": 0.2359882005899705,
+        "positive_f1": 0.3466204506065858
+      },
+      "r": {
+        "tp": 402,
+        "fp": 209,
+        "tn": 9308,
+        "fn": 1293,
+        "positive_precision": 0.6579378068739771,
+        "positive_recall": 0.23716814159292035,
+        "positive_f1": 0.34865568083261056
+      },
+      "a": {
+        "tp": 402,
+        "fp": 210,
+        "tn": 9307,
+        "fn": 1293,
+        "positive_precision": 0.6568627450980392,
+        "positive_recall": 0.23716814159292035,
+        "positive_f1": 0.34850455136540964
+      },
+      "b": {
+        "tp": 400,
+        "fp": 215,
+        "tn": 9302,
+        "fn": 1295,
+        "positive_precision": 0.6504065040650406,
+        "positive_recall": 0.2359882005899705,
+        "positive_f1": 0.3463203463203463
+      },
+      "delta_r_minus_a": 0.000151129467,
+      "delta_b_minus_a": -0.002184205045,
+      "delta_r_minus_b": 0.002335334512,
+      "delta_b0_minus_a": -0.001884100759,
+      "predictions_disagreeing_r_a": 25,
+      "predictions_disagreeing_b_a": 61,
+      "predictions_disagreeing_r_b": 64,
+      "predictions_disagreeing_b0_a": 57
+    },
+    {
+      "fold": 1,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 13102,
+      "positives": 2174,
+      "training_documents": 54,
+      "training_targets": 59509,
+      "b0": {
+        "tp": 513,
+        "fp": 227,
+        "tn": 10701,
+        "fn": 1661,
+        "positive_precision": 0.6932432432432433,
+        "positive_recall": 0.23597056117755288,
+        "positive_f1": 0.3520933424845573
+      },
+      "r": {
+        "tp": 512,
+        "fp": 234,
+        "tn": 10694,
+        "fn": 1662,
+        "positive_precision": 0.6863270777479893,
+        "positive_recall": 0.23551057957681693,
+        "positive_f1": 0.3506849315068493
+      },
+      "a": {
+        "tp": 508,
+        "fp": 231,
+        "tn": 10697,
+        "fn": 1666,
+        "positive_precision": 0.6874154262516915,
+        "positive_recall": 0.23367065317387303,
+        "positive_f1": 0.3487813250944044
+      },
+      "b": {
+        "tp": 494,
+        "fp": 221,
+        "tn": 10707,
+        "fn": 1680,
+        "positive_precision": 0.6909090909090909,
+        "positive_recall": 0.22723091076356947,
+        "positive_f1": 0.3419868466597439
+      },
+      "delta_r_minus_a": 0.001903606412,
+      "delta_b_minus_a": -0.006794478435,
+      "delta_r_minus_b": 0.008698084847,
+      "delta_b0_minus_a": 0.00331201739,
+      "predictions_disagreeing_r_a": 41,
+      "predictions_disagreeing_b_a": 54,
+      "predictions_disagreeing_r_b": 67,
+      "predictions_disagreeing_b0_a": 59
+    },
+    {
+      "fold": 2,
+      "documents": 14,
+      "fragments": 16,
+      "targets": 12326,
+      "positives": 2164,
+      "training_documents": 54,
+      "training_targets": 60285,
+      "b0": {
+        "tp": 454,
+        "fp": 147,
+        "tn": 10015,
+        "fn": 1710,
+        "positive_precision": 0.7554076539101497,
+        "positive_recall": 0.2097966728280961,
+        "positive_f1": 0.32839059674502713
+      },
+      "r": {
+        "tp": 452,
+        "fp": 140,
+        "tn": 10022,
+        "fn": 1712,
+        "positive_precision": 0.7635135135135135,
+        "positive_recall": 0.2088724584103512,
+        "positive_f1": 0.32801161103047893
+      },
+      "a": {
+        "tp": 453,
+        "fp": 141,
+        "tn": 10021,
+        "fn": 1711,
+        "positive_precision": 0.7626262626262627,
+        "positive_recall": 0.20933456561922367,
+        "positive_f1": 0.32849891225525746
+      },
+      "b": {
+        "tp": 453,
+        "fp": 147,
+        "tn": 10015,
+        "fn": 1711,
+        "positive_precision": 0.755,
+        "positive_recall": 0.20933456561922367,
+        "positive_f1": 0.32778581765557163
+      },
+      "delta_r_minus_a": -0.000487301225,
+      "delta_b_minus_a": -0.0007130946,
+      "delta_r_minus_b": 0.000225793375,
+      "delta_b0_minus_a": -0.00010831551,
+      "predictions_disagreeing_r_a": 16,
+      "predictions_disagreeing_b_a": 60,
+      "predictions_disagreeing_r_b": 66,
+      "predictions_disagreeing_b0_a": 47
+    },
+    {
+      "fold": 3,
+      "documents": 13,
+      "fragments": 19,
+      "targets": 22547,
+      "positives": 2555,
+      "training_documents": 55,
+      "training_targets": 50064,
+      "b0": {
+        "tp": 636,
+        "fp": 958,
+        "tn": 19034,
+        "fn": 1919,
+        "positive_precision": 0.3989962358845671,
+        "positive_recall": 0.24892367906066537,
+        "positive_f1": 0.3065798987707881
+      },
+      "r": {
+        "tp": 630,
+        "fp": 952,
+        "tn": 19040,
+        "fn": 1925,
+        "positive_precision": 0.39823008849557523,
+        "positive_recall": 0.2465753424657534,
+        "positive_f1": 0.30456852791878175
+      },
+      "a": {
+        "tp": 633,
+        "fp": 955,
+        "tn": 19037,
+        "fn": 1922,
+        "positive_precision": 0.3986146095717884,
+        "positive_recall": 0.2477495107632094,
+        "positive_f1": 0.3055756698044895
+      },
+      "b": {
+        "tp": 621,
+        "fp": 944,
+        "tn": 19048,
+        "fn": 1934,
+        "positive_precision": 0.39680511182108624,
+        "positive_recall": 0.24305283757338553,
+        "positive_f1": 0.30145631067961165
+      },
+      "delta_r_minus_a": -0.001007141886,
+      "delta_b_minus_a": -0.004119359125,
+      "delta_r_minus_b": 0.003112217239,
+      "delta_b0_minus_a": 0.001004228966,
+      "predictions_disagreeing_r_a": 54,
+      "predictions_disagreeing_b_a": 147,
+      "predictions_disagreeing_r_b": 155,
+      "predictions_disagreeing_b0_a": 122
+    },
+    {
+      "fold": 4,
+      "documents": 13,
+      "fragments": 15,
+      "targets": 13424,
+      "positives": 2456,
+      "training_documents": 55,
+      "training_targets": 59187,
+      "b0": {
+        "tp": 527,
+        "fp": 253,
+        "tn": 10715,
+        "fn": 1929,
+        "positive_precision": 0.6756410256410257,
+        "positive_recall": 0.21457654723127037,
+        "positive_f1": 0.3257107540173053
+      },
+      "r": {
+        "tp": 519,
+        "fp": 248,
+        "tn": 10720,
+        "fn": 1937,
+        "positive_precision": 0.6766623207301173,
+        "positive_recall": 0.21131921824104236,
+        "positive_f1": 0.3220601923673596
+      },
+      "a": {
+        "tp": 516,
+        "fp": 252,
+        "tn": 10716,
+        "fn": 1940,
+        "positive_precision": 0.671875,
+        "positive_recall": 0.21009771986970685,
+        "positive_f1": 0.3200992555831266
+      },
+      "b": {
+        "tp": 490,
+        "fp": 248,
+        "tn": 10720,
+        "fn": 1966,
+        "positive_precision": 0.6639566395663956,
+        "positive_recall": 0.1995114006514658,
+        "positive_f1": 0.3068252974326863
+      },
+      "delta_r_minus_a": 0.001960936784,
+      "delta_b_minus_a": -0.01327395815,
+      "delta_r_minus_b": 0.015234894935,
+      "delta_b0_minus_a": 0.005611498434,
+      "predictions_disagreeing_r_a": 41,
+      "predictions_disagreeing_b_a": 86,
+      "predictions_disagreeing_r_b": 95,
+      "predictions_disagreeing_b0_a": 64
+    }
+  ],
+  "pooled_out_of_fold": {
+    "targets": 72611,
+    "positives": 11044,
+    "b0": {
+      "tp": 2530,
+      "fp": 1798,
+      "tn": 59769,
+      "fn": 8514,
+      "positive_precision": 0.5845656192236599,
+      "positive_recall": 0.2290836653386454,
+      "positive_f1": 0.32916991933385376
+    },
+    "r": {
+      "tp": 2515,
+      "fp": 1783,
+      "tn": 59784,
+      "fn": 8529,
+      "positive_precision": 0.5851558864588181,
+      "positive_recall": 0.2277254617892068,
+      "positive_f1": 0.32785816712293053
+    },
+    "a": {
+      "tp": 2512,
+      "fp": 1789,
+      "tn": 59778,
+      "fn": 8532,
+      "positive_precision": 0.5840502208788654,
+      "positive_recall": 0.22745382107931908,
+      "positive_f1": 0.3274030628869339
+    },
+    "b": {
+      "tp": 2458,
+      "fp": 1775,
+      "tn": 59792,
+      "fn": 8586,
+      "positive_precision": 0.5806756437514765,
+      "positive_recall": 0.2225642883013401,
+      "positive_f1": 0.3217909275381292
+    },
+    "delta_r_minus_a": 0.000455104236,
+    "delta_b_minus_a": -0.005612135349,
+    "delta_r_minus_b": 0.006067239585
+  },
+  "bootstrap": {
+    "seed": 20261130,
+    "draws": 2000,
+    "unit": "document (68 clusters), percentile 2.5/97.5",
+    "note": "Pooled out-of-fold predictions frozen before resampling; the published t_e4f71aaa resampler is re-used unchanged with this card's arm pairs and its count-based versus row-concatenating crosschecks run on every draw set.",
+    "resampler_crosschecks": 100,
+    "b0_interval_matches_published": true,
+    "r_interval_matches_published": true,
+    "b_interval_matches_published": true,
+    "rb_delta_matches_published": true,
+    "iid_per_target_secondary": {
+      "draws": 1000,
+      "intervals": {
+        "b0": [
+          0.320041,
+          0.339315
+        ],
+        "r": [
+          0.318584,
+          0.337516
+        ],
+        "a": [
+          0.317837,
+          0.337284
+        ],
+        "b": [
+          0.312463,
+          0.331553
+        ]
+      }
+    },
+    "cluster_per_arm": {
+      "b0": [
+        0.299917,
+        0.357737
+      ],
+      "r": [
+        0.298886,
+        0.356776
+      ],
+      "a": [
+        0.298424,
+        0.356095
+      ],
+      "b": [
+        0.293787,
+        0.350207
+      ]
+    },
+    "delta": {
+      "r-a": [
+        -0.00149,
+        0.002353
+      ],
+      "b-a": [
+        -0.009445,
+        -0.002222
+      ],
+      "r-b": [
+        0.002293,
+        0.010095
+      ]
+    }
+  },
+  "published_total_and_identity": {
+    "r_minus_b_pooled": 0.006067239585,
+    "delta1_minus_delta2": 0.006067239585,
+    "identity_holds": true,
+    "card_quoted_total": 0.00738,
+    "note": "R - B on the arms this card compares equals the published t_d09b78f3 (P - PB) 0.006067239585. The card text quotes 0.00738 for this total; that is (B0 - PB), a different pair. Reported as arithmetic, never decisive."
+  },
+  "effect_diagnostics": {
+    "predictions_disagreeing_r_a_pooled": 177,
+    "predictions_disagreeing_b_a_pooled": 408,
+    "predictions_disagreeing_r_b_pooled": 447,
+    "predictions_disagreeing_b0_a_pooled": 349,
+    "folds_r_ahead_of_a": 3,
+    "folds_b_ahead_of_a": 0,
+    "folds_r_ahead_of_b": 5,
+    "per_fold_delta_signs_r_minus_a": [
+      "+",
+      "+",
+      "-",
+      "-",
+      "+"
+    ],
+    "per_fold_delta_signs_b_minus_a": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "per_fold_delta_signs_r_minus_b": [
+      "+",
+      "+",
+      "+",
+      "+",
+      "+"
+    ]
+  },
+  "model": {
+    "parameters": {
+      "solver": "lbfgs",
+      "C": 1.0,
+      "max_iter": 1000,
+      "tol": 1e-06,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 0
+    },
+    "penalty": "L2 (default)",
+    "threads": 1,
+    "decision": "positive iff logit > 0",
+    "per_arm_per_fold": {
+      "b0": [
+        {
+          "fold": 0,
+          "features": 43070,
+          "iterations": 198
+        },
+        {
+          "fold": 1,
+          "features": 41714,
+          "iterations": 183
+        },
+        {
+          "fold": 2,
+          "features": 42786,
+          "iterations": 180
+        },
+        {
+          "fold": 3,
+          "features": 38192,
+          "iterations": 154
+        },
+        {
+          "fold": 4,
+          "features": 41499,
+          "iterations": 189
+        }
+      ],
+      "r": [
+        {
+          "fold": 0,
+          "features": 43004,
+          "iterations": 179
+        },
+        {
+          "fold": 1,
+          "features": 41643,
+          "iterations": 183
+        },
+        {
+          "fold": 2,
+          "features": 42717,
+          "iterations": 181
+        },
+        {
+          "fold": 3,
+          "features": 38127,
+          "iterations": 179
+        },
+        {
+          "fold": 4,
+          "features": 41428,
+          "iterations": 185
+        }
+      ],
+      "a": [
+        {
+          "fold": 0,
+          "features": 43004,
+          "iterations": 209
+        },
+        {
+          "fold": 1,
+          "features": 41643,
+          "iterations": 194
+        },
+        {
+          "fold": 2,
+          "features": 42717,
+          "iterations": 186
+        },
+        {
+          "fold": 3,
+          "features": 38127,
+          "iterations": 178
+        },
+        {
+          "fold": 4,
+          "features": 41428,
+          "iterations": 187
+        }
+      ],
+      "b": [
+        {
+          "fold": 0,
+          "features": 43810,
+          "iterations": 175
+        },
+        {
+          "fold": 1,
+          "features": 42377,
+          "iterations": 179
+        },
+        {
+          "fold": 2,
+          "features": 43480,
+          "iterations": 183
+        },
+        {
+          "fold": 3,
+          "features": 38870,
+          "iterations": 177
+        },
+        {
+          "fold": 4,
+          "features": 42186,
+          "iterations": 187
+        }
+      ]
+    }
+  },
+  "decision": {
+    "verdict": "LEXEMES_CARRY",
+    "verdict_domain": "closed set {SENTINEL_CARRIES, LEXEMES_CARRY, BOTH_CONTRIBUTE, NEITHER, NOT_RUNNABLE}",
+    "coverage": "Delta2 excludes zero and Delta1 contains zero",
+    "delta1_r_minus_a": {
+      "interval": [
+        -0.00149,
+        0.002353
+      ],
+      "interval_excludes_zero": false,
+      "pooled_delta": 0.000455104236,
+      "sign": "positive",
+      "comparison": "r - a",
+      "meaning": "sentinel slot: cue vs neutral key, lexeme absent in both"
+    },
+    "delta2_b_minus_a": {
+      "interval": [
+        -0.009445,
+        -0.002222
+      ],
+      "interval_excludes_zero": true,
+      "pooled_delta": -0.005612135349,
+      "sign": "negative",
+      "comparison": "b - a",
+      "meaning": "crossing lexeme vs neutral key, cue absent in both"
+    },
+    "descriptive_r_minus_b": {
+      "interval": [
+        0.002293,
+        0.010095
+      ],
+      "pooled_delta": 0.006067239585,
+      "status": "descriptive only; never decisive"
+    },
+    "rule": "Delta1 = R - A (sentinel slot: cue vs neutral key, lexeme absent in both) and Delta2 = B - A (crossing lexeme vs neutral key, cue absent in both). Both are pooled out-of-fold F1 differences with a paired 68-document cluster bootstrap (the published resampler: 2,000 draws, seed 20261130, percentile 2.5/97.5). Closed set: SENTINEL_CARRIES if Delta1 excludes 0 and Delta2 contains 0; LEXEMES_CARRY if Delta2 excludes 0 and Delta1 contains 0; BOTH_CONTRIBUTE if both exclude 0 with the same sign; NEITHER if both contain 0; NOT_RUNNABLE if a gate fails. Pre-registered coverage fallback: both excluding 0 with opposite signs matches no member and is reported as NOT_RUNNABLE, flagged as rule coverage, not a build failure. Two-sided; no post-hoc arm swapping; the sign is always reported and never relabelled."
+  },
+  "selection_discipline": {
+    "holdout_used_for_selection": false,
+    "parameter_tuned_on_out_of_fold_predictions": false,
+    "arms_chosen_before_scoring": [
+      "r",
+      "a",
+      "b"
+    ],
+    "tuned_quantities": []
+  },
+  "versions": {
+    "lxml": "6.0.2",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "input_sha256": {
+    "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+    "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+    "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+    "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb",
+    "gold.zip": "dabe7386ba29f222a0be299002b1b0f2954c99099518f7b23543c47e6641cb27"
+  },
+  "input_note": "current.xml, starter.zip, train.zip and the pinned 2553.zip (baby.zip) are hashed here before parsing and again inside vua-neighbor-window.build(); gold.zip is hashed and never parsed or scored.",
+  "runtime": {
+    "note": "Wall-clock and environment block. Excluded from the two-run byte-identity comparison, which applies to the stdout JSON alone.",
+    "generated_utc": "2026-12-01T00:10:33Z",
+    "command": ".venv/bin/python Website/evidence/vua-sentinel68.py inputs inputs/2553.zip",
+    "runs": [
+      {
+        "label": "A",
+        "wall_seconds": 32.185,
+        "stdout_sha256": "ccd5d533fadcdcf9080ed5d8e72ed9611de809044ee461f3199cf8abda84299a",
+        "stdout_bytes": 26888,
+        "stderr_bytes": 0
+      },
+      {
+        "label": "B",
+        "wall_seconds": 33.164,
+        "stdout_sha256": "ccd5d533fadcdcf9080ed5d8e72ed9611de809044ee461f3199cf8abda84299a",
+        "stdout_bytes": 26888,
+        "stderr_bytes": 0
+      }
+    ],
+    "byte_identical": true,
+    "python": "3.12.3",
+    "platform": "linux",
+    "interpreter": "scratch venv (/home/charles/.hermes/cache/scratch/vua-ir04b/.venv)"
+  }
+}

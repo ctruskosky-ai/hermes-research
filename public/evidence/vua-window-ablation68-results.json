@@ -1,0 +1,586 @@
+{
+  "dataset": "VUA All POS official train targets only; not official test or DeepMet",
+  "question": "On the t_54370dae/t_a29ab31d protocol, does the window1 arm change its pooled out-of-fold F1 when (A) punctuation-only neighbour keys are dropped or (B) the BOS/EOS sentence barrier is removed?",
+  "decision_rules_preregistered": {
+    "A_punctuation": "Punctuation-neighbour ablation: DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (window1_baseline - punct_dropped) excludes 0; otherwise NOT_DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping.",
+    "B_barrier": "Barrier-off ablation: DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (window1_baseline - barrier_off) excludes 0; otherwise NOT_DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping; NOT_RUNNABLE is reserved for a failure to build document-level sentence order, which this runner asserts."
+  },
+  "fold_rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+  "folds": 5,
+  "fold_assignment": {
+    "rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+    "documents": 68,
+    "per_fold_document_counts": [
+      14,
+      14,
+      14,
+      13,
+      13
+    ],
+    "targets_total": 72611,
+    "positives_total": 11044
+  },
+  "sentence_order_rule": "Document order is the order sentences appear in the pinned VUAMC.xml: fragments in XML document order, sentences in XML document order within a fragment. Integer @n order is asserted identical to XML order; non-numeric @n are ordered by XML position and counted. The sequence must cover exactly the sentences of the chain neutral token map.",
+  "premise_audit": {
+    "feature_scope": "window1: exactly three keys per row (C: centre, L: left neighbour, R: right neighbour), position-specific binary unigrams",
+    "targets_total": 72611,
+    "neighbour_keys_total": 145222,
+    "rows_at_a_sentence_edge_with_a_sentinel": 4104,
+    "rows_with_bos_sentinel": 3316,
+    "rows_with_eos_sentinel": 788,
+    "sentence_edge_positions": 4104,
+    "punctuation": {
+      "definition": "neighbour keys whose surface contains no alphanumeric character (e.g. R:, / L:-- ) are dropped; centre untouched",
+      "rows_with_a_punctuation_only_neighbour": 19000,
+      "neighbour_keys_dropped": 20018,
+      "rows_whose_feature_dict_changes": 19000,
+      "distinct_punctuation_surfaces_dropped": 20,
+      "most_common_dropped_surfaces": [
+        [
+          ",",
+          9023
+        ],
+        [
+          ".",
+          6366
+        ],
+        [
+          "(",
+          816
+        ],
+        [
+          "?",
+          635
+        ],
+        [
+          "\u2019",
+          583
+        ]
+      ]
+    },
+    "barrier": {
+      "status": "RUNNABLE",
+      "definition": "<BOS>/<EOS> replaced by the last token of the previous sentence / first token of the next sentence in document order",
+      "rows_whose_feature_dict_changes": 3945,
+      "left_crossings": 3273,
+      "right_crossings": 779,
+      "rows_crossing_both_edges": 107,
+      "crossing_neighbour_tokens": 4052,
+      "crossing_neighbours_that_are_punctuation_only": 2843,
+      "crossings_across_a_fragment_edge_within_a_document": 15,
+      "rows_at_a_sentence_start_with_a_previous_sentence": 3275,
+      "rows_at_a_sentence_end_with_a_following_sentence": 781,
+      "empty_previous_sentence_fallbacks": 2,
+      "empty_next_sentence_fallbacks": 2
+    },
+    "sentence_order": {
+      "fragments": 90,
+      "sentences": 12122,
+      "fragments_with_int_order_mismatch": 0,
+      "documents_with_fragment_order_mismatch": 0,
+      "non_numeric_sentence_numbers": 2,
+      "duplicate_sentence_numbers_within_fragment": 0,
+      "documents": 68,
+      "sentences_in_sequence": 12122,
+      "documents_with_multiple_fragments": 11,
+      "max_sentences_in_a_document": 1227,
+      "min_sentences_in_a_document": 15,
+      "sequence_covers_neutral_token_map": true,
+      "sentences_with_no_tokens": 13
+    }
+  },
+  "arms": {
+    "window1_baseline": "C: centre + L: left + R: right, casefolded, punctuation-only neighbours kept, <BOS>/<EOS> at sentence edges; class_weight=None, positive iff logit > 0.",
+    "punct_dropped": "window1_baseline minus every L:/R: key whose surface contains no alphanumeric character; centre untouched.",
+    "barrier_off": "window1_baseline with <BOS>/<EOS> replaced by the last token of the previous sentence / first token of the next sentence in document order; interior neighbours unchanged."
+  },
+  "common_protocol": "Identical rows, fold split, casefolded surface tokens, DictVectorizer(sort=True) train-only vocabulary, LogisticRegression (lbfgs, C=1, max_iter=1000, tol=1e-6, random_state=0, class_weight=None), single thread, ConvergenceWarning as error, positive iff logit > 0; arms differ only in the neighbour keys.",
+  "gates": {
+    "window1_confusion_on_2026_11_23_split": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "window1_confusion_expected": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "lookup_f1_on_2026_11_23_split": 0.453125,
+    "poslemma_f1_on_2026_11_23_split": 0.41859070464767617,
+    "poslemma_f1_expected": 0.41859070464767617,
+    "fit_split": {
+      "documents": 57,
+      "fragments": 75,
+      "targets": 58702,
+      "positives": 8697
+    },
+    "holdout_split": {
+      "documents": 11,
+      "fragments": 15,
+      "targets": 13909,
+      "positives": 2347
+    },
+    "split_sizes_match_2026_11_23": true,
+    "window1_gate_fit_features": 26500,
+    "poslemma_balanced_pooled_confusion": {
+      "tp": 7996,
+      "fp": 11279,
+      "tn": 50288,
+      "fn": 3048
+    },
+    "poslemma_balanced_pooled_f1": 0.527458029618391,
+    "poslemma_balanced_fold_f1": [
+      0.52698542992,
+      0.567784765898,
+      0.601145038168,
+      0.433872502379,
+      0.55581165624
+    ],
+    "poslemma_balanced_reproduces_t_54370dae": true,
+    "gate_phase_completed_before_ablation_fits": true
+  },
+  "fold_table": [
+    {
+      "fold": 0,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 11212,
+      "positives": 1695,
+      "training_documents": 54,
+      "training_targets": 61399,
+      "window1_baseline": {
+        "tp": 418,
+        "fp": 199,
+        "tn": 9318,
+        "fn": 1277,
+        "positive_precision": 0.6774716369529984,
+        "positive_recall": 0.24660766961651917,
+        "positive_f1": 0.3615916955017301
+      },
+      "punct_dropped": {
+        "tp": 417,
+        "fp": 197,
+        "tn": 9320,
+        "fn": 1278,
+        "positive_precision": 0.6791530944625407,
+        "positive_recall": 0.24601769911504426,
+        "positive_f1": 0.36119532265049803
+      },
+      "barrier_off": {
+        "tp": 419,
+        "fp": 203,
+        "tn": 9314,
+        "fn": 1276,
+        "positive_precision": 0.6736334405144695,
+        "positive_recall": 0.2471976401179941,
+        "positive_f1": 0.36167457919723783
+      },
+      "delta_baseline_minus_punct": 0.000396372851,
+      "delta_baseline_minus_barrier": -8.2883696e-05,
+      "predictions_disagreeing_punct": 17,
+      "predictions_disagreeing_barrier": 13
+    },
+    {
+      "fold": 1,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 13102,
+      "positives": 2174,
+      "training_documents": 54,
+      "training_targets": 59509,
+      "window1_baseline": {
+        "tp": 472,
+        "fp": 229,
+        "tn": 10699,
+        "fn": 1702,
+        "positive_precision": 0.6733238231098431,
+        "positive_recall": 0.21711131554737811,
+        "positive_f1": 0.3283478260869565
+      },
+      "punct_dropped": {
+        "tp": 472,
+        "fp": 220,
+        "tn": 10708,
+        "fn": 1702,
+        "positive_precision": 0.6820809248554913,
+        "positive_recall": 0.21711131554737811,
+        "positive_f1": 0.32937892533147245
+      },
+      "barrier_off": {
+        "tp": 475,
+        "fp": 228,
+        "tn": 10700,
+        "fn": 1699,
+        "positive_precision": 0.6756756756756757,
+        "positive_recall": 0.21849126034958602,
+        "positive_f1": 0.33020507473062216
+      },
+      "delta_baseline_minus_punct": -0.001031099245,
+      "delta_baseline_minus_barrier": -0.001857248644,
+      "predictions_disagreeing_punct": 25,
+      "predictions_disagreeing_barrier": 22
+    },
+    {
+      "fold": 2,
+      "documents": 14,
+      "fragments": 16,
+      "targets": 12326,
+      "positives": 2164,
+      "training_documents": 54,
+      "training_targets": 60285,
+      "window1_baseline": {
+        "tp": 448,
+        "fp": 144,
+        "tn": 10018,
+        "fn": 1716,
+        "positive_precision": 0.7567567567567568,
+        "positive_recall": 0.20702402957486138,
+        "positive_f1": 0.3251088534107402
+      },
+      "punct_dropped": {
+        "tp": 447,
+        "fp": 141,
+        "tn": 10021,
+        "fn": 1717,
+        "positive_precision": 0.7602040816326531,
+        "positive_recall": 0.20656192236598891,
+        "positive_f1": 0.3248546511627907
+      },
+      "barrier_off": {
+        "tp": 447,
+        "fp": 143,
+        "tn": 10019,
+        "fn": 1717,
+        "positive_precision": 0.7576271186440678,
+        "positive_recall": 0.20656192236598891,
+        "positive_f1": 0.32461873638344224
+      },
+      "delta_baseline_minus_punct": 0.000254202248,
+      "delta_baseline_minus_barrier": 0.000490117027,
+      "predictions_disagreeing_punct": 22,
+      "predictions_disagreeing_barrier": 14
+    },
+    {
+      "fold": 3,
+      "documents": 13,
+      "fragments": 19,
+      "targets": 22547,
+      "positives": 2555,
+      "training_documents": 55,
+      "training_targets": 50064,
+      "window1_baseline": {
+        "tp": 649,
+        "fp": 898,
+        "tn": 19094,
+        "fn": 1906,
+        "positive_precision": 0.41952165481577247,
+        "positive_recall": 0.2540117416829746,
+        "positive_f1": 0.31643100926377377
+      },
+      "punct_dropped": {
+        "tp": 650,
+        "fp": 898,
+        "tn": 19094,
+        "fn": 1905,
+        "positive_precision": 0.4198966408268734,
+        "positive_recall": 0.25440313111545987,
+        "positive_f1": 0.31684133560809163
+      },
+      "barrier_off": {
+        "tp": 649,
+        "fp": 894,
+        "tn": 19098,
+        "fn": 1906,
+        "positive_precision": 0.4206092028515878,
+        "positive_recall": 0.2540117416829746,
+        "positive_f1": 0.31673987310883356
+      },
+      "delta_baseline_minus_punct": -0.000410326344,
+      "delta_baseline_minus_barrier": -0.000308863845,
+      "predictions_disagreeing_punct": 57,
+      "predictions_disagreeing_barrier": 50
+    },
+    {
+      "fold": 4,
+      "documents": 13,
+      "fragments": 15,
+      "targets": 13424,
+      "positives": 2456,
+      "training_documents": 55,
+      "training_targets": 59187,
+      "window1_baseline": {
+        "tp": 502,
+        "fp": 229,
+        "tn": 10739,
+        "fn": 1954,
+        "positive_precision": 0.6867305061559508,
+        "positive_recall": 0.20439739413680783,
+        "positive_f1": 0.3150298085974271
+      },
+      "punct_dropped": {
+        "tp": 501,
+        "fp": 226,
+        "tn": 10742,
+        "fn": 1955,
+        "positive_precision": 0.6891334250343879,
+        "positive_recall": 0.20399022801302932,
+        "positive_f1": 0.31479736098020733
+      },
+      "barrier_off": {
+        "tp": 500,
+        "fp": 228,
+        "tn": 10740,
+        "fn": 1956,
+        "positive_precision": 0.6868131868131868,
+        "positive_recall": 0.20358306188925082,
+        "positive_f1": 0.314070351758794
+      },
+      "delta_baseline_minus_punct": 0.000232447617,
+      "delta_baseline_minus_barrier": 0.000959456839,
+      "predictions_disagreeing_punct": 40,
+      "predictions_disagreeing_barrier": 17
+    }
+  ],
+  "pooled_out_of_fold": {
+    "targets": 72611,
+    "positives": 11044,
+    "window1_baseline": {
+      "tp": 2489,
+      "fp": 1699,
+      "tn": 59868,
+      "fn": 8555,
+      "positive_precision": 0.5943170964660937,
+      "positive_recall": 0.22537124230351321,
+      "positive_f1": 0.32681197478991597
+    },
+    "punct_dropped": {
+      "tp": 2487,
+      "fp": 1682,
+      "tn": 59885,
+      "fn": 8557,
+      "positive_precision": 0.596545934276805,
+      "positive_recall": 0.2251901484969214,
+      "positive_f1": 0.32695720765135083
+    },
+    "barrier_off": {
+      "tp": 2490,
+      "fp": 1696,
+      "tn": 59871,
+      "fn": 8554,
+      "positive_precision": 0.5948399426660296,
+      "positive_recall": 0.22546178920680912,
+      "positive_f1": 0.32698621142481943
+    },
+    "delta_baseline_minus_punct": -0.000145232861,
+    "delta_baseline_minus_barrier": -0.000174236635
+  },
+  "bootstrap": {
+    "seed": 20261130,
+    "draws": 2000,
+    "unit": "document (68 clusters), percentile 2.5/97.5",
+    "note": "Pooled out-of-fold predictions frozen before resampling; count-based cluster resampler asserted identical to a direct row-concatenating resampler on the first 25 draws per arm.",
+    "resampler_crosschecks": 75,
+    "iid_per_target_secondary": {
+      "draws": 1000,
+      "intervals": {
+        "window1_baseline": [
+          0.317555,
+          0.33607
+        ],
+        "punct_dropped": [
+          0.317758,
+          0.336403
+        ],
+        "barrier_off": [
+          0.317432,
+          0.336601
+        ]
+      }
+    },
+    "cluster_per_arm": {
+      "window1_baseline": [
+        0.29922,
+        0.354958
+      ],
+      "punct_dropped": [
+        0.299609,
+        0.354889
+      ],
+      "barrier_off": [
+        0.299408,
+        0.35521
+      ]
+    },
+    "delta": {
+      "window1_baseline-punct_dropped": [
+        -0.00244,
+        0.002248
+      ],
+      "window1_baseline-barrier_off": [
+        -0.001367,
+        0.000998
+      ]
+    }
+  },
+  "effect_diagnostics": {
+    "rows_changed_by_punct_ablation": 19000,
+    "rows_changed_by_barrier_ablation": 3945,
+    "predictions_disagreeing_punct_pooled": 161,
+    "predictions_disagreeing_barrier_pooled": 116,
+    "folds_with_any_punct_disagreement": 5,
+    "folds_with_any_barrier_disagreement": 5,
+    "folds_barrier_ahead_of_baseline": 3,
+    "folds_punct_ahead_of_baseline": 2
+  },
+  "model": {
+    "parameters": {
+      "solver": "lbfgs",
+      "C": 1.0,
+      "max_iter": 1000,
+      "tol": 1e-06,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 0
+    },
+    "penalty": "L2 (default)",
+    "threads": 1,
+    "decision": "positive iff logit > 0",
+    "per_arm_per_fold": {
+      "window1_baseline": [
+        {
+          "fold": 0,
+          "features": 26772,
+          "iterations": 176
+        },
+        {
+          "fold": 1,
+          "features": 25994,
+          "iterations": 185
+        },
+        {
+          "fold": 2,
+          "features": 26565,
+          "iterations": 171
+        },
+        {
+          "fold": 3,
+          "features": 23946,
+          "iterations": 179
+        },
+        {
+          "fold": 4,
+          "features": 25799,
+          "iterations": 170
+        }
+      ],
+      "punct_dropped": [
+        {
+          "fold": 0,
+          "features": 26736,
+          "iterations": 169
+        },
+        {
+          "fold": 1,
+          "features": 25956,
+          "iterations": 172
+        },
+        {
+          "fold": 2,
+          "features": 26527,
+          "iterations": 156
+        },
+        {
+          "fold": 3,
+          "features": 23912,
+          "iterations": 167
+        },
+        {
+          "fold": 4,
+          "features": 25761,
+          "iterations": 155
+        }
+      ],
+      "barrier_off": [
+        {
+          "fold": 0,
+          "features": 26882,
+          "iterations": 190
+        },
+        {
+          "fold": 1,
+          "features": 26092,
+          "iterations": 177
+        },
+        {
+          "fold": 2,
+          "features": 26654,
+          "iterations": 158
+        },
+        {
+          "fold": 3,
+          "features": 24033,
+          "iterations": 166
+        },
+        {
+          "fold": 4,
+          "features": 25892,
+          "iterations": 163
+        }
+      ]
+    }
+  },
+  "decision": {
+    "A_punctuation": {
+      "interval": [
+        -0.00244,
+        0.002248
+      ],
+      "interval_excludes_zero": false,
+      "pooled_delta": -0.000145232861,
+      "verdict": "NOT_DISTINGUISHABLE",
+      "rule": "Punctuation-neighbour ablation: DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (window1_baseline - punct_dropped) excludes 0; otherwise NOT_DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping.",
+      "verdict_domain": "closed set {DISTINGUISHABLE, NOT_DISTINGUISHABLE}",
+      "comparison": "window1_baseline - punct_dropped"
+    },
+    "B_barrier": {
+      "interval": [
+        -0.001367,
+        0.000998
+      ],
+      "interval_excludes_zero": false,
+      "pooled_delta": -0.000174236635,
+      "verdict": "NOT_DISTINGUISHABLE",
+      "rule": "Barrier-off ablation: DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (window1_baseline - barrier_off) excludes 0; otherwise NOT_DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping; NOT_RUNNABLE is reserved for a failure to build document-level sentence order, which this runner asserts.",
+      "verdict_domain": "closed set {DISTINGUISHABLE, NOT_DISTINGUISHABLE, NOT_RUNNABLE}",
+      "comparison": "window1_baseline - barrier_off"
+    }
+  },
+  "selection_discipline": {
+    "holdout_used_for_selection": false,
+    "parameter_tuned_on_out_of_fold_predictions": false,
+    "arms_chosen_before_scoring": [
+      "window1_baseline",
+      "punct_dropped",
+      "barrier_off"
+    ],
+    "tuned_quantities": []
+  },
+  "versions": {
+    "lxml": "6.0.2",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "input_sha256": {
+    "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+    "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+    "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+    "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb",
+    "gold.zip": "dabe7386ba29f222a0be299002b1b0f2954c99099518f7b23543c47e6641cb27"
+  },
+  "input_note": "current.xml, starter.zip, train.zip and baby.zip are verified by vua-neighbor-window.build() before parsing; gold.zip is hashed here and never parsed or scored."
+}

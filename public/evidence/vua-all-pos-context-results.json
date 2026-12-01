@@ -1,0 +1,137 @@
+{
+  "dataset": "VUA All POS official train targets only; not official test or DeepMet",
+  "split": "Hold out if big-endian first four SHA-256 bytes of exact uppercase ASCII BNC code < 0x33333333.",
+  "fit": {
+    "documents": 57,
+    "fragments": 75,
+    "targets": 58702,
+    "positives": 8697
+  },
+  "validation": {
+    "documents": 11,
+    "fragments": 15,
+    "targets": 13909,
+    "positives": 2347
+  },
+  "overlap": {
+    "documents": 0,
+    "fragments": 0,
+    "target_ids": 0
+  },
+  "alignment": {
+    "indexed_bnc_baby_documents": 182,
+    "mapped_fragments": 90,
+    "canonical_documents": 68,
+    "unique_sentence_witnesses": 7902,
+    "minimum_unique_sentence_witnesses_per_fragment": 2,
+    "contradictory_source_matches": 0,
+    "ets_training_sentence_rows": 12122,
+    "target_bearing_sentences": 10894,
+    "aligned_targets": 72611,
+    "marker_stripped_reference_parity": true,
+    "training_marker_gold_disagreements": 0
+  },
+  "lexical_rule": "Casefold ETS token; predict positive iff train positives > train negatives.",
+  "context": "Casefolded ETS whitespace tokens, position-specific C/L/R binary unigrams, punctuation retained, BOS/EOS sentinels, train-only vocabulary, default binary decision (positive iff logit > 0).",
+  "context_model": {
+    "parameters": {
+      "solver": "lbfgs",
+      "C": 1.0,
+      "max_iter": 1000,
+      "tol": 1e-06,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 0
+    },
+    "penalty": "L2 (default)",
+    "threads": 1,
+    "fit_features": 26500,
+    "iterations": 165
+  },
+  "versions": {
+    "lxml": "6.0.2",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "scores": {
+    "overall": {
+      "targets": 13909,
+      "positives": 2347,
+      "lexical_lookup": {
+        "tp": 812,
+        "fp": 425,
+        "tn": 11137,
+        "fn": 1535,
+        "positive_precision": 0.65642683912692,
+        "positive_recall": 0.345973583297827,
+        "positive_f1": 0.453125
+      },
+      "adjacent_logistic": {
+        "tp": 509,
+        "fp": 179,
+        "tn": 11383,
+        "fn": 1838,
+        "positive_precision": 0.7398255813953488,
+        "positive_recall": 0.21687260332339156,
+        "positive_f1": 0.3354200988467875
+      }
+    },
+    "seen_center": {
+      "targets": 11721,
+      "positives": 2043,
+      "lexical_lookup": {
+        "tp": 812,
+        "fp": 425,
+        "tn": 9253,
+        "fn": 1231,
+        "positive_precision": 0.65642683912692,
+        "positive_recall": 0.39745472344591287,
+        "positive_f1": 0.4951219512195122
+      },
+      "adjacent_logistic": {
+        "tp": 509,
+        "fp": 179,
+        "tn": 9499,
+        "fn": 1534,
+        "positive_precision": 0.7398255813953488,
+        "positive_recall": 0.2491434165442976,
+        "positive_f1": 0.37275723178322956
+      }
+    },
+    "unseen_center": {
+      "targets": 2188,
+      "positives": 304,
+      "lexical_lookup": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1884,
+        "fn": 304,
+        "positive_precision": 0.0,
+        "positive_recall": 0.0,
+        "positive_f1": 0.0
+      },
+      "adjacent_logistic": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1884,
+        "fn": 304,
+        "positive_precision": 0.0,
+        "positive_recall": 0.0,
+        "positive_f1": 0.0
+      }
+    }
+  },
+  "f1_difference_context_minus_lookup": {
+    "overall": -0.11770490115321253,
+    "seen_center": -0.12236471943628263,
+    "unseen_center": 0.0
+  },
+  "input_sha256": {
+    "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+    "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+    "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+    "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb"
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "dataset": "VUA All POS official train targets only; not official test or DeepMet",
+  "question": "Is the poslemma vs lexical-lookup F1 gap an estimator/prior artifact or a feature gap?",
+  "split": "Hold out if big-endian first four SHA-256 bytes of exact uppercase ASCII BNC code < 0x33333333.",
+  "fit": {
+    "documents": 57,
+    "fragments": 75,
+    "targets": 58702,
+    "positives": 8697
+  },
+  "validation": {
+    "documents": 11,
+    "fragments": 15,
+    "targets": 13909,
+    "positives": 2347
+  },
+  "overlap": {
+    "documents": 0,
+    "fragments": 0,
+    "target_ids": 0
+  },
+  "alignment": {
+    "indexed_bnc_baby_documents": 182,
+    "mapped_fragments": 90,
+    "canonical_documents": 68,
+    "unique_sentence_witnesses": 7902,
+    "minimum_unique_sentence_witnesses_per_fragment": 2,
+    "contradictory_source_matches": 0,
+    "ets_training_sentence_rows": 12122,
+    "target_bearing_sentences": 10894,
+    "aligned_targets": 72611,
+    "marker_stripped_reference_parity": true,
+    "training_marker_gold_disagreements": 0,
+    "annotated_pass": {
+      "multiword_token_elements": 1288,
+      "attribute_counts_over_all_training_tokens": {
+        "missing_pos": 0,
+        "missing_lemma": 23939,
+        "tokens": 181488
+      },
+      "surface_parity_with_neutral_map": true
+    }
+  },
+  "arms": {
+    "lexical_lookup": "Non-LR comparator: casefolded center token, positive iff train positives > train negatives.",
+    "poslemma": "Reproduction arm: center token + CLAWS type + casefolded lemma; C=1, class_weight=None, positive iff logit > 0.",
+    "poslemma_balanced": "Same rows and features; class_weight=\"balanced\"; positive iff logit > 0.",
+    "poslemma_threshold": "Same rows and features; one constant offset added to the logit, selected on a document-grouped inner split of the fit set only; model refit on the full fit set; the same constant applied to the holdout. No holdout tuning.",
+    "poslemma_window1": "Union of poslemma and +-1 position-specific window unigrams; C=1, class_weight=None, positive iff logit > 0."
+  },
+  "common_protocol": "Identical rows, SHA-256 document split, casefolded surface tokens, DictVectorizer(sort=True) train-only vocabulary, LogisticRegression (lbfgs, C=1, max_iter=1000, tol=1e-6, random_state=0), single thread, ConvergenceWarning as error; arms differ only in estimator parameters or feature dictionary.",
+  "model": {
+    "parameters": {
+      "solver": "lbfgs",
+      "C": 1.0,
+      "max_iter": 1000,
+      "tol": 1e-06,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 0
+    },
+    "penalty": "L2 (default)",
+    "threads": 1,
+    "per_arm": {
+      "window1_gate": {
+        "fit_features": 26500,
+        "iterations": 165
+      },
+      "poslemma": {
+        "fit_features": 23466,
+        "iterations": 187,
+        "class_weight": null
+      },
+      "poslemma_balanced": {
+        "fit_features": 23466,
+        "iterations": 217,
+        "class_weight": "balanced"
+      },
+      "poslemma_threshold": {
+        "fit_features": 23466,
+        "iterations": 187,
+        "selected_offset": 1.38,
+        "refit_on_full_fit_set": true
+      },
+      "poslemma_window1": {
+        "fit_features": 37023,
+        "iterations": 196,
+        "class_weight": null
+      }
+    }
+  },
+  "threshold_selection": {
+    "modulus": 5,
+    "rule": "inner validation = fit documents whose first four SHA-256 bytes (big-endian) modulo 5 equal 0",
+    "inner_fit": {
+      "documents": 44,
+      "fragments": 59,
+      "targets": 44239,
+      "positives": 6412
+    },
+    "inner_validation": {
+      "documents": 13,
+      "fragments": 16,
+      "targets": 14463,
+      "positives": 2285
+    },
+    "grid": {
+      "minimum": -4.0,
+      "maximum": 4.0,
+      "step": 0.01,
+      "points": 801
+    },
+    "selected_offset": 1.38,
+    "tied_offsets": 1,
+    "inner_validation_f1_at_selected_offset": 0.5391640323147172,
+    "inner_validation_f1_at_zero_offset": 0.3582752060875079,
+    "threshold_rule": "predict positive iff inner-split decision_function + offset > 0",
+    "holdout_used_for_selection": false
+  },
+  "bootstrap": {
+    "seed": 20261129,
+    "draws": 2000,
+    "unit": "holdout document (11 clusters), percentile 2.5/97.5",
+    "note": "Predictions frozen before resampling; deltas vs lookup and vs plain poslemma; intervals reproduce the 2026-11-29 run for the two shared arms.",
+    "iid_per_target_secondary_draws": 1000,
+    "cluster": {
+      "per_arm_cluster_bootstrap": {
+        "lexical_lookup": [
+          0.404823,
+          0.503679
+        ],
+        "window1_gate": [
+          0.287961,
+          0.412483
+        ],
+        "poslemma": [
+          0.377773,
+          0.478049
+        ],
+        "poslemma_balanced": [
+          0.480341,
+          0.661148
+        ],
+        "poslemma_threshold": [
+          0.49229,
+          0.659255
+        ],
+        "poslemma_window1": [
+          0.415427,
+          0.497702
+        ]
+      },
+      "delta_cluster_bootstrap": {
+        "lexical_lookup-poslemma": [
+          0.00508,
+          0.059131
+        ],
+        "window1_gate-lexical_lookup": [
+          -0.15815,
+          -0.058799
+        ],
+        "window1_gate-poslemma": [
+          -0.105877,
+          -0.048807
+        ],
+        "poslemma-lexical_lookup": [
+          -0.059131,
+          -0.00508
+        ],
+        "poslemma_balanced-lexical_lookup": [
+          0.056749,
+          0.19825
+        ],
+        "poslemma_balanced-poslemma": [
+          0.067856,
+          0.256342
+        ],
+        "poslemma_threshold-lexical_lookup": [
+          0.067037,
+          0.195226
+        ],
+        "poslemma_threshold-poslemma": [
+          0.077367,
+          0.253764
+        ],
+        "poslemma_window1-lexical_lookup": [
+          -0.023784,
+          0.03041
+        ],
+        "poslemma_window1-poslemma": [
+          0.011614,
+          0.050791
+        ]
+      }
+    },
+    "iid": {
+      "lexical_lookup": [
+        0.432299,
+        0.473903
+      ],
+      "window1_gate": [
+        0.314119,
+        0.357102
+      ],
+      "poslemma": [
+        0.396484,
+        0.438658
+      ],
+      "poslemma_balanced": [
+        0.564629,
+        0.594895
+      ],
+      "poslemma_threshold": [
+        0.568811,
+        0.599341
+      ],
+      "poslemma_window1": [
+        0.429605,
+        0.469279
+      ]
+    }
+  },
+  "gates": {
+    "window1_confusion": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "window1_confusion_expected": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "lookup_f1": 0.453125,
+    "lookup_f1_expected": 0.453125,
+    "poslemma_f1": 0.41859070464767617,
+    "poslemma_f1_expected": 0.41859070464767617,
+    "split_sizes_match": true,
+    "bootstrap_shared_arm_intervals_reproduced": true
+  },
+  "versions": {
+    "lxml": "6.0.2",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "scores": {
+    "overall": {
+      "targets": 13909,
+      "positives": 2347,
+      "lexical_lookup": {
+        "tp": 812,
+        "fp": 425,
+        "tn": 11137,
+        "fn": 1535,
+        "positive_precision": 0.65642683912692,
+        "positive_recall": 0.345973583297827,
+        "positive_f1": 0.453125
+      },
+      "window1_gate": {
+        "tp": 509,
+        "fp": 179,
+        "tn": 11383,
+        "fn": 1838,
+        "positive_precision": 0.7398255813953488,
+        "positive_recall": 0.21687260332339156,
+        "positive_f1": 0.3354200988467875
+      },
+      "poslemma": {
+        "tp": 698,
+        "fp": 290,
+        "tn": 11272,
+        "fn": 1649,
+        "positive_precision": 0.7064777327935222,
+        "positive_recall": 0.2974009373668513,
+        "positive_f1": 0.41859070464767617
+      },
+      "poslemma_balanced": {
+        "tp": 1765,
+        "fp": 1976,
+        "tn": 9586,
+        "fn": 582,
+        "positive_precision": 0.47179898422881583,
+        "positive_recall": 0.752023860247124,
+        "positive_f1": 0.5798291721419185
+      },
+      "poslemma_threshold": {
+        "tp": 1679,
+        "fp": 1721,
+        "tn": 9841,
+        "fn": 668,
+        "positive_precision": 0.4938235294117647,
+        "positive_recall": 0.7153813378781423,
+        "positive_f1": 0.5843048547068036
+      },
+      "poslemma_window1": {
+        "tp": 772,
+        "fp": 311,
+        "tn": 11251,
+        "fn": 1575,
+        "positive_precision": 0.7128347183748845,
+        "positive_recall": 0.3289305496378355,
+        "positive_f1": 0.4501457725947522
+      }
+    },
+    "seen_center": {
+      "targets": 11721,
+      "positives": 2043,
+      "lexical_lookup": {
+        "tp": 812,
+        "fp": 425,
+        "tn": 9253,
+        "fn": 1231,
+        "positive_precision": 0.65642683912692,
+        "positive_recall": 0.39745472344591287,
+        "positive_f1": 0.4951219512195122
+      },
+      "window1_gate": {
+        "tp": 509,
+        "fp": 179,
+        "tn": 9499,
+        "fn": 1534,
+        "positive_precision": 0.7398255813953488,
+        "positive_recall": 0.2491434165442976,
+        "positive_f1": 0.37275723178322956
+      },
+      "poslemma": {
+        "tp": 685,
+        "fp": 277,
+        "tn": 9401,
+        "fn": 1358,
+        "positive_precision": 0.7120582120582121,
+        "positive_recall": 0.3352912383749388,
+        "positive_f1": 0.4559068219633943
+      },
+      "poslemma_balanced": {
+        "tp": 1661,
+        "fp": 1799,
+        "tn": 7879,
+        "fn": 382,
+        "positive_precision": 0.4800578034682081,
+        "positive_recall": 0.8130200685266764,
+        "positive_f1": 0.6036707250590587
+      },
+      "poslemma_threshold": {
+        "tp": 1576,
+        "fp": 1516,
+        "tn": 8162,
+        "fn": 467,
+        "positive_precision": 0.5097024579560155,
+        "positive_recall": 0.77141458639256,
+        "positive_f1": 0.6138266796494645
+      },
+      "poslemma_window1": {
+        "tp": 753,
+        "fp": 297,
+        "tn": 9381,
+        "fn": 1290,
+        "positive_precision": 0.7171428571428572,
+        "positive_recall": 0.368575624082232,
+        "positive_f1": 0.486905916585839
+      }
+    },
+    "unseen_center": {
+      "targets": 2188,
+      "positives": 304,
+      "lexical_lookup": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1884,
+        "fn": 304,
+        "positive_precision": 0.0,
+        "positive_recall": 0.0,
+        "positive_f1": 0.0
+      },
+      "window1_gate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1884,
+        "fn": 304,
+        "positive_precision": 0.0,
+        "positive_recall": 0.0,
+        "positive_f1": 0.0
+      },
+      "poslemma": {
+        "tp": 13,
+        "fp": 13,
+        "tn": 1871,
+        "fn": 291,
+        "positive_precision": 0.5,
+        "positive_recall": 0.04276315789473684,
+        "positive_f1": 0.07878787878787878
+      },
+      "poslemma_balanced": {
+        "tp": 104,
+        "fp": 177,
+        "tn": 1707,
+        "fn": 200,
+        "positive_precision": 0.3701067615658363,
+        "positive_recall": 0.34210526315789475,
+        "positive_f1": 0.35555555555555557
+      },
+      "poslemma_threshold": {
+        "tp": 103,
+        "fp": 205,
+        "tn": 1679,
+        "fn": 201,
+        "positive_precision": 0.3344155844155844,
+        "positive_recall": 0.33881578947368424,
+        "positive_f1": 0.3366013071895425
+      },
+      "poslemma_window1": {
+        "tp": 19,
+        "fp": 14,
+        "tn": 1870,
+        "fn": 285,
+        "positive_precision": 0.5757575757575758,
+        "positive_recall": 0.0625,
+        "positive_f1": 0.11275964391691394
+      }
+    }
+  },
+  "decision": {
+    "best_adjusted_arm": "poslemma_threshold",
+    "best_adjusted_arm_f1": 0.5843048547068036,
+    "lookup_f1": 0.453125,
+    "point_delta": 0.1311798547068036,
+    "delta_cluster_ci_arm_minus_lookup": [
+      0.067037,
+      0.195226
+    ],
+    "lookup_minus_arm_cluster_ci": [
+      -0.195226,
+      -0.067037
+    ],
+    "closes_by_point": true,
+    "closes_by_ci_includes_zero": false,
+    "feature_gap_rule_fires": false,
+    "outcome": "gap_closes",
+    "rule": "Gap closes if best adjusted arm F1 >= 0.453125, or cluster 95% CI for (lookup - arm) includes 0. Feature gap persists if best arm stays >= 0.02 below lookup with a CI excluding 0. Otherwise indeterminate."
+  },
+  "input_sha256": {
+    "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+    "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+    "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+    "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb"
+  }
+}

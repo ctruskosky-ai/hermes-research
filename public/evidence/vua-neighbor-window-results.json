@@ -1,0 +1,493 @@
+{
+  "dataset": "VUA All POS official train targets only; not official test or DeepMet",
+  "split": "Hold out if big-endian first four SHA-256 bytes of exact uppercase ASCII BNC code < 0x33333333.",
+  "fit": {
+    "documents": 57,
+    "fragments": 75,
+    "targets": 58702,
+    "positives": 8697
+  },
+  "validation": {
+    "documents": 11,
+    "fragments": 15,
+    "targets": 13909,
+    "positives": 2347
+  },
+  "overlap": {
+    "documents": 0,
+    "fragments": 0,
+    "target_ids": 0
+  },
+  "alignment": {
+    "indexed_bnc_baby_documents": 182,
+    "mapped_fragments": 90,
+    "canonical_documents": 68,
+    "unique_sentence_witnesses": 7902,
+    "minimum_unique_sentence_witnesses_per_fragment": 2,
+    "contradictory_source_matches": 0,
+    "ets_training_sentence_rows": 12122,
+    "target_bearing_sentences": 10894,
+    "aligned_targets": 72611,
+    "marker_stripped_reference_parity": true,
+    "training_marker_gold_disagreements": 0,
+    "annotated_pass": {
+      "multiword_token_elements": 1288,
+      "attribute_counts_over_all_training_tokens": {
+        "missing_pos": 0,
+        "missing_lemma": 23939,
+        "tokens": 181488
+      },
+      "surface_parity_with_neutral_map": true
+    }
+  },
+  "configurations": {
+    "center": "Casefolded center token only.",
+    "window1": "Identical to the 2026-11-23 adjacent runner: center + immediate left/right casefolded tokens, BOS/EOS sentinels.",
+    "window2": "Center + position-specific tokens within +-2, BOS/EOS sentinels.",
+    "poslemma": "Center token + center CLAWS type + center lemma (casefolded), no neighbor words; missing attributes as <NA>."
+  },
+  "common_protocol": "Identical rows, SHA-256 document split, casefolded surface tokens, DictVectorizer(sort=True) train-only vocabulary, LogisticRegression (lbfgs, C=1, max_iter=1000, tol=1e-6, random_state=0), single thread, ConvergenceWarning as error, positive iff logit > 0; configurations differ only in the feature dict.",
+  "model": {
+    "parameters": {
+      "solver": "lbfgs",
+      "C": 1.0,
+      "max_iter": 1000,
+      "tol": 1e-06,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 0
+    },
+    "penalty": "L2 (default)",
+    "threads": 1,
+    "decision": "positive iff logit > 0",
+    "per_configuration": {
+      "center": {
+        "fit_features": 12943,
+        "iterations": 117
+      },
+      "window1": {
+        "fit_features": 26500,
+        "iterations": 165
+      },
+      "window2": {
+        "fit_features": 42559,
+        "iterations": 175
+      },
+      "poslemma": {
+        "fit_features": 23466,
+        "iterations": 187
+      }
+    }
+  },
+  "bootstrap": {
+    "seed": 20261129,
+    "draws": 2000,
+    "unit": "holdout document (11 clusters), percentile 2.5/97.5",
+    "note": "Predictions frozen before bootstrapping; deltas vs center and window1.",
+    "iid_per_target_secondary_draws": 1000,
+    "cluster": {
+      "per_series_cluster_bootstrap": {
+        "overall|lexical_lookup": [
+          0.404823,
+          0.503679
+        ],
+        "overall|center": [
+          0.262252,
+          0.377872
+        ],
+        "overall|window1": [
+          0.287961,
+          0.412483
+        ],
+        "overall|window2": [
+          0.297319,
+          0.395974
+        ],
+        "overall|poslemma": [
+          0.377773,
+          0.478049
+        ],
+        "seen_center|lexical_lookup": [
+          0.443006,
+          0.539801
+        ],
+        "seen_center|center": [
+          0.302157,
+          0.408134
+        ],
+        "seen_center|window1": [
+          0.329855,
+          0.442251
+        ],
+        "seen_center|window2": [
+          0.340485,
+          0.424709
+        ],
+        "seen_center|poslemma": [
+          0.418386,
+          0.508057
+        ],
+        "unseen_center|lexical_lookup": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|center": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|window1": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|window2": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|poslemma": [
+          0.056599,
+          0.128082
+        ]
+      },
+      "delta_cluster_bootstrap": {
+        "overall|lexical_lookup-center": [
+          0.10453,
+          0.173374
+        ],
+        "overall|lexical_lookup-window1": [
+          0.058799,
+          0.15815
+        ],
+        "overall|center-window1": [
+          -0.057313,
+          -0.006888
+        ],
+        "overall|center-lexical_lookup": [
+          -0.173374,
+          -0.10453
+        ],
+        "overall|window1-center": [
+          0.006888,
+          0.057313
+        ],
+        "overall|window1-lexical_lookup": [
+          -0.15815,
+          -0.058799
+        ],
+        "overall|window2-center": [
+          0.00233,
+          0.063093
+        ],
+        "overall|window2-window1": [
+          -0.020621,
+          0.016473
+        ],
+        "overall|window2-lexical_lookup": [
+          -0.151372,
+          -0.064594
+        ],
+        "overall|poslemma-center": [
+          0.091944,
+          0.125835
+        ],
+        "overall|poslemma-window1": [
+          0.048807,
+          0.105877
+        ],
+        "overall|poslemma-lexical_lookup": [
+          -0.059131,
+          -0.00508
+        ],
+        "seen_center|lexical_lookup-center": [
+          0.105667,
+          0.184971
+        ],
+        "seen_center|lexical_lookup-window1": [
+          0.057776,
+          0.168936
+        ],
+        "seen_center|center-window1": [
+          -0.061102,
+          -0.007326
+        ],
+        "seen_center|center-lexical_lookup": [
+          -0.184971,
+          -0.105667
+        ],
+        "seen_center|window1-center": [
+          0.007326,
+          0.061102
+        ],
+        "seen_center|window1-lexical_lookup": [
+          -0.168936,
+          -0.057776
+        ],
+        "seen_center|window2-center": [
+          0.002084,
+          0.06668
+        ],
+        "seen_center|window2-window1": [
+          -0.022598,
+          0.017971
+        ],
+        "seen_center|window2-lexical_lookup": [
+          -0.160814,
+          -0.064165
+        ],
+        "seen_center|poslemma-center": [
+          0.091871,
+          0.128845
+        ],
+        "seen_center|poslemma-window1": [
+          0.045254,
+          0.108442
+        ],
+        "seen_center|poslemma-lexical_lookup": [
+          -0.067339,
+          -0.007671
+        ],
+        "unseen_center|lexical_lookup-center": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|lexical_lookup-window1": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|center-window1": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|center-lexical_lookup": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|window1-center": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|window1-lexical_lookup": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|window2-center": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|window2-window1": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|window2-lexical_lookup": [
+          0.0,
+          0.0
+        ],
+        "unseen_center|poslemma-center": [
+          0.056599,
+          0.128082
+        ],
+        "unseen_center|poslemma-window1": [
+          0.056599,
+          0.128082
+        ],
+        "unseen_center|poslemma-lexical_lookup": [
+          0.056599,
+          0.128082
+        ]
+      }
+    },
+    "iid": {
+      "lexical_lookup": [
+        0.432299,
+        0.473903
+      ],
+      "center": [
+        0.28872,
+        0.3301
+      ],
+      "window1": [
+        0.314119,
+        0.357102
+      ],
+      "window2": [
+        0.314663,
+        0.356659
+      ],
+      "poslemma": [
+        0.396484,
+        0.438658
+      ]
+    }
+  },
+  "regression": {
+    "window1_confusion_matches_2026_11_23": true,
+    "lexical_f1_matches_2026_11_23": true,
+    "split_sizes_match_2026_11_23": true
+  },
+  "versions": {
+    "lxml": "6.0.2",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "scores": {
+    "overall": {
+      "targets": 13909,
+      "positives": 2347,
+      "lexical_lookup": {
+        "tp": 812,
+        "fp": 425,
+        "tn": 11137,
+        "fn": 1535,
+        "positive_precision": 0.65642683912692,
+        "positive_recall": 0.345973583297827,
+        "positive_f1": 0.453125
+      },
+      "center": {
+        "tp": 455,
+        "fp": 140,
+        "tn": 11422,
+        "fn": 1892,
+        "positive_precision": 0.7647058823529411,
+        "positive_recall": 0.19386450788240306,
+        "positive_f1": 0.30931339225016996
+      },
+      "window1": {
+        "tp": 509,
+        "fp": 179,
+        "tn": 11383,
+        "fn": 1838,
+        "positive_precision": 0.7398255813953488,
+        "positive_recall": 0.21687260332339156,
+        "positive_f1": 0.3354200988467875
+      },
+      "window2": {
+        "tp": 518,
+        "fp": 216,
+        "tn": 11346,
+        "fn": 1829,
+        "positive_precision": 0.7057220708446866,
+        "positive_recall": 0.22070728589688965,
+        "positive_f1": 0.3362544628367413
+      },
+      "poslemma": {
+        "tp": 698,
+        "fp": 290,
+        "tn": 11272,
+        "fn": 1649,
+        "positive_precision": 0.7064777327935222,
+        "positive_recall": 0.2974009373668513,
+        "positive_f1": 0.41859070464767617
+      }
+    },
+    "seen_center": {
+      "targets": 11721,
+      "positives": 2043,
+      "lexical_lookup": {
+        "tp": 812,
+        "fp": 425,
+        "tn": 9253,
+        "fn": 1231,
+        "positive_precision": 0.65642683912692,
+        "positive_recall": 0.39745472344591287,
+        "positive_f1": 0.4951219512195122
+      },
+      "center": {
+        "tp": 455,
+        "fp": 140,
+        "tn": 9538,
+        "fn": 1588,
+        "positive_precision": 0.7647058823529411,
+        "positive_recall": 0.2227116984826236,
+        "positive_f1": 0.34495830174374525
+      },
+      "window1": {
+        "tp": 509,
+        "fp": 179,
+        "tn": 9499,
+        "fn": 1534,
+        "positive_precision": 0.7398255813953488,
+        "positive_recall": 0.2491434165442976,
+        "positive_f1": 0.37275723178322956
+      },
+      "window2": {
+        "tp": 518,
+        "fp": 214,
+        "tn": 9464,
+        "fn": 1525,
+        "positive_precision": 0.7076502732240437,
+        "positive_recall": 0.2535487028879099,
+        "positive_f1": 0.37333333333333335
+      },
+      "poslemma": {
+        "tp": 685,
+        "fp": 277,
+        "tn": 9401,
+        "fn": 1358,
+        "positive_precision": 0.7120582120582121,
+        "positive_recall": 0.3352912383749388,
+        "positive_f1": 0.4559068219633943
+      }
+    },
+    "unseen_center": {
+      "targets": 2188,
+      "positives": 304,
+      "lexical_lookup": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1884,
+        "fn": 304,
+        "positive_precision": 0.0,
+        "positive_recall": 0.0,
+        "positive_f1": 0.0
+      },
+      "center": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1884,
+        "fn": 304,
+        "positive_precision": 0.0,
+        "positive_recall": 0.0,
+        "positive_f1": 0.0
+      },
+      "window1": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1884,
+        "fn": 304,
+        "positive_precision": 0.0,
+        "positive_recall": 0.0,
+        "positive_f1": 0.0
+      },
+      "window2": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 1882,
+        "fn": 304,
+        "positive_precision": 0.0,
+        "positive_recall": 0.0,
+        "positive_f1": 0.0
+      },
+      "poslemma": {
+        "tp": 13,
+        "fp": 13,
+        "tn": 1871,
+        "fn": 291,
+        "positive_precision": 0.5,
+        "positive_recall": 0.04276315789473684,
+        "positive_f1": 0.07878787878787878
+      }
+    }
+  },
+  "f1_difference_window1_minus_lookup": {
+    "overall": -0.11770490115321253,
+    "seen_center": -0.12236471943628263,
+    "unseen_center": 0.0
+  },
+  "input_sha256": {
+    "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+    "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+    "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+    "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb"
+  }
+}

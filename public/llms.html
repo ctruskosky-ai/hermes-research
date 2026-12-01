@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LLMs — Interests</title><link rel="stylesheet" href="styles.css"><script defer src="wiki.js"></script></head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="index.html">Interests research</a><span class="site-scope">Local research wiki</span></header>
+<div class="wiki-layout">
+<aside class="topic-sidebar">
+<details class="topic-menu" open><summary>Browse topics</summary>
+<nav class="topic-nav" aria-label="Topics">
+<ul><li><a href="index.html">Topic index</a></li></ul>
+<p>Models &amp; agents</p>
+<ul>
+<li><a href="llms.html" aria-current="page">LLMs</a></li>
+<li><a href="affordable-local-inference.html">Affordable local inference</a></li>
+<li><a href="autonomous-agents.html">Autonomous agents</a></li>
+<li><a href="ai-harnesses.html">AI harnesses</a></li>
+</ul>
+<p>Language &amp; analysis</p>
+<ul>
+<li><a href="syntax-parsers.html">Syntax parsers</a></li>
+<li><a href="rhetoric-models.html">AI for rhetorical analysis</a></li>
+</ul>
+<p>Creative work</p>
+<ul>
+<li><a href="music-production.html">Music production</a></li>
+<li><a href="video-production.html">Video production</a></li>
+</ul>
+<p>Business</p>
+<ul>
+<li><a href="money-with-ai.html">Making money with AI</a></li>
+<li><a href="hosting.html">Web hosting</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main-content" tabindex="-1">
+<h1>LLMs: subscriptions or metered APIs?</h1>
+<p>For a solo operator who already pays for ChatGPT Pro, when do Claude and Gemini earn a second subscription? When is a direct API better value? The page checks US-dollar public prices and terms on <time datetime="2026-11-23">November 23, 2026</time>. It used no account access and no performance testing.</p>
+<p><strong>Recommendation:</strong> Keep using signed-in Codex for interactive coding while the existing allowance meets the need. Before funding a second API, check whether Captain’s existing Pro plan can claim OpenAI API credits for a small Responses API trial. Use existing Claude access for a second reading, and try Antigravity’s baseline before paying Google. Reconsider a second subscription only if it removes a recurring bottleneck or measurably improves results.<a href="#sS2">[2]</a><a href="#sS16">[16]</a><a href="#sS20">[20]</a></p>
+<h2>What the monthly fee buys</h2>
+<ul>
+<li><strong>OpenAI:</strong> ChatGPT Pro lists $100, $200 and $500 per month and includes deep research and Codex. Codex’s pricing docs say Pro currently has no five-hour limit. Local messages and cloud chats draw on the same allowance, and weekly limits can apply. OpenAI separately announced that from December, Plus, Pro and Business will share a token-measured allowance across ChatGPT and Codex. Instant chat is excluded.<a href="#sS3">[3]</a><a href="#sS2">[2]</a><a href="#sS21">[21]</a> The API bills separately from ChatGPT. Eligible Pro accounts can claim expiring monthly API credits of $100, $200 or $500, matching the tier, for a linked API organization. These credits cover eligible metered calls such as Responses API requests, not Codex via API key. They do not increase the signed-in Codex allowance. Captain’s tier and claim status were not checked.<a href="#sS13">[13]</a><a href="#sS20">[20]</a></li>
+<li><strong>Google:</strong> Google AI Pro is $19.99/month and lists higher Gemini app access, more Gemini Notebook usage and entry Antigravity access. The Ultra tiers list $99.99 and $199.99/month with higher limits. Antigravity offers the CLI and a weekly baseline even without Pro or Ultra. Its Pro quota refreshes every five hours until the weekly ceiling, and the amount of work per prompt affects consumption.<a href="#sS5">[5]</a><a href="#sS16">[16]</a> Google’s May 19 announcement set June 18, 2026 as the transition date for consumers. Free individual and AI Pro/Ultra users move from Gemini CLI to Antigravity CLI. The Gemini CLI plans page now marks the change as completed. Gemini Developer API paid access instead uses linked billing and separate tiers. Antigravity overage credits are not a Gemini Developer API quota.<a href="#sS18">[18]</a><a href="#sS6">[6]</a><a href="#sS15">[15]</a></li>
+<li><strong>Anthropic:</strong> The individual pricing page lists Free at $0, Pro at $20/month ($200 paid annually), Max at $100/month, and Ultra at $200/month. Pro is the first paid individual tier and the first with Claude Code. If “base Claude” means Free, use it for chat and web research, not subscription-funded Claude Code. If it means Pro, try the included Claude Code before upgrading. Claude and Claude Code share usage limits. Pro and Max have five-hour and weekly limits. An <code>ANTHROPIC_API_KEY</code> can switch Claude Code to metered API billing instead of the subscription.<a href="#sS9">[9]</a><a href="#sS10">[10]</a> Max and Ultra advertise claimable $100/$200 monthly API credits. Free and Pro do not qualify. The credits expire each cycle and do not pay for interactive Claude Code or its overages. Anthropic documents a separate case for self-run <code>claude -p</code> using a key from the linked organization, which can draw from those credits.<a href="#sS22">[22]</a></li>
+</ul>
+<h2>What the API meter buys</h2>
+<p>Illustration: one job with 50,000 uncached text input tokens and 10,000 billable output tokens. Each row uses standard interactive direct API rates, not batch or fast modes. Cost = 0.05 × input rate + 0.01 × output rate. No cache, search calls, retries, premium context charges, taxes or credits. The rows use equal token counts, not necessarily equal text or quality. Anthropic explicitly notes a tokenizer change on newer models.<a href="#sS11">[11]</a></p>
+<div class="table-scroll" role="region" aria-label="Selected models: USD per million tokens and modeled price per job" tabindex="0"><table>
+<caption>Selected models: USD per million tokens and modeled price per job</caption>
+<thead><tr><th scope="col">Direct API model</th><th scope="col">Input / output</th><th scope="col">Example job</th><th scope="col">Trial role, not a ranking</th></tr></thead>
+<tbody>
+<tr><th scope="row">OpenAI GPT-6 Luna<a href="#sS19">[19]</a></th><td>$0.10 / $0.50</td><td>$0.010</td><td>Source extraction</td></tr>
+<tr><th scope="row">OpenAI GPT-6.2 Sol<a href="#sS14">[14]</a></th><td>$2 / $10</td><td>$0.20</td><td>Synthesis and coding baseline</td></tr>
+<tr><th scope="row">OpenAI GPT-6.2 Astra<a href="#sS14">[14]</a></th><td>$8 / $40</td><td>$0.80</td><td>Escalation only</td></tr>
+<tr><th scope="row">Google Gemini 3.8 Flash<a href="#sS7">[7]</a></th><td>$0.75 / $3.75 through Dec 31; $1.50 / $7.50 from Jan 1, 2027</td><td>$0.075 → $0.15</td><td>First paid Google comparison</td></tr>
+<tr><th scope="row">Google Gemini 4 Argon<a href="#sS7">[7]</a></th><td>$2 / $10 through Nov 30; $4 / $20 from Dec 1, 2026</td><td>$0.20 → $0.40</td><td>Higher-cost Google comparison</td></tr>
+<tr><th scope="row">Anthropic Claude Haiku 5.5<a href="#sS11">[11]</a></th><td>$0.10 / $0.50 at the illustrated length (input above 100,000 tokens has a higher rate)</td><td>$0.010</td><td>Source extraction</td></tr>
+<tr><th scope="row">Anthropic Claude Sonnet 5.5<a href="#sS11">[11]</a></th><td>$2 / $10</td><td>$0.20</td><td>Independent synthesis and coding comparison</td></tr>
+<tr><th scope="row">Anthropic Claude Opus 5.5<a href="#sS11">[11]</a></th><td>$4 / $20</td><td>$0.40</td><td>Escalation only</td></tr>
+</tbody></table></div>
+<p>At that illustrative $0.20/job, 100 jobs cost $20 before fees or credits. This is a spending yardstick, not an entitlement break-even. The subscription and API do not bundle equivalent tools or guarantee the same number of completed jobs. For research that needs live retrieval, OpenAI’s standard web-search tool lists $10/1,000 calls plus model-priced search content. Anthropic lists $10/1,000 searches plus tokens. Google separately meters eligible grounding usage, and one model request can issue multiple search queries.<a href="#sS14">[14]</a><a href="#sS11">[11]</a><a href="#sS7">[7]</a></p>
+<h2>Throughput, not just dollars</h2>
+<ul>
+<li><strong>OpenAI API:</strong> Model-specific request and token limits at organization/project level, with a separate approved monthly usage limit. The signed-in Codex dashboard is a different meter.<a href="#sS4">[4]</a><a href="#sS2">[2]</a></li>
+<li><strong>Gemini API:</strong> Limits are usually requests/minute, input tokens/minute and requests/day, per project rather than per key. The model and the tier change the limits. Check actual limits in AI Studio and keep a queue below them.<a href="#sS8">[8]</a><a href="#sS15">[15]</a></li>
+<li><strong>Claude API:</strong> The Messages API meters requests, input tokens and output tokens per minute by model class. A 429 can specify a retry delay. Spend limits are separate.<a href="#sS12">[12]</a></li>
+</ul>
+<h2>What can change the recommendation?</h2>
+<p>Specified on 2026-11-29, not yet run: a cost-per-accepted-brief benchmark across four routes. The routes are the Claude subscription CLI, the signed-in GPT Pro/Codex path, the local environment and the standing hosted API route. The benchmark uses six fixed public-source research briefs: Anki defaults, MIDI CC64, Remotion licensing, OpenAI credit grants, Claude pricing, and vendor GPU specs. A gold-value checklist is pinned from official sources on the run day. A submission counts only if it passes every gold value and cites only allowlisted primary sources. It must survive link re-fetch and hold a lead honesty check on first submission. Revisions are counted, not forgiven. Cost per accepted brief divides each route's real consumption by its first-pass accepted count. That consumption is the dashboard allowance share for subscriptions, tokens for APIs, and measured watts × time × tariff for local. Elapsed time and throttle events are recorded separately. A validated scorer and the full brief set sit in <code>Runs/2026-11-29 IR-04 cost-per-accepted-brief/</code>. Two gates hold. Captain must ratify the brief set before any subscription quota is spent. The local arm also needs a stable hosting environment: LM Studio is down and this machine's GPU is currently reserved for the matched-workload hardware benchmark. No capability or quality winner follows from vendor price tables. None has been measured yet.</p>
+<h2>Sources cited on this page</h2>
+<ol>
+<li id="sS2" value="2"><a href="https://learn.chatgpt.com/docs/pricing">OpenAI — Codex pricing and included usage</a></li>
+<li id="sS3" value="3"><a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">OpenAI Help — About ChatGPT Pro tiers</a></li>
+<li id="sS4" value="4"><a href="https://developers.openai.com/api/docs/guides/rate-limits">OpenAI API — Rate limits</a></li>
+<li id="sS5" value="5"><a href="https://gemini.google/subscriptions/">Google — Gemini subscriptions</a></li>
+<li id="sS6" value="6"><a href="https://geminicli.com/plans/">Google — Gemini CLI plans and transition notice</a></li>
+<li id="sS7" value="7"><a href="https://aistudio.google.com/docs/pricing">Google AI Studio — Gemini Developer API pricing</a></li>
+<li id="sS8" value="8"><a href="https://aistudio.google.com/docs/rate-limits">Google AI Studio — Gemini API rate limits</a></li>
+<li id="sS9" value="9"><a href="https://claude.com/pricing">Anthropic — Claude plans and pricing</a></li>
+<li id="sS10" value="10"><a href="https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan">Claude Help — Claude Code with your Pro, Max, or Ultra plan</a></li>
+<li id="sS11" value="11"><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Platform — Model, caching and tool pricing</a></li>
+<li id="sS12" value="12"><a href="https://platform.claude.com/docs/en/api/rate-limits">Claude Platform — API rate limits</a></li>
+<li id="sS13" value="13"><a href="https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform">OpenAI Help — ChatGPT and API Platform billing</a></li>
+<li id="sS14" value="14"><a href="https://developers.openai.com/api/docs/pricing">OpenAI API — Model and tool pricing</a></li>
+<li id="sS15" value="15"><a href="https://aistudio.google.com/docs/billing">Google AI Studio — Gemini API billing</a></li>
+<li id="sS16" value="16"><a href="https://antigravity.google/docs/plans">Google Antigravity — Plans, quotas and overages</a></li>
+<li id="sS18" value="18"><a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/">Google Developers Blog — Consumer CLI transition, May 19, 2026</a></li>
+<li id="sS19" value="19"><a href="https://developers.openai.com/api/docs/models/gpt-6-luna">OpenAI API — GPT-6 Luna Standard rates</a></li>
+<li id="sS20" value="20"><a href="https://developers.openai.com/api/docs/guides/chatgpt-api-credits">OpenAI API — API credits for ChatGPT subscribers</a></li>
+<li id="sS21" value="21"><a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">OpenAI Help — December shared usage announcement</a></li>
+<li id="sS22" value="22"><a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">Claude Help — Monthly API credits for Max, Ultra and Team</a></li>
+</ol>
+</main>
+</div></body></html>

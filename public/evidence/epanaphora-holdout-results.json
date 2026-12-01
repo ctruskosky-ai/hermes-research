@@ -1,0 +1,41 @@
+{
+ "total_positives_union": 29,
+ "pool_size": 101,
+ "K": 45,
+ "baseline": {
+  "true_positives_in_topK": 15,
+  "positives_in_union": 29,
+  "precision": 0.3333,
+  "recall_union": 0.5172,
+  "F": 0.4054,
+  "P@K": 0.3333,
+  "AP@K": 0.3259
+ },
+ "best_minus_length_dos": {
+  "true_positives_in_topK": 15,
+  "positives_in_union": 29,
+  "precision": 0.3333,
+  "recall_union": 0.5172,
+  "F": 0.4054,
+  "P@K": 0.3333,
+  "AP@K": 0.2734
+ },
+ "all_features": {
+  "true_positives_in_topK": 20,
+  "positives_in_union": 29,
+  "precision": 0.4444,
+  "recall_union": 0.6897,
+  "F": 0.5405,
+  "P@K": 0.4444,
+  "AP@K": 0.3775
+ },
+ "dos_only": {
+  "true_positives_in_topK": 10,
+  "positives_in_union": 29,
+  "precision": 0.2222,
+  "recall_union": 0.3448,
+  "F": 0.2703,
+  "P@K": 0.2222,
+  "AP@K": 0.0974
+ }
+}

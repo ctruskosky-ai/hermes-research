@@ -1,0 +1,35 @@
+{
+  "benchmark": "2020 VUA All POS",
+  "rule": "Casefold ETS token; predict positive iff train positives > train negatives.",
+  "train_targets": 72611,
+  "test_targets": 22196,
+  "train_fragments": 90,
+  "test_fragments": 27,
+  "unseen_test_targets": 3635,
+  "lexical_lookup": {
+    "tp": 1385,
+    "fp": 728,
+    "tn": 17486,
+    "fn": 2597,
+    "positive_precision": 0.6554661618551822,
+    "positive_recall": 0.3478151682571572,
+    "positive_f1": 0.45447087776866285
+  },
+  "always_metaphor": {
+    "tp": 3982,
+    "fp": 18214,
+    "tn": 0,
+    "fn": 0,
+    "positive_precision": 0.17940169399891873,
+    "positive_recall": 1.0,
+    "positive_f1": 0.3042249216899687
+  },
+  "input_sha256": {
+    "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+    "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+    "kit.zip": "5819bbaa4c30012e1e53db0557ca30201732bc85f21d3ff3b0a124ad8c4b9bd9",
+    "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+    "test.zip": "1bc04e846b2058d6c0819d6526a6710306b2aa95f7f2141e7d14c49b7860a13d",
+    "gold.zip": "dabe7386ba29f222a0be299002b1b0f2954c99099518f7b23543c47e6641cb27"
+  }
+}

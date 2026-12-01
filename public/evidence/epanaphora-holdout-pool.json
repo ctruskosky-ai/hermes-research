@@ -1,0 +1,2107 @@
+{
+ "name": "IR-04 constructed epanaphora holdout (Hermes, 2026-11-29)",
+ "provenance": {
+  "source_text": "cd_euro16to24.txt (test extract) from Marie Dubremetz's chiasmusDetector GitHub repo; Europarl-derived European Parliament proceedings, free reuse with attribution.",
+  "extraction": "spacy 3.8 en_core_web_sm tokenization, paper's >=2 identical opening word-forms across adjacent sentences, run>=2 candidates (scripts linked on the page).",
+  "annotation": "two independent LLM annotators (Hermes lead + isolated qwen3.8-flash worker) under epanaphora-annotation-guide.md; positive = both True; Borderline counted false; Duplicate excluded.",
+  "status": "CONSTRUCTED holdout - NOT the authors' official test gold; scores here are not comparable to published Table 8 numbers.",
+  "kappa_both_pools_raw": 0.538,
+  "kappa_fit_pool_raw": 0.626,
+  "kappa_fit_pool_binarized": 0.683
+ },
+ "scores_table8_style": {
+  "total_positives_union": 29,
+  "pool_size": 101,
+  "K": 45,
+  "baseline": {
+   "true_positives_in_topK": 15,
+   "positives_in_union": 29,
+   "precision": 0.3333,
+   "recall_union": 0.5172,
+   "F": 0.4054,
+   "P@K": 0.3333,
+   "AP@K": 0.3259
+  },
+  "best_minus_length_dos": {
+   "true_positives_in_topK": 15,
+   "positives_in_union": 29,
+   "precision": 0.3333,
+   "recall_union": 0.5172,
+   "F": 0.4054,
+   "P@K": 0.3333,
+   "AP@K": 0.2734
+  },
+  "all_features": {
+   "true_positives_in_topK": 20,
+   "positives_in_union": 29,
+   "precision": 0.4444,
+   "recall_union": 0.6897,
+   "F": 0.5405,
+   "P@K": 0.4444,
+   "AP@K": 0.3775
+  },
+  "dos_only": {
+   "true_positives_in_topK": 10,
+   "positives_in_union": 29,
+   "precision": 0.2222,
+   "recall_union": 0.3448,
+   "F": 0.2703,
+   "P@K": 0.2222,
+   "AP@K": 0.0974
+  }
+ },
+ "test_pool": [
+  {
+   "id": "test-0858",
+   "sentences": [
+    "There is a danger of this causing a number of problems in terms of environmental work too.",
+    "There is a danger of the work' s losing momentum, and it may become more difficult to push through new environmental laws."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0676",
+   "sentences": [
+    "Are we signalling to the research community that it is hardly worth trying to carry out promising stem cell research in Europe?",
+    "Are we signalling to patients suffering illnesses that currently cannot be cured or treated that we do not wish to explore avenues of research which might lead to relief for them?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0804",
+   "sentences": [
+    "It should lead us to examine more closely the conflicting ideas on European services of general economic interest.",
+    "It should lead us to question the dogma of rationing public spending, to re-launch the debate on the taxation of movements of capital, to stimulate the will to put an end to fiscal dumping and tax havens."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0808",
+   "sentences": [
+    "What are its competences?",
+    "What are its duties in relation to its inhabitants and the rest of the world in terms of solidarity, prosperity and security?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0673",
+   "sentences": [
+    "We want to support, in principle, this global fund to fight communicable diseases.",
+    "We want to see it concentrate on prevention as well as treatment of all three diseases.",
+    "We want an innovative and workable governance framework.",
+    "We want a true international partnership so it is not just seen as donor business as usual.",
+    "We want funding mechanisms that fast-track funds so that we can maintain the political commitment and mobilise further resources."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0413",
+   "sentences": [
+    "I have taken careful note of the fact that some of you thought that the Commission proposals were insufficient or too ideological.",
+    "I have taken careful note of your comments."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0855",
+   "sentences": [
+    "We have strengthened the public's right to information.",
+    "We have made it easier for recalcitrant countries to be named and shamed into improving their performance.",
+    "We have ensured that damage to materials is included amongst the criteria for consideration.",
+    "We have re-emphasised our wish to see long-term reductions in ozone levels achieved by 2020 in line with the National Emissions Ceilings Directive proposals."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0776",
+   "sentences": [
+    "From that land I bring greetings to you, Mrs Fontaine, President of the European Parliament.",
+    "From that land I bring friendly greetings to you, honourable Members of this generous Parliament."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0693",
+   "sentences": [
+    "Our farmers are fighting against the policy of quotas which limits dynamic arable farming, even of products in which the European Union and Greece are nowhere near self-sufficient, such as oil, tobacco and cotton, for which the Council even ignored a resolution by the European Parliament calling for a 50% increase in quotas.",
+    "Our farmers are fighting against their exploitation by the processing industry, which snaps up their produce at derisory prices."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0327",
+   "sentences": [
+    "We must, therefore, review our development policy again.",
+    "We must cancel the developing countries' debt.",
+    "We must resume our work on light arms trafficking.",
+    "We must urge everybody to play their part in the multilateral structures."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0731",
+   "sentences": [
+    "Is it correct that the Committee of Independent Experts has in actual fact recommended a reduction in the limit values?",
+    "Is it correct that the United States has stricter limit values in these areas than we have in Europe?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0353",
+   "sentences": [
+    "Do you not believe that, in the event of a conflict of competences resulting from decisions adopted in the Council without the presence or acquiescence of the historic nations, regions or federal states affected, the latter constitutional entities should be empowered to present their case to the European Court of Justice, since that Court has the power under the Treaty to hear and pass judgment on these conflicts?",
+    "Do you not believe that the European Council at Laeken should include these issues in the future debate on the Union and the distribution of competences between the Union, the Member States and the other institutional bodies?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0063",
+   "sentences": [
+    "We do not know whether this is yet under way.",
+    "We do not know whether centralised prior approval is yet under way insofar as a high degree of experience in the authorising bodies has been achieved.",
+    "We do not know whether specific prior controls are operating, on the basis of a risk analysis and according to the wishes of the authorising officers."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0958",
+   "sentences": [
+    "I would also especially call upon the Council not to forget Turkey, which still holds political prisoners in solitary confinement, when combating torture is discussed.",
+    "I would urge that the prisoners in Camp X-Ray, who are being held there in defiance of the Geneva Convention, should not be forgotten.",
+    "I would also urge that, when political and social rights are discussed, there should be no forgetting Turkey again, which is now in the process of banning the HADEP party because it is close to winning the minimum 10% of the votes it needs to be represented in the Turkish Parliament.",
+    "I would also again call for the United States and China to be remembered when the death penalty is discussed and for its not to be overlooked that the United States has still not approved the International Criminal Court by ratifying the Statute of Rome.",
+    "I would also say to the Commission that I very much approve of these agreements which we draw up in relation to third countries and which have human rights clauses attached."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0458",
+   "sentences": [
+    "We have a new European Migration Monitoring Observatory to enable the European Union to anticipate the arrival of waves of migrants and to be better prepared for these.",
+    "We have a specific research and evaluation programme on respect for fundamental rights of the European Union, so that the Charter of Fundamental Rights becomes an operational reality and not just a reality in words alone.",
+    "We have a new budget line that should enable Eurojust to become operational.",
+    "We have funding for the Schengen line with a view to adapting the Schengen Information System to the realities of enlargement, and, lastly, we anticipated - and this, Mr President, is an urgent request to the President-in-Office of the Council - we anticipated, given the current situation, exceptional appropriations for use by Europol in the fight against terrorism."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0331",
+   "sentences": [
+    "What are its priorities beyond fighting relentlessly against terrorism?",
+    "What are the new aims of the European project?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0490",
+   "sentences": [
+    "I have no doubt at all that the Iranians are serious in wanting to establish a better, more profound relationship between themselves and the European Union.",
+    "I have no doubt at all that they are serious about wanting to negotiate a trade and cooperation agreement with us."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0450",
+   "sentences": [
+    "Can we develop marker vaccines, or new testing methods?",
+    "Can we examine whether a vaccinated animal is still infectious?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0477",
+   "sentences": [
+    "It is the only way to get rid of the Taliban.",
+    "It is the only way to catch Bin Laden."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0975",
+   "sentences": [
+    "It is the proof that the European Union is not merely a supermarket where we quite simply rely on the laws of supply and demand and on fiscal transfers in order to ensure solidarity or to avoid a two, three or four-speed development.",
+    "It is the proof that we have agreed that we should share our financial resources and redistribute them in a regulated manner, and also to work with greater coherence."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0111",
+   "sentences": [
+    "We need to see how its investigations work.",
+    "We need to see how its personnel are selected."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0780",
+   "sentences": [
+    "We believe that we will have to combat this type of fishing in ports and in terms of the marketing of products obtained from it.",
+    "We believe that we will have to adopt as many measures as possible in order to eradicate illegal fishing."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0522",
+   "sentences": [
+    "It has been the poor relation with respect to the milk, beef, tobacco and wine sectors.",
+    "It has been the poor relation because it has been deemed to lack a strong voice in Europe."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0518",
+   "sentences": [
+    "There is money there to support the proposals that were passed by the Committee on Agriculture and Rural Development, for a EUR 30 fixed rate premium and a EUR 9 supplement premium.",
+    "There is money there."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0148",
+   "sentences": [
+    "We have proposed a range of amendments to improve legal certainty for business, including the widening of Article 10 - changes which have received widespread business support.",
+    "We have urged proper safeguards on Commission powers in relation to the application of structural remedies.",
+    "We have suggested that penalties imposed under EU law by national authorities should be those provided for in EU law.",
+    "We have also proposed changes in the transitional arrangements and in undertaking a timely review.",
+    "We have also wrestled with the issue of the appropriate treatment of communications from in-house legal advisers."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0830",
+   "sentences": [
+    "'Más Europa' also implies that Catalan, a language spoken by almost 10 million Europeans, can be established in this House. This is enshrined in the Charter on Fundamental Rights and is part of our cultural diversity.",
+    "'Más Europa' also means that our Ministers can be directly involved in the European decisions that concern them, as defined in the Treaty of Maastricht.",
+    "'Más Europa' also implies that the State must not commit the ecological crime of the national hydrological plan, as stipulated in the European habitat and water directives.",
+    "'Más Europa' also means enabling all nations, if they wish, to become full members of the Union; this is contained in several European Parliament resolutions acknowledging the right to self-determination."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0396",
+   "sentences": [
+    "They do not report on the 13 million people affected by one of the worst droughts in history in the area, that started in the spring of last year.",
+    "They do not report that six million children under 14 are affected.",
+    "They do not report that drinking water and irrigation water is in desperately short supply, that most of the crops in the affected areas have failed, that poor-quality drinking water and sanitation problems have resulted in one of the highest levels of ill health in the region.",
+    "They do not report that only 54% of the people in urban areas in Uzbekistan have access to sewage networks, or that only 3% in rural areas have such access."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-1054",
+   "sentences": [
+    "I have not heard anyone say that the price of a stamp has gone down in Sweden.",
+    "I have not heard anyone say that there has been compensation for the jobs that have been lost at traditional operators.",
+    "I have not heard anyone say that the new operators are considering introducing a single price for the European postage stamp."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0725",
+   "sentences": [
+    "Why are you again putting it off, until 2006?",
+    "Why are you so hesitant, why do you not take the plunge, as we urged, most recently in the Bösch report?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0075",
+   "sentences": [
+    "What has become of the EU' s role as a defender of international law?",
+    "What has become of the EU' s ambitions for an independent foreign policy?",
+    "What has become of its ambitions to supplement its excellent economic and administrative support for the Palestinians with a powerful and well thought-out policy?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0742",
+   "sentences": [
+    "Should I have the visitors removed from the gallery?",
+    "Should I have their hands tied behind their backs?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0690",
+   "sentences": [
+    "The government and the Italian people are more committed to combating terrorism than anyone.",
+    "The government and the Italian people have paid the price of terrorist attacks in recent years and have always been in the front line."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0235",
+   "sentences": [
+    "A5-0293/2001 drawn up by Mrs Oomen-Ruijten on behalf of Parliament's Delegation to the Conciliation Committee, on the joint text approved by the Conciliation Committee for a European Parliament and Council directive on the limitation of emissions of certain pollutants into the air from large combustion plants, and",
+    "A5-0293/2001 drawn up by Mrs Riitta Myller on behalf of Parliament's Delegation to the Conciliation Committee, on the joint text approved by the Conciliation Committee for a European Parliament and Council directive on national emission ceilings for certain atmospheric pollutants."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-1083",
+   "sentences": [
+    "Does the Commission believe that European companies will be given a disincentive to be listed on stock exchanges - and the development of efficient equity markets impeded - if the EU introduces a break through rule de facto eliminating shareholders' multiple voting rights in the event of takeovers as proposed by the High Level Group of Company Law Experts?",
+    "Does the Commission believe that owners of shares with multiple voting rights would suffer a loss if the EU introduces a break through rule de facto eliminating shareholder's multiple voting rights in the event of the takeovers as proposed by the High Level Group of Company Law Experts?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0568",
+   "sentences": [
+    "Do you believe in upholding them?",
+    "Do you consider that the authorities responsible for Sellafield have a duty to consult Ireland in this decision?",
+    "Do you consider that even at this stage a full European-backed environmental impact assessment should be carried out?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0817",
+   "sentences": [
+    "I thank you for it.",
+    "I thank Mr David Martin for the manner in which he has conducted his campaign for the issues which he has articulated and brought forward, which are of common concern and on which we must act.",
+    "I thank Mr Bonde for what he has brought to this campaign, in particular an expression of the concerns felt my many in the House who feel more marginal than they ought to.",
+    "I thank Mr Onesta for bringing his typical panache to the reform agenda and I commit myself to that agenda.",
+    "I thank Mr Wurtz for his kind remarks earlier today."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0003",
+   "sentences": [
+    "We ought to be able, without any problem, to extradite those who traffic in human beings, and to confiscate the profits from their criminal activities, using the proceeds to create a European compensation fund to be used to help their victims.",
+    "We ought to be able to give a humanitarian right of residence to the victims of trafficking in human beings and domestic slavery, and we ought to be able to guarantee that people who are arrested and held at police stations are given immediate access to legal and medical assistance and, where necessary, to an interpreter.",
+    "We ought to be able to obtain, as a matter of urgency, better protection for unaccompanied minors, in particular by offering them, as quickly as possible, the assistance of a tutor or legal adviser."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-1102",
+   "sentences": [
+    "We do not have the courage to admit that there are differences between us and the USA.",
+    "We do not have the courage to admit that you can hardly say there is a common foreign and security policy at present."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0456",
+   "sentences": [
+    "We still have problems in the Balkans.",
+    "We still have a serious problem in Africa.",
+    "We still have problems of underdevelopment in Latin America and Asia."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0852",
+   "sentences": [
+    "Amendments Nos 3, 18, 34 in part, 35, 36, 38, 40, 64, 87, 89, 92, 96, 99, 101, 118 and 119 concerning technical specifications, the possibility of taking environmental concerns into account at various stages of an award procedure and means of proving technical and financial capacity.",
+    "Amendments Nos 4, 9, 44 in part, 56, 90 in part, 93, 97 in part, and 108 in part concerning observance of other legislation, in particular social legislation, clauses relating to the execution of contracts and provisions concerning sub-contracting.",
+    "Amendments Nos 57, 59, 60 and 109 concerning exclusion criteria are acceptable in part to the extent that obligatory exclusions are limited to contracting entities which are public authorities and that the list of grounds for obligatory exclusion corresponds to that provided for under the Public Sector Directive.",
+    "Amendments Nos 66 in part, 67, 68, and 69 regarding simplification of the provisions on mentioning the relative weighting of award criteria."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0482",
+   "sentences": [
+    "How can the Council be reformed in such a way as to ensure that the Union functions better and to improve the Council' s image with the citizen?",
+    "How can the Council be reformed in such a way as to ensure that the Union' s entire institutional structure is more democratic and open?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0679",
+   "sentences": [
+    "Is there a right to life-long health?",
+    "Is there a right to natural children or a right to healthy natural children or, ultimately, a right to eternal life, healthy of course?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0073",
+   "sentences": [
+    "Perhaps he was thinking of Mr Riad Al-Turk, the leading opposition figure in Syria, who was re-arrested today.",
+    "Perhaps he was thinking of the shocking images showing how 50 homosexual men were recently treated in Egypt.",
+    "Perhaps he was thinking of the trial of Nawal El Sadaawi, or perhaps of the trial of Mr Ibrahimi, also in Egypt.",
+    "Perhaps he was thinking of all the women in Saudi Arabia and other countries, who have absolutely no rights in their own countries."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0611",
+   "sentences": [
+    "There is an urgent need for a reply to the Irish Government's request to the Commission for permission to assist the Irish airline with the compensation that is due as a result of 11 September.",
+    "There is an urgent need for the reform of the competition rules.",
+    "There is an urgent need for assistance to help companies create alliances at a European level, which will ensure that the national carriers are not annihilated."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "True",
+   "merged": "False"
+  },
+  {
+   "id": "test-0764",
+   "sentences": [
+    "I should also like to say how helpful the French presidency was in making sure that we made rapid progress.",
+    "I should also like to thank my colleagues in the European Parliament who stood together through this process, with the difficult challenges we faced, but which we overcame together."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0309",
+   "sentences": [
+    "Of course it is no bad thing that GPS exists.",
+    "Of course it is no bad thing, it may even be a good thing, that in many cases it is available to users free of charge."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0862",
+   "sentences": [
+    "Europe cannot afford to be sidelined.",
+    "Europe cannot afford to allow the US and the other space powers - Russia, China and Japan - to leave us behind."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-1013",
+   "sentences": [
+    "We have a number of fishing ports and we are currently facing the consequences of a desperate failure to take environmental considerations into account when operating the Common Fisheries Policy.",
+    "We have exhausted fish stocks.",
+    "We have fishermen with no fish to catch.",
+    "We have dead dolphins being washed up on the beaches of Brittany and Cornwall because industrial trawlers are trawling them up in the middle of the channel and then leaving them for dead."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "True",
+   "merged": "False"
+  },
+  {
+   "id": "test-0213",
+   "sentences": [
+    "How can it be done?",
+    "How can it be achieved and with what instruments?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0602",
+   "sentences": [
+    "Would she also accept that in my country, Ireland, the fishing industry has not benefited to any great extent from its membership of the European Union, because the most prolific fishing grounds within a reasonable limit of our coast are being plundered by greedy maritime states within the Union.",
+    "Would she, during her term of office between now and the end of the year, investigate what could be done for areas right around the Irish coast, including my own area in the west of Ireland, which once had prolific fishing grounds that have certainly not been plundered by our small inshore fleet?",
+    "Would she also accept that regional development policies and fisheries policies should not be looked at in isolation, but in tandem?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0583",
+   "sentences": [
+    "I would very much like to start by asking you, Commissioner, why you have brought before Parliament a report on the implementation of the packaging directive when the revision of the Packaging Regulations is already before us.",
+    "I would very much like to know if there is a strategy for this, whether you need more time for a new debate on strategy and whether you are in the process of moving over from a product policy to a materials policy."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0495",
+   "sentences": [
+    "Why not pass a resolution calling for their government fully to respect the rulings of all the international courts, including the European Court of Human Rights here in Strasbourg?",
+    "Why not pass a resolution supporting the setting up of the Rapid Reaction Force and why not pass a resolution to bring pressure to bear upon Mr Denktash to work towards the integration of Turkish Cypriots into the European Union?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0056",
+   "sentences": [
+    "Why should this European limited liability company be such an attractive prospect?",
+    "Why should it be adopted?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-1030",
+   "sentences": [
+    "Is there a sufficient constituent basis amongst European communities?",
+    "Is there any cultural identity between them?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0565",
+   "sentences": [
+    "I am in favour of transparency and public scrutiny where ports are concerned.",
+    "I am in favour of self-financed ports."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0140",
+   "sentences": [
+    "We want you to look at the possibility of involving credit card companies and Internet service providers in supporting the blacklisting of sites trading in illegal pornographic content.",
+    "We want to see the expansion of 24-hour hotlines and electronic watchtowers.",
+    "We want to see the creation of a European rating system for child-friendly Internet providers and the display of child safety messages.",
+    "We want child pornography on news groups blocked.",
+    "We want closer involvement by Europol in prosecuting cyber paedophiles and better cooperation between European law enforcement agencies."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0332",
+   "sentences": [
+    "Will it not be necessary, from now on, to speed up the accession of, for example, Turkey to the European Union?",
+    "Will it not be the most elementary common sense to give absolute priority to the strategy for the Mediterranean and provide new impetus to partnerships with the Muslim countries?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0831",
+   "sentences": [
+    "What will your position be on the commitments given through the United Nations programmes on education and health for all?",
+    "What will your position be on the current conflicts in Africa?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0018",
+   "sentences": [
+    "Is it possible to have insurance cover in place?",
+    "Is it possible to have a specific cattle fund, and does it not amount to distortion of competition if the national portion in one country is to be paid by the farmers, while it is entirely government-funded in other countries?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0897",
+   "sentences": [
+    "It is not the EU that should get rid of a government for us.",
+    "It is not the EU that should implement a humane foreign policy. It is the Danes themselves - we, the people."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0739",
+   "sentences": [
+    "How can it be possible that there is nothing we can do?",
+    "How can it be that, with all the debates we have had on rights, on respect for dissent and the freedom to demonstrate, with all the talk on the Europe of the citizens, this same Europe is unable to take any action alongside the national courts?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0692",
+   "sentences": [
+    "Are we all thieves?",
+    "Are we all idlers?",
+    "Are we timewasters who do nothing from morning to night and spend our time enjoying ourselves and getting rich?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0957",
+   "sentences": [
+    "When they came for the Jews, I did not speak out because I was not a Jew.",
+    "When they came for the trade unionists, I did not speak out because I was not a trade unionist.",
+    "When they came for me - there was no one left to speak out.\""
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0393",
+   "sentences": [
+    "We must invest in the stability of the Balkans.",
+    "We must invest in the stability of Macedonia.",
+    "We must ensure that sufficient support for the execution of the Stabilisation and Association Agreement is being granted.",
+    "We must provide good guidance for refugees returning home.",
+    "We must see to the re-building of that country."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0457",
+   "sentences": [
+    "We asked for an increase in the funding granted to the European Refugee Fund, and this was given.",
+    "We asked for an increase in the resources for measures to combat violence towards women, children and teenagers, and this was given.",
+    "We asked for an increase in the resources to combat child pornography on the Internet, and this was granted.",
+    "We asked for no less than six new budget lines, and these were given."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0716",
+   "sentences": [
+    "What are we going to do about that?",
+    "What are we going to do if we get a hoped-for peace agreement in the Middle East?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0954",
+   "sentences": [
+    "When will governments realise that the texts that they sign will have some consequences?",
+    "When will they realise that their actions will catch up with them?",
+    "When will they stop pulling the wool over their own eyes, and over the eyes of the citizens at the same time?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0252",
+   "sentences": [
+    "We have had the Council Directive on the approximation of the laws of the Member States relating to the application of the principle of equal pay for men and women since 1975.",
+    "We have action programmes and a Community framework strategy on gender equality.",
+    "We have countless resolutions and guidelines.",
+    "We have the Beijing Platform for Action adopted by the Fourth UN World Conference on Women in 1995."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0584",
+   "sentences": [
+    "Amendment No 33, 34 and 54 would affect the overall coherence of the proposal which is based on the principle of home country control.",
+    "Amendment No 35 and 36 concern complaint schemes and out-of-court redress mechanisms of the proposal.",
+    "Amendment No 35 is already implicit in the text of the proposal and is not necessary.",
+    "Amendment No 36 does not seem appropriate in the context of a directive since it contains a specific reference to a Commission recommendation which is not legally binding on the Member States."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-1004",
+   "sentences": [
+    "Why are there constantly problems with train traffic through the tunnel?",
+    "Why are illegal immigrants trespassing on various sites used by rail freight transporters?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0840",
+   "sentences": [
+    "Is it best taken in Brussels?",
+    "Is it best taken in Strasbourg by this Parliament?",
+    "Is it best taken in London?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0076",
+   "sentences": [
+    "Why do we not say so openly?",
+    "Why do we not make the situation plain?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0277",
+   "sentences": [
+    "Is the solution in keeping with European democracy?",
+    "Is the proposal in line with the EU' s vision and basic principles?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0820",
+   "sentences": [
+    "The sitting is suspended.",
+    "(The sitting was suspended at 5.35 p.m. and resumed at 7.05 p.m.)"
+   ],
+   "annotatorA": "Duplicate",
+   "annotatorB": "Duplicate",
+   "merged": "Duplicate"
+  },
+  {
+   "id": "test-0476",
+   "sentences": [
+    "We have money.",
+    "We have trade.",
+    "We have the UN.",
+    "We have resources in that region."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0064",
+   "sentences": [
+    "What is happening with the Convention on the protection of the Community' s financial interests?",
+    "What is happening with the helpdesk which you were going to set up so that the measures in the White Paper could be consulted by officials?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0678",
+   "sentences": [
+    "What is human dignity?",
+    "What is the dignity of someone with Parkinson's disease, Alzheimer's disease, cystic fibrosis or quadriplegia resulting from spinal injury?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0826",
+   "sentences": [
+    "More Europe means more security, but also more freedom.",
+    "More Europe means more employment but also less inequality.",
+    "More Europe means more democracy and more participation.",
+    "More Europe also means a Europe that is more active in the defence of human rights.",
+    "More Europe, in summary, also means less nationalism, of either the old type or the new type."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0383",
+   "sentences": [
+    "Are there any objections to the inclusion of the oral amendment tabled by Mr Aparicio?",
+    "Are there any other colleagues who wish to say this?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0907",
+   "sentences": [
+    "Are we trying to save energy?",
+    "Are we trying to reduce CO2 emissions, or are we trying to reduce energy consumption?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0269",
+   "sentences": [
+    "The Commission is prepared to look into the need for further legislation in this area, especially when it comes to particle emissions from two-stroke engines, and wishes to coordinate it with corresponding demands concerning particle emissions from motorcycles and mopeds.",
+    "The Commission is able to accept, or in principle to accept, Amendments 1, 10, 11, 13, 14, 18 and 28 inclusive, together with Amendment 30.",
+    "The Commission is not able to accept Amendments 2, 3, 6, 7, 8, 12, 15 and 17, but is open to studying solutions that can bring about flexibility, harmonisation and environmental benefits.",
+    "The Commission is not able to accept Amendments 4, 5, 9, 16 and 29."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0701",
+   "sentences": [
+    "In other words, it is, in my opinion, very important to me that I can officially say to you that, if the Commission can indeed fully support our response and if Parliament can fully accept this common position of the Council, the Council will accept this accordingly.",
+    "In other words, it is a package, as was stated a moment ago."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0404",
+   "sentences": [
+    "Hundreds of thousands of people are living, without any real humanitarian aid, packed into refugee camps in Thailand, China and Bangladesh.",
+    "Hundreds of thousands of people have been forced into labour or displaced against their will."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0436",
+   "sentences": [
+    "If we do not vote for the compromise in Amendment No 11, I believe that the harvest across the whole of the EU will not be able to take place.",
+    "If we do not vote for it, tractor drivers, for instance, will be able to drive their tractor for between 2 to 4 hours in any 8 hour period and that is if we get the 0.8 m/s2 that the rapporteur is suggesting."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0194",
+   "sentences": [
+    "There are so many unresolved conflicts!",
+    "There are so many powerful but hidden forces at work!",
+    "There are so many destabilising forces!"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0669",
+   "sentences": [
+    "I would also like to thank Mr Färm sincerely and on behalf of my group, of which I seem to be the only representative here today, thank them both and in general terms agree with everything they have said.",
+    "I would also like to highlight a couple of things."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0509",
+   "sentences": [
+    "(Parliament rejected the motion for a resolution)Joint motion for a resolution on the Fourth Ministerial Conference of the World Trade Organisation",
+    "(Parliament rejected the motion for a resolution)"
+   ],
+   "annotatorA": "Duplicate",
+   "annotatorB": "Duplicate",
+   "merged": "Duplicate"
+  },
+  {
+   "id": "test-0694",
+   "sentences": [
+    "They are calling for quotas to be abolished, at least for products in which the European Union is not self-sufficient.",
+    "They are protesting about policy to date.",
+    "They are calling for infrastructure projects, such as irrigation works.",
+    "They are calling for producer prices which cover the cost of production and afford them a profit."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0510",
+   "sentences": [
+    "The EU' s common agricultural policy constitutes, above all, a problem for the developing countries, for agriculture is an area in which the developing countries are competitive in relation to the industrialised world' s producers.",
+    "The EU' s common agricultural policy presents major obstacles for the developing countries, partly due to the fact that the agriculture concerned is subsidised and protected against competition in the form of imports."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0824",
+   "sentences": [
+    "Do we really appreciate the political challenge posed by enlargement?",
+    "Do we really appreciate the degree to which social problems may be exacerbated as a result of enlargement?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0841",
+   "sentences": [
+    "Why should that be otherwise?",
+    "Why should it have to do anything else?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0991",
+   "sentences": [
+    "We must bear in mind that this is a humanitarian and ecological disaster, which has occurred at a time when 80% of the farm workers had finished sowing their wheat and corn.",
+    "We must bear in mind that it is the most fertile agricultural land that has been buried beneath lava, which has flattened houses and destroyed public buildings, particularly those housing NGOs."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0971",
+   "sentences": [
+    "Is he aware, for example, of the request from 37 million disabled people in Europe and many outside our borders that the United Nations should enforce better rights for disabled people?",
+    "Is he aware that next year is going to be the European Year of Disabled People, and is he taking an interest in that?",
+    "Is he aware that since 1996 we have had a rights approach to disability that would suggest that we should support such a Convention?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0539",
+   "sentences": [
+    "It is going to put them at a disadvantage.",
+    "It is going to put charities at a disadvantage and studies show that people do not mind receiving them."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0567",
+   "sentences": [
+    "Have you looked at that study?",
+    "Have you looked at your powers, and can you at least prepare some kind of an analysis?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0074",
+   "sentences": [
+    "Did we treat Milosevic and the Kosovans equally?",
+    "Did we treat Mandela and the apartheid regime equally?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-1031",
+   "sentences": [
+    "What should the role of Member States be?",
+    "What should their initiatives involve?",
+    "What should the European Union do?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0503",
+   "sentences": [
+    "It is not acceptable for Turkey to go on denying the Armenian genocide of one and a half million Christians.",
+    "It is not acceptable for it to deny that Christian Assyrians, Chaldeans and Syrians were also exposed to a genocide in which hundreds of thousands of people were murdered following a fatwa concerning holy war on the Christians, issued in 1914 by the top Muslim leader."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0492",
+   "sentences": [
+    "He is right to say that we have responded to the current crisis with a coherence and unity that we would not have thought possible only four or five years ago.",
+    "He is right to say that the coalition against terror would not have been possible without the progress we have made within the EU to bring about that unity and coherence."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "test-0770",
+   "sentences": [
+    "We need standardised regulation in this area in order to make the internal market efficient.",
+    "We need to do away with the uncertainty as regards the law applicable to transactions across borders in negotiable securities.",
+    "We need to do away with the increased administrative costs that stand in the way of an integrated EU market which is more attractive in terms of cost.",
+    "We need to do away with the legal uncertainty that comes with 15 different legal systems, because these differing legal systems lead to risks when securities are utilised abroad."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0434",
+   "sentences": [
+    "How many Member States have visited projects in other Member States?",
+    "How many best practices have been discussed in the different Member States?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "test-0662",
+   "sentences": [
+    "It is unrealistic to expect Egypt to copy our models exactly.",
+    "It is unrealistic to expect to be able to impose our law.",
+    "It is unrealistic not to take account of the culture, identity and sovereignty of Egypt."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "test-0550",
+   "sentences": [
+    "I am very grateful to the Court of Auditors for making clear how important it is that all financial arrangements in specified sectors conform to Budget principles, or principles of sound budgeting.",
+    "I am very grateful to you in this Parliament for the amendments you have proposed even before the summer recess."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  }
+ ],
+ "fit_pool": [
+  {
+   "id": "train-0069",
+   "sentences": [
+    "Is there anyone who wishes to speak in favour of this proposal?",
+    "Is there anyone who wishes to speak against this proposal?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1117",
+   "sentences": [
+    "Mr President, I simply mean that where there is a will there is always a way and that this resolution demonstrates a decisive commitment on the part of this House to show its will to help and cooperate. It aims to show that the European Union wishes to cooperate with the Venezuelan people and society.",
+    "Mr President. I am convinced that, on the basis of this will, we will find in this budget, which consists of EUR 100 000 million this year and will involve a similar amount in subsequent years, a way to provide for the needs of the victims of this tragedy.",
+    "Mr President, the three points which the Confederal Group of the European United Left - Nordic Green Left wishes to make on the aid which the European Union can and must give to Venezuela as a result of the terrible flood disaster are: first, we should throw ourselves economically and technically into resolving the consequences suffered, and not reduce this aid, as the Commission intends, in order to fund another catastrophe, this time artificial, caused by us in the Balkans, in Kosovo and in Yugoslavia."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1747",
+   "sentences": [
+    "It is the world's largest Muslim country.",
+    "It is a mega-player in its region and has enormous potential."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0734",
+   "sentences": [
+    "Do we seriously believe that this small step will influence all the institutions as to which countries are in the first tranche and which are in the second tranche?",
+    "Do we really believe that by committing less than half a per cent of Parliament's language budget the political decision will be made and taken out of our control?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0352",
+   "sentences": [
+    "Could the Commission draft an annual report on its APM policy to eliminate the existing lack of clarity?",
+    "Could the Commission tell me what progress is being made with regard to introducing a regulation on anti-personnel mines, which would provide a legal base for these activities and bring them together within a single transparent framework?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-2170",
+   "sentences": [
+    "I could have talked about Japan.",
+    "I could have talked about South-East Asia."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0112",
+   "sentences": [
+    "I shall not even mention the instances of corruption in the Italian Socialist Party, because it does not do to kick a man when he is down, still less when he is dead and gone.",
+    "I shall, however, mention the Spanish Socialist Party which has just formed an alliance with the butchers of Albacete and which settled its accounts with Basque nationalists by hiring contract killers.",
+    "I shall also mention the German Socialist Party which dares to preach to us about the second world war, when it is international socialist in the way that its peers were National Socialists, still goose-stepping, the party of the Waffen SS..."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-1046",
+   "sentences": [
+    "It is clear that these substances will leak out and that children will then ingest them via their mouths.",
+    "It is also completely absurd to believe that a warning label would be sufficient when it comes to young children.",
+    "It is obvious that children who are only a few years old cannot assimilate a warning text."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0773",
+   "sentences": [
+    "I would like to thank the Commissioner for his response.",
+    "I would, however, like to add something."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1851",
+   "sentences": [
+    "We need a policy that promotes the quality and safety of food in line with the precautionary principle.",
+    "We need a form of farming that is sustainable and which promotes the specific characteristics of each region and a greater variety of aid for agricultural produce, bearing in mind the varying levels of agricultural development.",
+    "We need a form of farming that contributes to economic and social cohesion and which is based firmly on family farming and on small and medium-sized holdings."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-1969",
+   "sentences": [
+    "Has it taken account of the phenomenon of post-escape mortality which is common for other species of gadidae and also affects hake?",
+    "Has it taken into account that increasing mesh size entails a greater degree of effort to land the same level of catches, giving rise to a parallel increase in post-escape mortality and in the operating costs of the fleet?",
+    "Has it considered the likely cost of the new nets and what measures might be put in place to aid the fleet's transition to new mesh sizes?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-2123",
+   "sentences": [
+    "None of our countries can claim to be free of these threats.",
+    "None of our countries can halt these acts on their own.",
+    "None of our countries should hesitate about signing up to closer cooperation in the fight against such crimes."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0353",
+   "sentences": [
+    "We have intervened in all corners of the world.",
+    "We have supported action by national authorities, international organisations, and not least NGOs.",
+    "We have contributed to de-mining and mine destruction as well as to victim assistance and research into new de-mining technology."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0447",
+   "sentences": [
+    "I am certain it was a problem of translation.",
+    "I am convinced of it."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1666",
+   "sentences": [
+    "We shall speak about the economic benefits of sustained growth in an area of Central and Eastern Europe stretching from the Baltic down to Istria.",
+    "We shall speak of the efficient use of the division of labour that will develop smoothly in the enlarged single market, which is now assuming continental dimensions and which must compete successfully on a global scale with the Far East and North America.",
+    "We shall speak about the application of EU standards in the candidate countries - environmental standards, transport-safety standards, competition rules, provisions relating to internal law and order, food-safety standards and the many, many other benefits accruing to citizens of the Union."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0073",
+   "sentences": [
+    "You have to see this as a tool for risk management.",
+    "You have to decide whether you want to put people in danger, for example, or if you want to protect the environment; and you have to look at the science that is available.",
+    "You have to assess all that and evaluate the science."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0199",
+   "sentences": [
+    "They see us killing each other.",
+    "They see us restricting each other's liberties.",
+    "They see a never-ending series of local wars.",
+    "They see some of our children drafted into the army as soldiers, or treated as prostitutes or slaves.",
+    "They see unequal treatment of men and women, of people of different ages, of minorities, of people of different coloured skins, of races, of beliefs, of immigrants, even neighbours."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-1336",
+   "sentences": [
+    "All we know, at any event, is that you have paid little heed to the precautionary principle that people keep harping on about here.",
+    "All we know, as Commissioner Wallström has just said, is that the smiling face of your spokesman, Mr Shed, concealed the use of these shells.",
+    "All we know is that the incidence of leukaemia among our soldiers is abnormally high."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0327",
+   "sentences": [
+    "This is very important.",
+    "This is good for the environment."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0127",
+   "sentences": [
+    "I have a lot of sympathy with that protest.",
+    "I have, however, no sympathy for Mrs Lucas trying to hide behind her Parliamentary immunity.",
+    "I have also been arrested for protesting at Faslane."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0575",
+   "sentences": [
+    "Can the Commission comment on rumours to the effect that it is not participating in the work of the new military committee?",
+    "Can the Commission explain the reasons for this non-participation?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1001",
+   "sentences": [
+    "We value the access which our citizens have to democratic checks and balances - through this House and elsewhere - in the formulation of European legislation.",
+    "We value transparency and working in public on the record, not behind closed doors.",
+    "We value the rights of citizens to appeal to the European Court of Justice where they perceive injustice."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1437",
+   "sentences": [
+    "Are we, despite all the Commission's efforts, giving the fishermen affected enough opportunities to put forward their own ideas about resource management and market stabilisation?",
+    "Are we working together closely enough at all levels to ensure that the most recent economic developments are promptly reflected in our policy?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1400",
+   "sentences": [
+    "Would it really be feasible, indeed would it also be wise in the future, to largely target the support at one particular area, time and time again?",
+    "Would it not make more sense to place more emphasis than we have done hitherto on particular project ideas, or else on particularly needy areas?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0214",
+   "sentences": [
+    "Will it cover immigrants etc.?)?",
+    "Will it set out established social rights in the European Union or will it set a broader agenda?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-2011",
+   "sentences": [
+    "The Council would also like to point out that Parliament confirmed the Commission' s proposal on this issue on two separate occasions, in its declaration of 5 July 2000 and in its second declaration made as recently as 1 March this year.",
+    "The Council adopted the ensuing regulation with a qualified majority on 15 March, and it entered into force on 10 April, i.e. just over a month ago.",
+    "The Council cannot therefore understand Mr Carnero González' view that the decision was wrong."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1692",
+   "sentences": [
+    "It is about full employment within the EU.",
+    "It is about quality of work and lifelong learning.",
+    "It is about social and economic reforms."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-2290",
+   "sentences": [
+    "Why do we talk about a Europe without borders when in health, fiscal and social policy we still have borders, which even create competition?",
+    "Why do we not simply say: we want enlargement towards the east, but no country is prepared to pay even one additional euro towards the cost of this."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-1646",
+   "sentences": [
+    "We must impose severe penalties on those who organise and are responsible for this trafficking but we must also look into the reasons why individuals, exploited in a cowardly way, find themselves shunted from country to country, from continent to continent, in their search for El Dorado - all in the name of liberal globalisation.",
+    "We must not confuse the traffickers with their victims.",
+    "We must seek out and penalise those who exploit illegal labour."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0047",
+   "sentences": [
+    "I am referring here especially to the earlier scandals involving ECHO.",
+    "I am very indignant about the fact that it is so difficult to get any documents handed over on this matter.",
+    "I am the rapporteur for ECHO on the Committee on Budgetary Control, and I shall have a lot of difficulty carrying out my work if the Commission will not give me the necessary information."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1651",
+   "sentences": [
+    "The rapporteur was made aware of this beforehand.",
+    "The rapporteur has asked for the floor."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1521",
+   "sentences": [
+    "Will the Council appeal to Afghanistan' s neighbours to leave their borders open to Afghan refugee women?",
+    "Will the European Union then grant financial support to those countries which admit refugee women?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1661",
+   "sentences": [
+    "The debate is closed.",
+    "The debate will take place tomorrow at 12 noon."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-2010",
+   "sentences": [
+    "The Council is not turning a blind eye.",
+    "The Council realises that this is a major problem which represents a large amount of human suffering.",
+    "The Council is deeply involved in a dialogue with Morocco to try to change the circumstances in such a way that we do not see these terrible examples of human suffering which the honourable Member has brought up."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-2177",
+   "sentences": [
+    "I would like you to clarify two points - the first is on effective sanctions, in the event that the rules are flouted, as happened with yesterday' s agreement.",
+    "I would like you to provide clarification on this point.",
+    "I would also like you to explain the situation of non-British employees working in establishments in the rest of Europe between 2004 and 2009."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0584",
+   "sentences": [
+    "How do we best avoid possible negative effects?",
+    "How do we ensure that we have access to all the relevant information?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1632",
+   "sentences": [
+    "I would like the Commission to tell us whether it thinks that, after 2003, there will be more resources and this provisional amendment will be justified.",
+    "I would like to congratulate Mr Daul on his work on the Commission' s proposal and on the special sensitivity he has shown in relation to each of the problems which we have raised, with regard to which he has been able to reach a compromise and has included them in his report.",
+    "I would like this provisional amendment, tabled by our parliamentary committee, in which it opts for maintaining a system of quotas without modifying the system of prices, to be taken into account by the Commissioner and that the Commission will change its position in the way proposed by Mr Daul, whose report we agree with on all its fundamental aspects and which we are prepared to support tomorrow morning."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1183",
+   "sentences": [
+    "Europe for us is democracy.",
+    "Europe for us is enlightenment.",
+    "Europe for us is parliamentarism.",
+    "Europe for us is culture.",
+    "Europe for us is social engineering, social responsibility and social sensitivities.",
+    "Europe for us is responsibility for the environment.",
+    "Europe for us is economy."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0053",
+   "sentences": [
+    "They have very little of it.",
+    "They have a much wider responsibility."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0554",
+   "sentences": [
+    "Has the Council still not learned how little its political promises are worth when it then fails to implement anything and trivial matters are blocked in the Council for years?",
+    "Has the Council still not learned that we never solve any problems in Europe because we keep shifting them to European level?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-1360",
+   "sentences": [
+    "The Council shares the honourable Members' concerns regarding the situation in Burma/Myanmar, including the new restrictions which have been introduced against the National League for Democracy during recent months.",
+    "The Council also notes the recent relatively positive development thanks to the endeavours made by the United Nations Secretary-General's Special Envoy for Burma, Tan Sri Razali Ismail, and the opening of a channel for dialogue between Aung San Sui Kyi and the military junta.",
+    "The Council has on a number of occasions expressed its concern in statements and initiatives and in the EU's Common Position of 1996.",
+    "The Council has also repeatedly demanded that human rights be respected and specific measures taken towards democracy and national reconciliation.",
+    "The Council would hardly describe its policy as constructive engagement, but rather as an attempt to achieve change by applying pressure by means of sanctions and through dialogues."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1835",
+   "sentences": [
+    "The Commission is currently preparing this proposal.",
+    "The Commission considers, therefore, these amendments unnecessary."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1037",
+   "sentences": [
+    "The debate is suspended. We shall now proceed to the votes.",
+    "The debate will be resumed this afternoon."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0140",
+   "sentences": [
+    "You have not integrated it anywhere.",
+    "You have tacked a few components together but you have no overall structure."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-2297",
+   "sentences": [
+    "Is the Commission involved behind the scenes, or has it been party to negotiations?",
+    "Is the Council involved?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1523",
+   "sentences": [
+    "How many more children will have to die of cold?",
+    "How many million women will have to live without rights or freedoms?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-1165",
+   "sentences": [
+    "I am thinking, in particular, of the debates on industrial property rights and compulsory licences.",
+    "I am thinking of the development of the International Therapeutic Solidarity Fund launched to raise international funds to give poor countries access to the new therapies, which must expand.",
+    "I am thinking of the organisation of an international conference involving poor countries, the pharmaceutical industries, the NGOs and the donors."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1381",
+   "sentences": [
+    "We are in favour of mainstreaming measures in business, in public institutions, in education, training and culture.",
+    "We are in favour of building up political networks and we need European indicators such as benchmarking.",
+    "We are also in favour of concrete actions and measures being implemented in the EU Member States."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0027",
+   "sentences": [
+    "It is all the more unacceptable for such a thing to occur twenty years after the Amoco Cadiz disaster, despite our saying at the time and many times since, \"Never again!\"",
+    "It is, of course, the responsibility of policies, and therefore our responsibility, to guarantee the safety of sea transport."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-2086",
+   "sentences": [
+    "We support the Commission.",
+    "We support the idea as a whole and most of the ideas within it."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1715",
+   "sentences": [
+    "Has it ever, in spite of the Commission' s bureaucratic oppression, known about this work?",
+    "Has it been of use to you?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1472",
+   "sentences": [
+    "It is not in fact a selection board.",
+    "It is an advisory committee on appointments."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0724",
+   "sentences": [
+    "We need to change fundamental aspects of our agriculture policy for the long term!",
+    "We need a new vision for our farmers which is forward-looking and geared towards future needs."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1544",
+   "sentences": [
+    "Mr Poettering has the floor.",
+    "Mr Poettering, in my opinion you are completely correct."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0060",
+   "sentences": [
+    "The Commission also intends to present specific measures in the field of crime prevention, so as to encourage exchanges of best practice in this area, and in particular the prevention of urban and juvenile delinquency; we further intend to present a legal basis for a programme financed by the Community for this purpose.",
+    "The Commission will also support the presidency' s efforts to clarify the judicial framework and the framework for police and judicial administrative cooperation in the fight against money laundering, an eminently cross-pillar issue.",
+    "The Commission will fulfil the remit given to it at Tampere to present proposals for approving definitions, criminal charges and common sanctions in the field of trafficking in human beings, economic exploitation of immigrants, and sexual exploitation of woman and children, with special emphasis on combating the use of new means of communication, notably the Internet, for distributing child pornography."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1622",
+   "sentences": [
+    "Thank you very much. I look forward to your response.",
+    "Thank you, Mr Schulz."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0501",
+   "sentences": [
+    "Clearly we must move as quickly as possible to close the legal loophole constituted by the flawed European patent.",
+    "Clearly, we must quickly create a route to independent patent jurisdiction which is open to everyone. Or do we want further to abandon a powerful authority to a form of self-monitoring which still does not even begin to operate satisfactorily?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1576",
+   "sentences": [
+    "They are not.",
+    "They are not good news for staff who persistently under-perform.",
+    "They are not good news for staff who hope to be promoted simply on the basis of the number of years spent behind their desk.",
+    "They are not good news for staff who refuse to acquire new skills.",
+    "They are not good news, in other words, for a small minority of Community officials.",
+    "They are excellent news for all other staff."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0109",
+   "sentences": [
+    "It is not a quota!",
+    "It is a perfectly legitimate declaration of intent from the Commission, insofar as it concerns its own programmes and not those of Member States."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1895",
+   "sentences": [
+    "Thank you all for your contributions and thank you also to Mr Swoboda.",
+    "Thank you very much, Commissioner Wallström."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0902",
+   "sentences": [
+    "Does it propose to carry out a detailed study of the radio-broadcasting sector in Europe and, if so, when?",
+    "Does it consider it expedient to create an appropriate statutory framework for the introduction of digital technology in European radio and does it consider that the argument put forward in its reply to my Question No 67."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1311",
+   "sentences": [
+    "What is the impact of sewage leaks, for example?",
+    "What is the impact of major rivers discharging into other countries?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1151",
+   "sentences": [
+    "We need to be candid.",
+    "We need more time to present a properly thought through and fundamentally revised programme."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0505",
+   "sentences": [
+    "How often do European pensioners receive their pensions on time?",
+    "How often do widows and elderly people receive the correct allowance?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1610",
+   "sentences": [
+    "I have been to Kurdistan.",
+    "I have seen the results of the chemical weapons."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-2238",
+   "sentences": [
+    "There are the kidnappings by a new movement, again calling itself a rebel movement.",
+    "There are the new minefields.",
+    "There are the attacks on towns and the constant attacks on the civilian population; and those who live in those parts know that meanwhile in the bars on the borders the soldiers are trading with each other."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0104",
+   "sentences": [
+    "It is like so much European legislation.",
+    "It is far too prescriptive."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0072",
+   "sentences": [
+    "We could mention, my Belgian friends, Belgium and the Dutroux case, the dozens upon dozens of children kidnapped, tortured, raped and murdered by leading personalities in this country, where inquiries are bogged down, making no headway.",
+    "We could, if one third of the Members of Parliament so requested, require that the Council and the Commission look into the matter.",
+    "We could ask ourselves why the Austrians are rejecting 10 years, 13 years of party politics which has made one country - Austria - corrupt and rotten, just as it is now corrupting countries such as Italy, Belgium and other European Union Member States."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1384",
+   "sentences": [
+    "It is, of course, possible to appoint international judges, and they will certainly play a role in this, but will this role be so manifest that it will be clear to the Khmer Rouge victims that the judgments passed will actually be neutral and do justice to the situation as it was then?",
+    "It is, of course, extremely odd that people such as Mr Ieng Sary, who played a key role under Pol Pot, have already been released from the trial because the Prime Minister dismissed them from that trial, and that was not done by a court of justice but by Mr Hun Sen."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-2216",
+   "sentences": [
+    "I worked at heights.",
+    "I worked on scaffolding.",
+    "I worked on ladders."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1952",
+   "sentences": [
+    "We should, in fact, adopt the same type of measures for alcohol as for tobacco products, and from this point of view, although the Commission report is good, it does not go nearly as far, perhaps because the alcohol lobbies are still more powerful than those for tobacco products, or perhaps because of our culture and customs.",
+    "We should, in fact, bring in labelling for all alcoholic drinks to cover 30% of the product' s surface, indicating that alcohol kills, that alcohol is dangerous for health.",
+    "We should ban advertising of alcohol, however implicit.",
+    "We should ban sponsorship of all activities, particularly sporting activities, by manufacturers of alcoholic drinks."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1126",
+   "sentences": [
+    "This is a despicable attitude, which reveals the dictatorship of the orthodox thinking which involves branding the men or women that oppose the euro, or who merely show some reluctance, as ignorant, illiterate or uneducated.",
+    "This is where blind federalism takes us!"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "True",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0873",
+   "sentences": [
+    "What are we to think of this crude misuse of Articles 95 and 152?",
+    "What are we to think of the rejection voted by the Committee on Legal Affairs and the Internal Market?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-2023",
+   "sentences": [
+    "That is a reality.",
+    "That is what it is all about."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1726",
+   "sentences": [
+    "We are not talking about deliberate, statistical lies.",
+    "We are simply talking about applying different criteria to different objectives."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0218",
+   "sentences": [
+    "We must put a stop to this trend.",
+    "We must begin by writing off debts.",
+    "We must follow up words with action."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-1902",
+   "sentences": [
+    "I should like, on the Commission' s behalf, to congratulate the rapporteur on her excellent work and to report that the Commission will be happy to include any addenda proposed by the European Parliament.",
+    "I should also like to stress that the regulation is the pivotal and central point of a comprehensive procedure to protect the euro against counterfeiting.",
+    "I should like to remind you that the Commission has submitted various proposals since its communication in July 1998."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-2256",
+   "sentences": [
+    "What is that development to look like?",
+    "What is possible in an enlarged Union?"
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-1884",
+   "sentences": [
+    "Is it not progress that all incoming documents are now to be made public, as is not of course the case at present?",
+    "Is it not progress that, in principle, all documents will have to be registered in a way that they are not at present?",
+    "Is it not progress that the secrecy rules which we have, which we recognise must exist and which exist in all those countries which have made the most progress of all in this area, are relatively few in number and, moreover, quite out in the open?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0704",
+   "sentences": [
+    "We want to know about issues where Member Governments have blocked transactions.",
+    "We want to know where the directive is being tested in the courts.",
+    "We want to know where consumers have had problems and feel that their rights are not protected.",
+    "We want to know for some of the special cases which we have not been able to cover this time, like gambling - the effect on national lotteries - pharmaceuticals and books, the real problems that they are having."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0706",
+   "sentences": [
+    "It is actually a global industry and it is around the world that we want to see a proper framework established.",
+    "It is always easy to be wise after the event and no doubt if we do proceed apace we may not achieve a 100% satisfactory outcome.",
+    "It is one of the interesting characteristics of the Community system of legislation that it is relatively easy to bring forward amending legislation."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "False",
+   "merged": "False"
+  },
+  {
+   "id": "train-0686",
+   "sentences": [
+    "To what extent has it implemented Article 87(2) of the Treaty, which allows it to grant exemptions?",
+    "To what extent, if at all, has it approached the WTO to request it to grant derogations?"
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "False",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1876",
+   "sentences": [
+    "I was not making a party political point.",
+    "I was making a point on behalf of this Parliament."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0057",
+   "sentences": [
+    "It is high time there was peace in the Middle East.",
+    "It is time to end the era which began with the Balfour declaration in 1917 and the Arab-Israeli war of 1948.",
+    "It is time there were secure borders and political, social and economic rights in every country in this region, and that human rights were recognised and upheld in Syria, Palestine, Israel and everywhere else."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-2287",
+   "sentences": [
+    "Respect the ground rules that have been adopted unanimously.",
+    "Respect the Irish 'no' vote."
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-0114",
+   "sentences": [
+    "We have condemned Basque and Irish terrorism.",
+    "We have opposed racism and the infringement of the rights of minorities."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0682",
+   "sentences": [
+    "This means thorough research into low-noise engines.",
+    "This means bans and international standards."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-1856",
+   "sentences": [
+    "We are talking here about the situation in Tibet and Sinkiang and about the widespread increase in the torture and persecution of dissidents, active trade unionists and representatives of democracy.",
+    "We are talking about the frequent use of the death penalty and the opposition mounted against freedom of expression on the Internet.",
+    "We are talking, in particular, about the arrest, torture and persecution of Falun Gong practitioners."
+   ],
+   "annotatorA": "False",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  },
+  {
+   "id": "train-0864",
+   "sentences": [
+    "How many would be decommissioned?",
+    "How many were scrapped?",
+    "How many were sunk and so on?",
+    "How many were simply transferred to another flag?",
+    "How many vessels continue to fish either here in the Community or elsewhere under what is, in many cases, a flag of convenience?"
+   ],
+   "annotatorA": "True",
+   "annotatorB": "True",
+   "merged": "True"
+  },
+  {
+   "id": "train-1591",
+   "sentences": [
+    "They have weakened democracy.",
+    "They have caused telephone charges to go sky-high."
+   ],
+   "annotatorA": "Borderline",
+   "annotatorB": "Borderline",
+   "merged": "Borderline"
+  }
+ ]
+}

@@ -1,0 +1,705 @@
+{
+  "dataset": "VUA All POS official train targets only; not official test or DeepMet",
+  "question": "On the frozen 68-document VUA protocol, does (A) removing the sentence barrier on a +-2 window, or (B) replacing the positional +2 window with a +-2 neighbour bag, change pooled out-of-fold F1 by a document-cluster 95% CI that excludes 0?",
+  "decision_rules_preregistered": {
+    "A_window2_barrier": "Window2 barrier: DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (window2_barrier - window2_nobarrier) excludes 0; otherwise NOT_DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping.",
+    "B_neighbour_bag": "Neighbour bag: DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (window2_barrier - neighbour_bag) excludes 0; otherwise NOT_DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping; NOT_RUNNABLE is reserved for a failure to build the +-2 or bag feature set, which this runner asserts."
+  },
+  "fold_rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+  "folds": 5,
+  "fold_assignment": {
+    "rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+    "documents": 68,
+    "per_fold_document_counts": [
+      14,
+      14,
+      14,
+      13,
+      13
+    ],
+    "targets_total": 72611,
+    "positives_total": 11044
+  },
+  "sentence_order_rule": "Document order is the order sentences appear in the pinned VUAMC.xml: fragments in XML document order, sentences in XML document order within a fragment. Integer @n order is asserted identical to XML order; non-numeric @n are ordered by XML position and counted. The sequence must cover exactly the sentences of the chain neutral token map.",
+  "barrier_definition": "Barrier off = the document token stream: the sentences of a document, in the asserted document order, concatenated into one token sequence (a token-free sentence contributes nothing), with every neighbour position read at that document position; <BOS>/<EOS> only at a document edge. Barrier on = positions outside the target token's own sentence are <BOS>/<EOS>. No row, label, tokenisation or fold changes.",
+  "premise_audit": {
+    "feature_scope": "window2: five position-specific binary keys per row (C: centre, L1:/L2: left, R1:/R2: right); neighbour bag: C: centre plus one key per distinct neighbour surface over +-2 (N: prefix), no side, no distance, no multiplicity",
+    "barrier_definition": "Barrier off = the document token stream: the sentences of a document, in the asserted document order, concatenated into one token sequence (a token-free sentence contributes nothing), with every neighbour position read at that document position; <BOS>/<EOS> only at a document edge. Barrier on = positions outside the target token's own sentence are <BOS>/<EOS>. No row, label, tokenisation or fold changes.",
+    "targets_total": 72611,
+    "window2_neighbour_keys_total": 290444,
+    "window2_keys_per_row": 5,
+    "neighbour_bag_keys_total": 282112,
+    "neighbour_bag_mean_keys_per_row": 3.885252,
+    "neighbour_bag_position_bag_size_histogram": {
+      "1": 1,
+      "2": 223,
+      "3": 7883,
+      "4": 64504
+    },
+    "rows_with_collapsed_bag_positions": 8107,
+    "keys_added_by_barrier_off": 19676,
+    "keys_dropped_by_barrier_off": 19676,
+    "sentinels_surviving_barrier_off_at_document_edges": 0,
+    "punctuation_in_the_window2_neighbourhood": {
+      "definition": "neighbour keys whose surface contains no alphanumeric character, counted and not dropped (no punctuation ablation is run in this card)",
+      "rows_with_a_punctuation_only_neighbour": 29138,
+      "neighbour_keys_punctuation_only": 33766,
+      "distinct_punctuation_surfaces": 20,
+      "most_common": [
+        [
+          ",",
+          15438
+        ],
+        [
+          ".",
+          9655
+        ],
+        [
+          "\u2019",
+          1621
+        ],
+        [
+          "(",
+          1258
+        ],
+        [
+          "\u2018",
+          1240
+        ]
+      ]
+    },
+    "crossing_tokens_by_width": {
+      "definition": "neighbour positions that are <BOS>/<EOS> with the barrier on and a real token with the barrier off; punctuation_only counts surfaces with no alphanumeric character",
+      "width1_prior_definition": {
+        "crossing_tokens": 4052,
+        "punctuation_only": 2843,
+        "punctuation_share": 0.701629,
+        "left": 3273,
+        "right": 779,
+        "both": 107,
+        "rows_changed": 3945,
+        "note": "t_c3f63b53 definition: a sentinel survives when the adjacent sentence carries no tokens"
+      },
+      "width1_stream_definition": {
+        "crossing_tokens": 4056,
+        "punctuation_only": 2843,
+        "punctuation_share": 0.700937,
+        "fragment_edges": 15,
+        "rows_differing_from_prior_definition": 4,
+        "surviving_sentinels": 0
+      },
+      "width2_stream_definition": {
+        "crossing_tokens": 19676,
+        "punctuation_only": 7568,
+        "punctuation_share": 0.384631,
+        "fragment_edges": 50,
+        "rows_changed": 14546,
+        "positions_changed": 19676,
+        "unchanged_positions": 270768,
+        "surviving_sentinels": 0,
+        "most_common_crossing_surfaces": [
+          [
+            ".",
+            5388
+          ],
+          [
+            "the",
+            702
+          ],
+          [
+            "?",
+            626
+          ],
+          [
+            "\u2019",
+            462
+          ],
+          [
+            "\u2018",
+            445
+          ]
+        ]
+      }
+    },
+    "sentence_order": {
+      "fragments": 90,
+      "sentences": 12122,
+      "fragments_with_int_order_mismatch": 0,
+      "documents_with_fragment_order_mismatch": 0,
+      "non_numeric_sentence_numbers": 2,
+      "duplicate_sentence_numbers_within_fragment": 0,
+      "documents": 68,
+      "sentences_in_sequence": 12122,
+      "documents_with_multiple_fragments": 11,
+      "max_sentences_in_a_document": 1227,
+      "min_sentences_in_a_document": 15,
+      "sequence_covers_neutral_token_map": true,
+      "sentences_with_no_tokens": 13,
+      "document_tokens_in_stream": 181488
+    }
+  },
+  "arms": {
+    "window2_barrier": "C: centre, L1:/L2: left, R1:/R2: right, casefolded, <BOS>/<EOS> outside the target token's own sentence; class_weight=None, positive iff logit > 0.",
+    "window2_nobarrier": "window2_barrier with every neighbour read at the document token-stream position instead of inside the sentence; <BOS>/<EOS> only at a document edge.",
+    "neighbour_bag": "One C: key plus one N: key per distinct neighbour surface within +-2 (barrier sentinels kept as bag surfaces); no side, no distance, no multiplicity."
+  },
+  "common_protocol": "Identical rows, fold split, casefolded surface tokens, DictVectorizer(sort=True) train-only vocabulary, LogisticRegression (lbfgs, C=1, max_iter=1000, tol=1e-6, random_state=0, class_weight=None), single thread, ConvergenceWarning as error, positive iff logit > 0; arms differ only in the neighbour keys.",
+  "gates": {
+    "window1_confusion_on_2026_11_23_split": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "window1_confusion_expected": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "window1_fit_features": 26500,
+    "lookup_f1_on_2026_11_23_split": 0.453125,
+    "poslemma_f1_on_2026_11_23_split": 0.41859070464767617,
+    "poslemma_f1_expected": 0.41859070464767617,
+    "fit_split": {
+      "documents": 57,
+      "fragments": 75,
+      "targets": 58702,
+      "positives": 8697
+    },
+    "holdout_split": {
+      "documents": 11,
+      "fragments": 15,
+      "targets": 13909,
+      "positives": 2347
+    },
+    "split_sizes_match_2026_11_23": true,
+    "poslemma_balanced_pooled_confusion": {
+      "tp": 7996,
+      "fp": 11279,
+      "tn": 50288,
+      "fn": 3048
+    },
+    "poslemma_balanced_pooled_f1": 0.527458029618391,
+    "poslemma_balanced_fold_f1": [
+      0.52698542992,
+      0.567784765898,
+      0.601145038168,
+      0.433872502379,
+      0.55581165624
+    ],
+    "poslemma_balanced_reproduces_t_54370dae": true,
+    "window1_68doc_pooled_confusion": {
+      "tp": 2489,
+      "fp": 1699,
+      "tn": 59868,
+      "fn": 8555
+    },
+    "window1_68doc_pooled_f1": 0.32681197478991597,
+    "window1_68doc_fold_confusions": [
+      {
+        "tp": 418,
+        "fp": 199,
+        "tn": 9318,
+        "fn": 1277
+      },
+      {
+        "tp": 472,
+        "fp": 229,
+        "tn": 10699,
+        "fn": 1702
+      },
+      {
+        "tp": 448,
+        "fp": 144,
+        "tn": 10018,
+        "fn": 1716
+      },
+      {
+        "tp": 649,
+        "fp": 898,
+        "tn": 19094,
+        "fn": 1906
+      },
+      {
+        "tp": 502,
+        "fp": 229,
+        "tn": 10739,
+        "fn": 1954
+      }
+    ],
+    "window1_68doc_fold_f1": [
+      0.361591695502,
+      0.328347826087,
+      0.325108853411,
+      0.316431009264,
+      0.315029808597
+    ],
+    "window1_68doc_reproduces_t_c3f63b53": true,
+    "window1_68doc_holdout_predictions_identical_to_arm_of_record": true,
+    "gate_phase_completed_before_new_arm_fits": true
+  },
+  "fold_table": [
+    {
+      "fold": 0,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 11212,
+      "positives": 1695,
+      "training_documents": 54,
+      "training_targets": 61399,
+      "window2_barrier": {
+        "tp": 400,
+        "fp": 213,
+        "tn": 9304,
+        "fn": 1295,
+        "positive_precision": 0.6525285481239804,
+        "positive_recall": 0.2359882005899705,
+        "positive_f1": 0.3466204506065858
+      },
+      "window2_nobarrier": {
+        "tp": 400,
+        "fp": 218,
+        "tn": 9299,
+        "fn": 1295,
+        "positive_precision": 0.6472491909385113,
+        "positive_recall": 0.2359882005899705,
+        "positive_f1": 0.34587116299178555
+      },
+      "neighbour_bag": {
+        "tp": 399,
+        "fp": 190,
+        "tn": 9327,
+        "fn": 1296,
+        "positive_precision": 0.6774193548387096,
+        "positive_recall": 0.23539823008849559,
+        "positive_f1": 0.34938704028021017
+      },
+      "delta_window2_barrier_minus_nobarrier": 0.000749287615,
+      "delta_window2_barrier_minus_bag": -0.002766589674,
+      "predictions_disagreeing_nobarrier": 57,
+      "predictions_disagreeing_bag": 308
+    },
+    {
+      "fold": 1,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 13102,
+      "positives": 2174,
+      "training_documents": 54,
+      "training_targets": 59509,
+      "window2_barrier": {
+        "tp": 513,
+        "fp": 227,
+        "tn": 10701,
+        "fn": 1661,
+        "positive_precision": 0.6932432432432433,
+        "positive_recall": 0.23597056117755288,
+        "positive_f1": 0.3520933424845573
+      },
+      "window2_nobarrier": {
+        "tp": 500,
+        "fp": 225,
+        "tn": 10703,
+        "fn": 1674,
+        "positive_precision": 0.6896551724137931,
+        "positive_recall": 0.22999080036798528,
+        "positive_f1": 0.3449465332873405
+      },
+      "neighbour_bag": {
+        "tp": 485,
+        "fp": 205,
+        "tn": 10723,
+        "fn": 1689,
+        "positive_precision": 0.7028985507246377,
+        "positive_recall": 0.22309107635694572,
+        "positive_f1": 0.33868715083798884
+      },
+      "delta_window2_barrier_minus_nobarrier": 0.007146809197,
+      "delta_window2_barrier_minus_bag": 0.013406191647,
+      "predictions_disagreeing_nobarrier": 63,
+      "predictions_disagreeing_bag": 382
+    },
+    {
+      "fold": 2,
+      "documents": 14,
+      "fragments": 16,
+      "targets": 12326,
+      "positives": 2164,
+      "training_documents": 54,
+      "training_targets": 60285,
+      "window2_barrier": {
+        "tp": 454,
+        "fp": 147,
+        "tn": 10015,
+        "fn": 1710,
+        "positive_precision": 0.7554076539101497,
+        "positive_recall": 0.2097966728280961,
+        "positive_f1": 0.32839059674502713
+      },
+      "window2_nobarrier": {
+        "tp": 460,
+        "fp": 149,
+        "tn": 10013,
+        "fn": 1704,
+        "positive_precision": 0.7553366174055829,
+        "positive_recall": 0.21256931608133087,
+        "positive_f1": 0.3317706455102777
+      },
+      "neighbour_bag": {
+        "tp": 411,
+        "fp": 149,
+        "tn": 10013,
+        "fn": 1753,
+        "positive_precision": 0.7339285714285714,
+        "positive_recall": 0.1899260628465804,
+        "positive_f1": 0.30176211453744495
+      },
+      "delta_window2_barrier_minus_nobarrier": -0.003380048765,
+      "delta_window2_barrier_minus_bag": 0.026628482208,
+      "predictions_disagreeing_nobarrier": 66,
+      "predictions_disagreeing_bag": 331
+    },
+    {
+      "fold": 3,
+      "documents": 13,
+      "fragments": 19,
+      "targets": 22547,
+      "positives": 2555,
+      "training_documents": 55,
+      "training_targets": 50064,
+      "window2_barrier": {
+        "tp": 636,
+        "fp": 958,
+        "tn": 19034,
+        "fn": 1919,
+        "positive_precision": 0.3989962358845671,
+        "positive_recall": 0.24892367906066537,
+        "positive_f1": 0.3065798987707881
+      },
+      "window2_nobarrier": {
+        "tp": 626,
+        "fp": 948,
+        "tn": 19044,
+        "fn": 1929,
+        "positive_precision": 0.397712833545108,
+        "positive_recall": 0.24500978473581214,
+        "positive_f1": 0.30322111891499154
+      },
+      "neighbour_bag": {
+        "tp": 641,
+        "fp": 948,
+        "tn": 19044,
+        "fn": 1914,
+        "positive_precision": 0.40339836375078664,
+        "positive_recall": 0.250880626223092,
+        "positive_f1": 0.3093629343629344
+      },
+      "delta_window2_barrier_minus_nobarrier": 0.003358779856,
+      "delta_window2_barrier_minus_bag": -0.002783035592,
+      "predictions_disagreeing_nobarrier": 136,
+      "predictions_disagreeing_bag": 893
+    },
+    {
+      "fold": 4,
+      "documents": 13,
+      "fragments": 15,
+      "targets": 13424,
+      "positives": 2456,
+      "training_documents": 55,
+      "training_targets": 59187,
+      "window2_barrier": {
+        "tp": 527,
+        "fp": 253,
+        "tn": 10715,
+        "fn": 1929,
+        "positive_precision": 0.6756410256410257,
+        "positive_recall": 0.21457654723127037,
+        "positive_f1": 0.3257107540173053
+      },
+      "window2_nobarrier": {
+        "tp": 502,
+        "fp": 251,
+        "tn": 10717,
+        "fn": 1954,
+        "positive_precision": 0.6666666666666666,
+        "positive_recall": 0.20439739413680783,
+        "positive_f1": 0.312870052976005
+      },
+      "neighbour_bag": {
+        "tp": 513,
+        "fp": 225,
+        "tn": 10743,
+        "fn": 1943,
+        "positive_precision": 0.6951219512195121,
+        "positive_recall": 0.20887622149837134,
+        "positive_f1": 0.32122730118973075
+      },
+      "delta_window2_barrier_minus_nobarrier": 0.012840701041,
+      "delta_window2_barrier_minus_bag": 0.004483452828,
+      "predictions_disagreeing_nobarrier": 71,
+      "predictions_disagreeing_bag": 390
+    }
+  ],
+  "pooled_out_of_fold": {
+    "targets": 72611,
+    "positives": 11044,
+    "window2_barrier": {
+      "tp": 2530,
+      "fp": 1798,
+      "tn": 59769,
+      "fn": 8514,
+      "positive_precision": 0.5845656192236599,
+      "positive_recall": 0.2290836653386454,
+      "positive_f1": 0.32916991933385376
+    },
+    "window2_nobarrier": {
+      "tp": 2488,
+      "fp": 1791,
+      "tn": 59776,
+      "fn": 8556,
+      "positive_precision": 0.5814442626781958,
+      "positive_recall": 0.2252806954002173,
+      "positive_f1": 0.3247405860471187
+    },
+    "neighbour_bag": {
+      "tp": 2449,
+      "fp": 1717,
+      "tn": 59850,
+      "fn": 8595,
+      "positive_precision": 0.5878540566490639,
+      "positive_recall": 0.22174936617167693,
+      "positive_f1": 0.3220249835634451
+    },
+    "delta_window2_barrier_minus_nobarrier": 0.004429333287,
+    "delta_window2_barrier_minus_bag": 0.00714493577
+  },
+  "bootstrap": {
+    "seed": 20261130,
+    "draws": 2000,
+    "unit": "document (68 clusters), percentile 2.5/97.5",
+    "note": "Pooled out-of-fold predictions frozen before resampling; count-based cluster resampler asserted identical to a direct row-concatenating resampler on the first 25 draws per arm.",
+    "resampler_crosschecks": 75,
+    "iid_per_target_secondary": {
+      "draws": 1000,
+      "intervals": {
+        "window2_barrier": [
+          0.320041,
+          0.339315
+        ],
+        "window2_nobarrier": [
+          0.315353,
+          0.334616
+        ],
+        "neighbour_bag": [
+          0.312628,
+          0.33129
+        ]
+      }
+    },
+    "cluster_per_arm": {
+      "window2_barrier": [
+        0.299917,
+        0.357737
+      ],
+      "window2_nobarrier": [
+        0.29698,
+        0.352988
+      ],
+      "neighbour_bag": [
+        0.293716,
+        0.349726
+      ]
+    },
+    "delta": {
+      "window2_barrier-window2_nobarrier": [
+        0.000937,
+        0.008331
+      ],
+      "window2_barrier-neighbour_bag": [
+        0.000132,
+        0.015384
+      ]
+    }
+  },
+  "effect_diagnostics": {
+    "predictions_disagreeing_nobarrier_pooled": 393,
+    "predictions_disagreeing_bag_pooled": 2304,
+    "folds_with_any_nobarrier_disagreement": 5,
+    "folds_with_any_bag_disagreement": 5,
+    "folds_nobarrier_ahead_of_baseline": 1,
+    "folds_bag_ahead_of_baseline": 2,
+    "per_fold_delta_signs_nobarrier": [
+      "+",
+      "+",
+      "-",
+      "+",
+      "+"
+    ],
+    "per_fold_delta_signs_bag": [
+      "-",
+      "+",
+      "+",
+      "-",
+      "+"
+    ]
+  },
+  "model": {
+    "parameters": {
+      "solver": "lbfgs",
+      "C": 1.0,
+      "max_iter": 1000,
+      "tol": 1e-06,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 0
+    },
+    "penalty": "L2 (default)",
+    "threads": 1,
+    "decision": "positive iff logit > 0",
+    "per_arm_per_fold": {
+      "window2_barrier": [
+        {
+          "fold": 0,
+          "features": 43070,
+          "iterations": 198
+        },
+        {
+          "fold": 1,
+          "features": 41714,
+          "iterations": 183
+        },
+        {
+          "fold": 2,
+          "features": 42786,
+          "iterations": 180
+        },
+        {
+          "fold": 3,
+          "features": 38192,
+          "iterations": 154
+        },
+        {
+          "fold": 4,
+          "features": 41499,
+          "iterations": 189
+        }
+      ],
+      "window2_nobarrier": [
+        {
+          "fold": 0,
+          "features": 43878,
+          "iterations": 181
+        },
+        {
+          "fold": 1,
+          "features": 42449,
+          "iterations": 169
+        },
+        {
+          "fold": 2,
+          "features": 43551,
+          "iterations": 173
+        },
+        {
+          "fold": 3,
+          "features": 38935,
+          "iterations": 165
+        },
+        {
+          "fold": 4,
+          "features": 42258,
+          "iterations": 154
+        }
+      ],
+      "neighbour_bag": [
+        {
+          "fold": 0,
+          "features": 26102,
+          "iterations": 209
+        },
+        {
+          "fold": 1,
+          "features": 25262,
+          "iterations": 193
+        },
+        {
+          "fold": 2,
+          "features": 25873,
+          "iterations": 194
+        },
+        {
+          "fold": 3,
+          "features": 23488,
+          "iterations": 193
+        },
+        {
+          "fold": 4,
+          "features": 25086,
+          "iterations": 199
+        }
+      ]
+    }
+  },
+  "decision": {
+    "A_window2_barrier": {
+      "interval": [
+        0.000937,
+        0.008331
+      ],
+      "interval_excludes_zero": true,
+      "pooled_delta": 0.004429333287,
+      "verdict": "DISTINGUISHABLE",
+      "rule": "Window2 barrier: DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (window2_barrier - window2_nobarrier) excludes 0; otherwise NOT_DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping.",
+      "verdict_domain": "closed set {DISTINGUISHABLE, NOT_DISTINGUISHABLE, NOT_RUNNABLE}",
+      "comparison": "window2_barrier - window2_nobarrier"
+    },
+    "B_neighbour_bag": {
+      "interval": [
+        0.000132,
+        0.015384
+      ],
+      "interval_excludes_zero": true,
+      "pooled_delta": 0.00714493577,
+      "verdict": "DISTINGUISHABLE",
+      "rule": "Neighbour bag: DISTINGUISHABLE only if the pooled out-of-fold document-cluster bootstrap 95% CI for (window2_barrier - neighbour_bag) excludes 0; otherwise NOT_DISTINGUISHABLE, reported with the interval. Two-sided; no post-hoc arm swapping; NOT_RUNNABLE is reserved for a failure to build the +-2 or bag feature set, which this runner asserts.",
+      "verdict_domain": "closed set {DISTINGUISHABLE, NOT_DISTINGUISHABLE, NOT_RUNNABLE}",
+      "comparison": "window2_barrier - neighbour_bag"
+    }
+  },
+  "selection_discipline": {
+    "holdout_used_for_selection": false,
+    "parameter_tuned_on_out_of_fold_predictions": false,
+    "arms_chosen_before_scoring": [
+      "window2_barrier",
+      "window2_nobarrier",
+      "neighbour_bag"
+    ],
+    "tuned_quantities": []
+  },
+  "versions": {
+    "lxml": "6.0.2",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "input_sha256": {
+    "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+    "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+    "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+    "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb",
+    "gold.zip": "dabe7386ba29f222a0be299002b1b0f2954c99099518f7b23543c47e6641cb27"
+  },
+  "input_note": "current.xml, starter.zip, train.zip and baby.zip are verified by vua-neighbor-window.build() before parsing; gold.zip is hashed here and never parsed or scored.",
+  "runtime": {
+    "scored_runs": 3,
+    "seconds_per_run": [
+      27.0,
+      27.0,
+      27.0
+    ],
+    "median_seconds": 27.0,
+    "note": "three full runs (gate phase + 15 arm fits + bootstrap) on the local laptop, user charles, single thread per fit; the two comparison runs were byte-identical (sha256 570ad93d5080d5ed0360dd51534bfff7dcb9ec2ab95d8030687bf4e1ddd8e256), so the scored JSON is one run plus this runtime block, which is excluded from the byte comparison."
+  }
+}

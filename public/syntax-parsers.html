@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Syntax parsers — Interests</title>
+<link rel="stylesheet" href="styles.css"><script defer src="wiki.js"></script></head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="index.html">Interests research</a><span class="site-scope">Local research wiki</span></header>
+<div class="wiki-layout">
+<aside class="topic-sidebar">
+<details class="topic-menu" open><summary>Browse topics</summary>
+<nav class="topic-nav" aria-label="Topics">
+<ul><li><a href="index.html">Topic index</a></li></ul>
+<p>Models &amp; agents</p>
+<ul>
+<li><a href="llms.html">LLMs</a></li>
+<li><a href="affordable-local-inference.html">Affordable local inference</a></li>
+<li><a href="autonomous-agents.html">Autonomous agents</a></li>
+<li><a href="ai-harnesses.html">AI harnesses</a></li>
+</ul>
+<p>Language &amp; analysis</p>
+<ul>
+<li><a href="syntax-parsers.html" aria-current="page">Syntax parsers</a></li>
+<li><a href="rhetoric-models.html">AI for rhetorical analysis</a></li>
+</ul>
+<p>Creative work</p>
+<ul>
+<li><a href="music-production.html">Music production</a></li>
+<li><a href="video-production.html">Video production</a></li>
+</ul>
+<p>Business</p>
+<ul>
+<li><a href="money-with-ai.html">Making money with AI</a></li>
+<li><a href="hosting.html">Web hosting</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main-content" tabindex="-1"><h1>Syntax parsers</h1>
+<p><strong>Research question:</strong> Did projecting the BiLSTM states before scoring dependency arcs and labels improve both speed and accuracy in Dozat and Manning’s parser?</p>
+<h2>What the paper reports</h2>
+<ul>
+<li><strong>Design (§3.1, Fig. 2):</strong> The graph-based parser uses separate dimension-reducing MLPs on the BiLSTM outputs before biaffine scoring. One classifier scores candidate heads. A second classifier scores dependency labels for a given head. At test time, maximum spanning tree decoding makes sure that the tree is well formed.<sup><a href="#sS9">[1]</a></sup></li>
+<li><strong>Classifier ablation (PTB-SD 3.5.0 test, §4.2.1, Table 2):</strong> The deep classifier ran at 410.91 sentences/sec. The matched shallow variant ran at 298.99. Unlabeled attachment score (UAS, correct head) was nearly unchanged, 95.75% versus 95.74%. Labeled attachment score (LAS, correct head and label) was 94.22% versus 94.00%. The authors mark that difference as significant. The deep variant led the classifier comparison on speed and LAS. It did not lead every configuration in Table 2.<sup><a href="#sS9">[1]</a></sup></li>
+<li><strong>Historical benchmark (PTB-SD 3.3.0 test, Table 4):</strong> The authors report 95.74% UAS and 94.08% LAS. Those are the highest graph-based scores in their comparison. Kuncoro et al.’s transition-based parser is listed at 95.8% UAS and 94.6% LAS. The authors tuned hyperparameters on the PTB-SD 3.5.0 validation set, not on the 3.3.0 test set (§4.1).<sup><a href="#sS9">[1]</a></sup></li>
+</ul>
+<h2>Scope and limits</h2>
+<p>The paper evaluates English PTB-SD, Chinese PTB 5.1, and six CoNLL 2009 language datasets. It uses predicted POS tags for English PTB-SD and CoNLL 2009 and gold tags for Chinese PTB (§4.1, Tables 4–5).<sup><a href="#sS9">[1]</a></sup> These are authors’ results from one historical paper, not a replication or a current leaderboard. Constituency and LLM-based parsing were not assessed here.</p>
+<h2>Open question</h2>
+<p>Does the deep classifier still improve LAS or throughput over a shallow classifier with the same pretrained encoder, treebank split, and decoding settings?</p>
+<h2>Sources cited on this page</h2><ol><li id="sS9">Dozat &amp; Manning — <a href="https://arxiv.org/pdf/1611.01734v3">Deep Biaffine Attention for Neural Dependency Parsing</a>, ICLR 2017 (arXiv:1611.01734v3). Primary source: full eight-page PDF inspected 2026-11-23; not metadata-only.</li></ol>
+</main>
+</div></body></html>
