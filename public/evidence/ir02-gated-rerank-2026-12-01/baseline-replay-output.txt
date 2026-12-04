@@ -1,0 +1,106 @@
+IR-02 gated re-rank (card t_97d4fc13) — read-only replay transcript
+corpus scope: sessions.started_at < 1795972560 (2026-11-29 11:16:00 CST)
+sessions in scope: 308  by source: {"cron": 101, "gui": 1, "kanban": 116, "local": 31, "oneshot": 13, "subagent": 45, "telegram": 1}
+scratch FTS rebuilt from in-scope rows; line index 8333 entries, 0.9s
+G2 constants: MARGIN=0.2  BAND=0.45  (fixed pre-run, see docstring)
+
+GATE 1 — baseline vs published t_78aa89e1 row
+check                        replayed  published  ok
+scored_queries                     15         15  ok
+hits_at_10                         10         10  ok
+rank_1                              6          6  ok
+strict_and_successes                2          2  ok
+or_relaxed_successes                7          7  ok
+title_route_successes               1          1  ok
+exact_keyword                     2/2        2/2  ok
+identifier_edge                   1/1        1/1  ok
+title_route                       1/1        1/1  ok
+relaxed_retry                     1/1        1/1  ok
+paraphrase                        2/4        2/4  ok
+vocab_mismatch                    2/4        2/4  ok
+multi_session                     1/2        1/2  ok
+
+probe  class              stage                     rank pub_live pub_replay
+Q01    exact_keyword      fts5_unicode61_and           1        1          1
+Q02    exact_keyword      fts5_unicode61_and           1        1          1
+Q03    identifier_edge    or_relaxed_unicode61         1        1          1
+Q04    paraphrase         fts5_unicode61_and        None     None       None
+Q05    paraphrase         trigram_substring         None     None       None
+Q06    vocab_mismatch     no_match                  None     None       None
+Q07    vocab_mismatch     fts5_unicode61_and        None     None       None
+Q08    vocab_mismatch     or_relaxed_unicode61         4        3          4
+Q09    vocab_mismatch     or_relaxed_unicode61         3        3          3
+Q10    paraphrase         or_relaxed_unicode61         2        2          6
+Q11    paraphrase         or_relaxed_unicode61         1        1          1
+Q12    multi_session      fts5_unicode61_and        None     None       None
+Q13    multi_session      or_relaxed_unicode61         2        2          3
+Q14    title_route        session_title_route          1        1       None
+Q15    explicit_and       or_relaxed_unicode61      None     None       None
+Q16    relaxed_retry      or_relaxed_unicode61         1        1          1
+Q17    hidden_source      or_relaxed_unicode61      None     None       None
+
+rank deltas vs published live ranks: {"Q08": {"published_live": 3, "published_replay": 4, "replayed": 4}}
+  (Q08 replays at 4 where live showed 3: the live tool also drops hits from the
+   calling session's own lineage, and the benchmark artifacts do not record which
+   session hosted the run, so that self-skip cannot be reconstructed. Both are hits.)
+GATE 1: PASS
+
+GATE 2 — published F2 and all-fix rows
+check                                        replayed              published  ok
+f2_hits                                            13                     13  ok
+f2_hit_set                     ["Q01", "Q02", "Q03", "Q04", "Q05", "Q08", "Q09", "Q10", "Q11", "Q12", "Q13", "Q14", "Q16"] ["Q01", "Q02", "Q03", "Q04", "Q05", "Q08", "Q09", "Q10", "Q11", "Q12", "Q13", "Q14", "Q16"]  ok
+f2_rank_Q04                                         2                      2  ok
+f2_rank_Q05                                         5                      5  ok
+f2_rank_Q12                                         1                      1  ok
+f2_precision_mean_cov                           0.578                  0.578  ok
+f2_precision_weak                                  41                     41  ok
+allfix_hits                                        13                     13  ok
+allfix_precision_mean_cov                       0.577                  0.577  ok
+allfix_precision_weak                              42                     42  ok
+allfix_rank_Q04                                     2                      2  ok
+allfix_rank_Q05                                     5                      5  ok
+allfix_rank_Q12                                     1                      1  ok
+
+  note: the card quotes 'top-10 mean 0.577, 42 entries below half coverage' for the
+  F2 row. In the published results that figure is the F1+F2+F3 / F2+F3 row; F2 alone
+  is 0.578 / 41. Both are reproduced here against the published results.json.
+GATE 2: PASS
+
+VARIANT TABLE (15 scored probes)
+
+variant         recall  rank1  regr  mean_cov  weak   pool
+baseline         10/15      6     0     0.685    33   37.1
+F2               13/15      7     0     0.578    41   30.5
+F1+F2+F3         13/15      7     0     0.577    42   30.5
+G2               10/15      7     0     0.692    31   37.1
+G2+RETRY         13/15      6     1     0.522    63   30.5
+
+probe   baseline   F2   G2  G2+retry  cov base  cov G2R
+Q01            1    1    1         1       1.0     0.66
+Q02            1    1    1         1       1.0    0.867
+Q03            1    1    1         1     0.629    0.629
+Q04         None    2 None         2       1.0     0.58
+Q05         None    5 None         9       1.0    0.514
+Q06         None None None         9      None    0.433
+Q07         None None None      None       1.0     0.36
+Q08            4    7    4         7       0.4     0.44
+Q09            3    8    3         1     0.267    0.233
+Q10            2    1    1         1     0.529      0.5
+Q11            1    1    1         6     0.522    0.544
+Q12         None    1 None         6       1.0    0.611
+Q13            2    2    2      None     0.427    0.427
+Q14            1    5    1         5       1.0    0.525
+Q16            1    1    1         1       0.5      0.5
+
+stage mix of the 15 top-10 lists (stage0 = primary AND/OR of the shipped pass, stage1 = trigram, stage2 = OR-relaxed)
+
+variant         entries  below 0.5  s0 n  s0 cov  s1 n  s1 cov  s2 n  s2 cov
+baseline             93         33    28     1.0     1     1.0    64   0.465
+F2                  139         41     6     1.0   133   0.551     0    None
+F1+F2+F3            139         42     7   0.976   132   0.548     0    None
+G2                   93         31    28     1.0     1     1.0    64   0.481
+G2+RETRY            139         63     6     1.0   133   0.488     0    None
+
+VERDICT (G2+retry): NO_GAIN
+  recall 13/15  regressions 1  rank1 6  mean_cov 0.522  weak 63
+elapsed 8.6s

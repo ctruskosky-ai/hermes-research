@@ -1,0 +1,1147 @@
+{
+  "dataset": "VUA All POS official train targets only; not official test or DeepMet",
+  "question": "With punctuation-only neighbour keys neutralised in every arm, does a length- and frequency-matched donor lexeme in the crossing slot beat the neutral <P> anchor by as much as the real crossing lexeme does?",
+  "decision_rule_preregistered": "Primary Delta_CONTENT = B - D: a matched donor lexeme in the crossing slot. CONTENT_SPECIFIC iff the 68-document-cluster 95% CI excludes zero in B's favour (low > 0) and B is ahead in >= 4/5 folds; PRESENCE_ONLY iff that interval contains zero. Secondary Delta_PRESENCE = D - A: PRESENCE_RESOLVES iff its interval excludes zero, else PRESENCE_NULL. Closed set with precedence PARTIAL > CONTENT_SPECIFIC > PRESENCE_ONLY > NEITHER: PARTIAL if both resolve, CONTENT_SPECIFIC if only the content test resolves, PRESENCE_ONLY if the primary interval contains zero and the presence test resolves, NEITHER if both are null, NOT_RUNNABLE if a gate fails or no member covers the outcome. The sign is always reported and never relabelled.",
+  "donor_rule_preregistered": "Seed 20261201. Candidate pool = casefolded surface tokens of the same document's token stream with at least one alphanumeric character, not <BOS>/<EOS>, excluding the actual crossing token by surface. Rank by |delta surface length| ascending, then |delta in-document frequency| ascending, then lexicographic surface ascending; minimum wins. This is a total order, so the seed emergency path never fires (asserted: 0). If no eligible donor exists, D keeps <P> and the position is counted; the real word is never substituted. Match quality is reported, never tuned.",
+  "anchor_rule": "A is t_0ffae3e6's anchor: R with <P> at every crossing slot; D is A with a matched donor lexeme at every non-punctuation crossing slot.",
+  "neutralisation_rule": "A neighbour key whose surface contains no alphanumeric character is replaced by the single neutral key <P> under its own position prefix; the centre key C: is never touched; <BOS>/<EOS> contain alphanumerics and keep their identity. Neutralisation removes which punctuation mark is present, not where it is.",
+  "fold_rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+  "folds": 5,
+  "fold_assignment": {
+    "rule": "sort the distinct BNC document codes by ASCII, fold = rank mod 5; groups are whole documents",
+    "documents": 68,
+    "per_fold_document_counts": [
+      14,
+      14,
+      14,
+      13,
+      13
+    ],
+    "targets_total": 72611,
+    "positives_total": 11044
+  },
+  "barrier_definition": "Barrier off = the document token stream: the sentences of a document, in the asserted document order, concatenated into one token sequence (a token-free sentence contributes nothing), with every neighbour position read at that document position; <BOS>/<EOS> only at a document edge. Barrier on = positions outside the target token's own sentence are <BOS>/<EOS>. No row, label, tokenisation or fold changes.",
+  "premise_audit": {
+    "feature_scope": "window2: five position-specific binary keys per row (C: centre, L1:/L2: left, R1:/R2: right); arms differ only in neighbour-key surfaces and in where neighbours are read",
+    "neutralisation_rule": "A neighbour key whose surface contains no alphanumeric character is replaced by the single neutral key <P> under its own position prefix; the centre key C: is never touched; <BOS>/<EOS> contain alphanumerics and keep their identity. Neutralisation removes which punctuation mark is present, not where it is.",
+    "donor_rule": "Seed 20261201. Candidate pool = casefolded surface tokens of the same document's token stream with at least one alphanumeric character, not <BOS>/<EOS>, excluding the actual crossing token by surface. Rank by |delta surface length| ascending, then |delta in-document frequency| ascending, then lexicographic surface ascending; minimum wins. This is a total order, so the seed emergency path never fires (asserted: 0). If no eligible donor exists, D keeps <P> and the position is counted; the real word is never substituted. Match quality is reported, never tuned.",
+    "barrier_definition": "Barrier off = the document token stream: the sentences of a document, in the asserted document order, concatenated into one token sequence (a token-free sentence contributes nothing), with every neighbour position read at that document position; <BOS>/<EOS> only at a document edge. Barrier on = positions outside the target token's own sentence are <BOS>/<EOS>. No row, label, tokenisation or fold changes.",
+    "targets_total": 72611,
+    "window2_neighbour_keys_total": 290444,
+    "keys_per_row_all_arms": 5,
+    "centre_keys_untouched": true,
+    "crossing_positions": {
+      "definition": "neighbour positions that are <BOS>/<EOS> with the barrier on and a real token with the barrier off",
+      "crossing_tokens": 19676,
+      "punctuation_only": 7568,
+      "punctuation_share": 0.384631,
+      "rows_changed": 14546,
+      "positions_changed": 19676,
+      "unchanged_positions": 270768,
+      "surviving_sentinels": 0,
+      "fragment_edges": 50,
+      "most_common_surfaces": [
+        [
+          ".",
+          5388
+        ],
+        [
+          "the",
+          702
+        ],
+        [
+          "?",
+          626
+        ],
+        [
+          "\u2019",
+          462
+        ],
+        [
+          "\u2018",
+          445
+        ]
+      ]
+    },
+    "anchor_audit": {
+      "definition": "R with <P> at every crossing slot where R holds a sentinel and B holds a real token; every other position, including document-edge sentinels, is copied from R",
+      "slots_replaced": 19676,
+      "rows_with_replacement": 14546,
+      "row_share": 0.200328,
+      "by_prefix": {
+        "L1": 3275,
+        "L2": 7428,
+        "R1": 781,
+        "R2": 8192
+      },
+      "by_sentinel_surface": {
+        "<BOS>": 10703,
+        "<EOS>": 8973
+      },
+      "document_edge_sentinels_kept": 169,
+      "differs_from_r_at": 19676,
+      "differs_from_r_nowhere_else": true,
+      "differs_from_b_at": 12108,
+      "non_punctuation_crossings": 12108,
+      "differs_from_b_nowhere_else": true
+    },
+    "donor_arm_audit": {
+      "definition": "A with a same-document, length- and frequency-matched donor lexeme at every crossing slot where B holds a real non-punctuation lexeme; <P> retained where no eligible donor exists",
+      "positions_considered": 12108,
+      "slots_replaced": 12108,
+      "positions_without_donor": 0,
+      "rows_with_donor": 10384,
+      "row_share": 0.143009,
+      "by_prefix": {
+        "L1": 434,
+        "L2": 3361,
+        "R1": 779,
+        "R2": 7534
+      },
+      "differs_from_a_at": 12108,
+      "differs_from_a_nowhere_else": true,
+      "differs_from_b_at": 12108,
+      "differs_from_b_nowhere_else": true,
+      "real_word_never_substituted": true
+    },
+    "sentence_order": {
+      "fragments": 90,
+      "sentences": 12122,
+      "fragments_with_int_order_mismatch": 0,
+      "documents_with_fragment_order_mismatch": 0,
+      "non_numeric_sentence_numbers": 2,
+      "duplicate_sentence_numbers_within_fragment": 0,
+      "documents": 68,
+      "sentences_in_sequence": 12122,
+      "documents_with_multiple_fragments": 11,
+      "max_sentences_in_a_document": 1227,
+      "min_sentences_in_a_document": 15,
+      "sequence_covers_neutral_token_map": true,
+      "sentences_with_no_tokens": 13,
+      "document_tokens_in_stream": 181488
+    }
+  },
+  "arms": {
+    "r": "t_0ffae3e6's R (== t_d09b78f3's P): barrier on, every punctuation-only neighbour surface replaced by <P> under its prefix; a crossing slot holds <BOS>/<EOS>.",
+    "a": "t_0ffae3e6's A: identical to R except that a sentinel at a crossing slot is replaced by <P> under the same prefix. Document-edge sentinels are kept.",
+    "b": "t_0ffae3e6's B (== t_d09b78f3's PB): barrier off (document token stream) with the same <P> neutralisation; a crossing slot holds the real crossing lexeme, or <P> if punctuation-only.",
+    "d": "NEW donor arm: identical to A except that at a crossing slot where B holds a real non-punctuation lexeme, D holds a length- and frequency-matched donor lexeme from the same document, never the real word, never punctuation, never a sentinel. Punctuation-only crossings stay at <P>."
+  },
+  "common_protocol": "Identical rows, fold split, casefolded surface tokens, DictVectorizer(sort=True) train-only vocabulary, LogisticRegression (lbfgs, C=1, max_iter=1000, tol=1e-6, random_state=0, class_weight=None), single thread, ConvergenceWarning as error, positive iff logit > 0; arms differ only in neighbour-key surfaces and the barrier.",
+  "gates": {
+    "input_digests": {
+      "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+      "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+      "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+      "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb",
+      "gold.zip": "dabe7386ba29f222a0be299002b1b0f2954c99099518f7b23543c47e6641cb27"
+    },
+    "window1_confusion_on_2026_11_23_split": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "window1_confusion_expected": {
+      "tp": 509,
+      "fp": 179,
+      "tn": 11383,
+      "fn": 1838
+    },
+    "window1_fit_features": 26500,
+    "lookup_f1_on_2026_11_23_split": 0.453125,
+    "poslemma_f1_on_2026_11_23_split": 0.41859070464767617,
+    "poslemma_f1_expected": 0.41859070464767617,
+    "fit_split": {
+      "documents": 57,
+      "fragments": 75,
+      "targets": 58702,
+      "positives": 8697
+    },
+    "holdout_split": {
+      "documents": 11,
+      "fragments": 15,
+      "targets": 13909,
+      "positives": 2347
+    },
+    "poslemma_balanced_pooled_confusion": {
+      "tp": 7996,
+      "fp": 11279,
+      "tn": 50288,
+      "fn": 3048
+    },
+    "poslemma_balanced_pooled_f1": 0.527458029618391,
+    "poslemma_balanced_fold_f1": [
+      0.52698542992,
+      0.567784765898,
+      0.601145038168,
+      0.433872502379,
+      0.55581165624
+    ],
+    "window1_68doc_pooled_confusion": {
+      "tp": 2489,
+      "fp": 1699,
+      "tn": 59868,
+      "fn": 8555
+    },
+    "window1_68doc_pooled_f1": 0.32681197478991597,
+    "window1_68doc_fold_confusions": [
+      {
+        "tp": 418,
+        "fp": 199,
+        "tn": 9318,
+        "fn": 1277
+      },
+      {
+        "tp": 472,
+        "fp": 229,
+        "tn": 10699,
+        "fn": 1702
+      },
+      {
+        "tp": 448,
+        "fp": 144,
+        "tn": 10018,
+        "fn": 1716
+      },
+      {
+        "tp": 649,
+        "fp": 898,
+        "tn": 19094,
+        "fn": 1906
+      },
+      {
+        "tp": 502,
+        "fp": 229,
+        "tn": 10739,
+        "fn": 1954
+      }
+    ],
+    "window1_68doc_fold_f1": [
+      0.361591695502,
+      0.328347826087,
+      0.325108853411,
+      0.316431009264,
+      0.315029808597
+    ],
+    "b0_pooled_confusion": {
+      "tp": 2530,
+      "fp": 1798,
+      "tn": 59769,
+      "fn": 8514
+    },
+    "b0_pooled_f1": 0.32916991933385376,
+    "b0_fold_f1": [
+      0.346620450607,
+      0.352093342485,
+      0.328390596745,
+      0.306579898771,
+      0.325710754017
+    ],
+    "b0_cluster_interval": [
+      0.299917,
+      0.357737
+    ],
+    "r_pooled_confusion": {
+      "tp": 2515,
+      "fp": 1783,
+      "tn": 59784,
+      "fn": 8529
+    },
+    "a_pooled_confusion": {
+      "tp": 2512,
+      "fp": 1789,
+      "tn": 59778,
+      "fn": 8532
+    },
+    "b_pooled_confusion": {
+      "tp": 2458,
+      "fp": 1775,
+      "tn": 59792,
+      "fn": 8586
+    },
+    "published_cluster_intervals": {
+      "r": [
+        0.298886,
+        0.356776
+      ],
+      "a": [
+        0.298424,
+        0.356095
+      ],
+      "b": [
+        0.293787,
+        0.350207
+      ],
+      "b-a": [
+        -0.009445,
+        -0.002222
+      ],
+      "r-a": [
+        -0.00149,
+        0.002353
+      ],
+      "r-b": [
+        0.002293,
+        0.010095
+      ]
+    },
+    "published_cells_asserted_before_arm_d_fit": true,
+    "premise_audit_before_any_arm_fit": true,
+    "gate_phase_completed_before_new_arm_fits": true
+  },
+  "donor_match_quality": {
+    "rule": "Seed 20261201. Candidate pool = casefolded surface tokens of the same document's token stream with at least one alphanumeric character, not <BOS>/<EOS>, excluding the actual crossing token by surface. Rank by |delta surface length| ascending, then |delta in-document frequency| ascending, then lexicographic surface ascending; minimum wins. This is a total order, so the seed emergency path never fires (asserted: 0). If no eligible donor exists, D keeps <P> and the position is counted; the real word is never substituted. Match quality is reported, never tuned.",
+    "pooled": {
+      "positions_considered": 12108,
+      "assigned": 12108,
+      "no_eligible_donor": 0,
+      "length_exact": 12099,
+      "length_exact_share": 0.999257,
+      "within_one": 12107,
+      "within_one_share": 0.999917,
+      "beyond_one": 1,
+      "frequency_decided": 11973,
+      "lexicographic_decided": 5605,
+      "mean_abs_length_delta": 0.000826,
+      "max_abs_length_delta": 2,
+      "distinct_donor_surfaces": 1446,
+      "distinct_crossing_surfaces": 2513,
+      "pool_size_min": 177,
+      "pool_size_max": 3707,
+      "pool_size_mean": 692.88,
+      "seed": 20261201,
+      "emergency_ties_resolved": 0
+    },
+    "per_fold": [
+      {
+        "fold": 0,
+        "positions_considered": 1740,
+        "assigned": 1740,
+        "no_eligible_donor": 0,
+        "length_exact": 1738,
+        "within_one": 1740,
+        "beyond_one": 0,
+        "frequency_decided": 1705,
+        "lexicographic_decided": 897,
+        "mean_abs_length_delta": 0.001149,
+        "max_abs_length_delta": 1
+      },
+      {
+        "fold": 1,
+        "positions_considered": 2186,
+        "assigned": 2186,
+        "no_eligible_donor": 0,
+        "length_exact": 2186,
+        "within_one": 2186,
+        "beyond_one": 0,
+        "frequency_decided": 2185,
+        "lexicographic_decided": 1023,
+        "mean_abs_length_delta": 0.0,
+        "max_abs_length_delta": 0
+      },
+      {
+        "fold": 2,
+        "positions_considered": 2579,
+        "assigned": 2579,
+        "no_eligible_donor": 0,
+        "length_exact": 2578,
+        "within_one": 2579,
+        "beyond_one": 0,
+        "frequency_decided": 2515,
+        "lexicographic_decided": 1129,
+        "mean_abs_length_delta": 0.000388,
+        "max_abs_length_delta": 1
+      },
+      {
+        "fold": 3,
+        "positions_considered": 3705,
+        "assigned": 3705,
+        "no_eligible_donor": 0,
+        "length_exact": 3699,
+        "within_one": 3704,
+        "beyond_one": 1,
+        "frequency_decided": 3692,
+        "lexicographic_decided": 1471,
+        "mean_abs_length_delta": 0.001889,
+        "max_abs_length_delta": 2
+      },
+      {
+        "fold": 4,
+        "positions_considered": 1898,
+        "assigned": 1898,
+        "no_eligible_donor": 0,
+        "length_exact": 1898,
+        "within_one": 1898,
+        "beyond_one": 0,
+        "frequency_decided": 1876,
+        "lexicographic_decided": 1085,
+        "mean_abs_length_delta": 0.0,
+        "max_abs_length_delta": 0
+      }
+    ],
+    "note": "Match quality is reported, never tuned: the rule was fixed in the runner docstring before the first D fit."
+  },
+  "fold_table": [
+    {
+      "fold": 0,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 11212,
+      "positives": 1695,
+      "training_documents": 54,
+      "training_targets": 61399,
+      "b0": {
+        "tp": 400,
+        "fp": 213,
+        "tn": 9304,
+        "fn": 1295,
+        "positive_precision": 0.6525285481239804,
+        "positive_recall": 0.2359882005899705,
+        "positive_f1": 0.3466204506065858
+      },
+      "r": {
+        "tp": 402,
+        "fp": 209,
+        "tn": 9308,
+        "fn": 1293,
+        "positive_precision": 0.6579378068739771,
+        "positive_recall": 0.23716814159292035,
+        "positive_f1": 0.34865568083261056
+      },
+      "a": {
+        "tp": 402,
+        "fp": 210,
+        "tn": 9307,
+        "fn": 1293,
+        "positive_precision": 0.6568627450980392,
+        "positive_recall": 0.23716814159292035,
+        "positive_f1": 0.34850455136540964
+      },
+      "b": {
+        "tp": 400,
+        "fp": 215,
+        "tn": 9302,
+        "fn": 1295,
+        "positive_precision": 0.6504065040650406,
+        "positive_recall": 0.2359882005899705,
+        "positive_f1": 0.3463203463203463
+      },
+      "d": {
+        "tp": 401,
+        "fp": 209,
+        "tn": 9308,
+        "fn": 1294,
+        "positive_precision": 0.6573770491803279,
+        "positive_recall": 0.23657817109144544,
+        "positive_f1": 0.34793926247288504
+      },
+      "delta_b_minus_d": -0.001618916153,
+      "delta_d_minus_a": -0.000565288893,
+      "delta_b_minus_a": -0.002184205045,
+      "delta_r_minus_a": 0.000151129467,
+      "predictions_disagreeing_b_d": 69,
+      "predictions_disagreeing_d_a": 52,
+      "predictions_disagreeing_b_a": 61,
+      "donor_match": {
+        "positions_considered": 1740,
+        "assigned": 1740,
+        "no_eligible_donor": 0,
+        "length_exact": 1738,
+        "within_one": 1740,
+        "beyond_one": 0,
+        "frequency_decided": 1705,
+        "lexicographic_decided": 897,
+        "mean_abs_length_delta": 0.001149,
+        "max_abs_length_delta": 1
+      }
+    },
+    {
+      "fold": 1,
+      "documents": 14,
+      "fragments": 20,
+      "targets": 13102,
+      "positives": 2174,
+      "training_documents": 54,
+      "training_targets": 59509,
+      "b0": {
+        "tp": 513,
+        "fp": 227,
+        "tn": 10701,
+        "fn": 1661,
+        "positive_precision": 0.6932432432432433,
+        "positive_recall": 0.23597056117755288,
+        "positive_f1": 0.3520933424845573
+      },
+      "r": {
+        "tp": 512,
+        "fp": 234,
+        "tn": 10694,
+        "fn": 1662,
+        "positive_precision": 0.6863270777479893,
+        "positive_recall": 0.23551057957681693,
+        "positive_f1": 0.3506849315068493
+      },
+      "a": {
+        "tp": 508,
+        "fp": 231,
+        "tn": 10697,
+        "fn": 1666,
+        "positive_precision": 0.6874154262516915,
+        "positive_recall": 0.23367065317387303,
+        "positive_f1": 0.3487813250944044
+      },
+      "b": {
+        "tp": 494,
+        "fp": 221,
+        "tn": 10707,
+        "fn": 1680,
+        "positive_precision": 0.6909090909090909,
+        "positive_recall": 0.22723091076356947,
+        "positive_f1": 0.3419868466597439
+      },
+      "d": {
+        "tp": 504,
+        "fp": 229,
+        "tn": 10699,
+        "fn": 1670,
+        "positive_precision": 0.6875852660300137,
+        "positive_recall": 0.23183072677092917,
+        "positive_f1": 0.34674922600619196
+      },
+      "delta_b_minus_d": -0.004762379346,
+      "delta_d_minus_a": -0.002032099088,
+      "delta_b_minus_a": -0.006794478435,
+      "delta_r_minus_a": 0.001903606412,
+      "predictions_disagreeing_b_d": 76,
+      "predictions_disagreeing_d_a": 62,
+      "predictions_disagreeing_b_a": 54,
+      "donor_match": {
+        "positions_considered": 2186,
+        "assigned": 2186,
+        "no_eligible_donor": 0,
+        "length_exact": 2186,
+        "within_one": 2186,
+        "beyond_one": 0,
+        "frequency_decided": 2185,
+        "lexicographic_decided": 1023,
+        "mean_abs_length_delta": 0.0,
+        "max_abs_length_delta": 0
+      }
+    },
+    {
+      "fold": 2,
+      "documents": 14,
+      "fragments": 16,
+      "targets": 12326,
+      "positives": 2164,
+      "training_documents": 54,
+      "training_targets": 60285,
+      "b0": {
+        "tp": 454,
+        "fp": 147,
+        "tn": 10015,
+        "fn": 1710,
+        "positive_precision": 0.7554076539101497,
+        "positive_recall": 0.2097966728280961,
+        "positive_f1": 0.32839059674502713
+      },
+      "r": {
+        "tp": 452,
+        "fp": 140,
+        "tn": 10022,
+        "fn": 1712,
+        "positive_precision": 0.7635135135135135,
+        "positive_recall": 0.2088724584103512,
+        "positive_f1": 0.32801161103047893
+      },
+      "a": {
+        "tp": 453,
+        "fp": 141,
+        "tn": 10021,
+        "fn": 1711,
+        "positive_precision": 0.7626262626262627,
+        "positive_recall": 0.20933456561922367,
+        "positive_f1": 0.32849891225525746
+      },
+      "b": {
+        "tp": 453,
+        "fp": 147,
+        "tn": 10015,
+        "fn": 1711,
+        "positive_precision": 0.755,
+        "positive_recall": 0.20933456561922367,
+        "positive_f1": 0.32778581765557163
+      },
+      "d": {
+        "tp": 451,
+        "fp": 144,
+        "tn": 10018,
+        "fn": 1713,
+        "positive_precision": 0.7579831932773109,
+        "positive_recall": 0.20841035120147874,
+        "positive_f1": 0.3269300471185212
+      },
+      "delta_b_minus_d": 0.000855770537,
+      "delta_d_minus_a": -0.001568865137,
+      "delta_b_minus_a": -0.0007130946,
+      "delta_r_minus_a": -0.000487301225,
+      "predictions_disagreeing_b_d": 69,
+      "predictions_disagreeing_d_a": 67,
+      "predictions_disagreeing_b_a": 60,
+      "donor_match": {
+        "positions_considered": 2579,
+        "assigned": 2579,
+        "no_eligible_donor": 0,
+        "length_exact": 2578,
+        "within_one": 2579,
+        "beyond_one": 0,
+        "frequency_decided": 2515,
+        "lexicographic_decided": 1129,
+        "mean_abs_length_delta": 0.000388,
+        "max_abs_length_delta": 1
+      }
+    },
+    {
+      "fold": 3,
+      "documents": 13,
+      "fragments": 19,
+      "targets": 22547,
+      "positives": 2555,
+      "training_documents": 55,
+      "training_targets": 50064,
+      "b0": {
+        "tp": 636,
+        "fp": 958,
+        "tn": 19034,
+        "fn": 1919,
+        "positive_precision": 0.3989962358845671,
+        "positive_recall": 0.24892367906066537,
+        "positive_f1": 0.3065798987707881
+      },
+      "r": {
+        "tp": 630,
+        "fp": 952,
+        "tn": 19040,
+        "fn": 1925,
+        "positive_precision": 0.39823008849557523,
+        "positive_recall": 0.2465753424657534,
+        "positive_f1": 0.30456852791878175
+      },
+      "a": {
+        "tp": 633,
+        "fp": 955,
+        "tn": 19037,
+        "fn": 1922,
+        "positive_precision": 0.3986146095717884,
+        "positive_recall": 0.2477495107632094,
+        "positive_f1": 0.3055756698044895
+      },
+      "b": {
+        "tp": 621,
+        "fp": 944,
+        "tn": 19048,
+        "fn": 1934,
+        "positive_precision": 0.39680511182108624,
+        "positive_recall": 0.24305283757338553,
+        "positive_f1": 0.30145631067961165
+      },
+      "d": {
+        "tp": 622,
+        "fp": 947,
+        "tn": 19045,
+        "fn": 1933,
+        "positive_precision": 0.3964308476736775,
+        "positive_recall": 0.24344422700587084,
+        "positive_f1": 0.30164888457807953
+      },
+      "delta_b_minus_d": -0.000192573898,
+      "delta_d_minus_a": -0.003926785226,
+      "delta_b_minus_a": -0.004119359125,
+      "delta_r_minus_a": -0.001007141886,
+      "predictions_disagreeing_b_d": 176,
+      "predictions_disagreeing_d_a": 155,
+      "predictions_disagreeing_b_a": 147,
+      "donor_match": {
+        "positions_considered": 3705,
+        "assigned": 3705,
+        "no_eligible_donor": 0,
+        "length_exact": 3699,
+        "within_one": 3704,
+        "beyond_one": 1,
+        "frequency_decided": 3692,
+        "lexicographic_decided": 1471,
+        "mean_abs_length_delta": 0.001889,
+        "max_abs_length_delta": 2
+      }
+    },
+    {
+      "fold": 4,
+      "documents": 13,
+      "fragments": 15,
+      "targets": 13424,
+      "positives": 2456,
+      "training_documents": 55,
+      "training_targets": 59187,
+      "b0": {
+        "tp": 527,
+        "fp": 253,
+        "tn": 10715,
+        "fn": 1929,
+        "positive_precision": 0.6756410256410257,
+        "positive_recall": 0.21457654723127037,
+        "positive_f1": 0.3257107540173053
+      },
+      "r": {
+        "tp": 519,
+        "fp": 248,
+        "tn": 10720,
+        "fn": 1937,
+        "positive_precision": 0.6766623207301173,
+        "positive_recall": 0.21131921824104236,
+        "positive_f1": 0.3220601923673596
+      },
+      "a": {
+        "tp": 516,
+        "fp": 252,
+        "tn": 10716,
+        "fn": 1940,
+        "positive_precision": 0.671875,
+        "positive_recall": 0.21009771986970685,
+        "positive_f1": 0.3200992555831266
+      },
+      "b": {
+        "tp": 490,
+        "fp": 248,
+        "tn": 10720,
+        "fn": 1966,
+        "positive_precision": 0.6639566395663956,
+        "positive_recall": 0.1995114006514658,
+        "positive_f1": 0.3068252974326863
+      },
+      "d": {
+        "tp": 507,
+        "fp": 248,
+        "tn": 10720,
+        "fn": 1949,
+        "positive_precision": 0.671523178807947,
+        "positive_recall": 0.20643322475570033,
+        "positive_f1": 0.3157894736842105
+      },
+      "delta_b_minus_d": -0.008964176252,
+      "delta_d_minus_a": -0.004309781899,
+      "delta_b_minus_a": -0.01327395815,
+      "delta_r_minus_a": 0.001960936784,
+      "predictions_disagreeing_b_d": 91,
+      "predictions_disagreeing_d_a": 71,
+      "predictions_disagreeing_b_a": 86,
+      "donor_match": {
+        "positions_considered": 1898,
+        "assigned": 1898,
+        "no_eligible_donor": 0,
+        "length_exact": 1898,
+        "within_one": 1898,
+        "beyond_one": 0,
+        "frequency_decided": 1876,
+        "lexicographic_decided": 1085,
+        "mean_abs_length_delta": 0.0,
+        "max_abs_length_delta": 0
+      }
+    }
+  ],
+  "pooled_out_of_fold": {
+    "targets": 72611,
+    "positives": 11044,
+    "b0": {
+      "tp": 2530,
+      "fp": 1798,
+      "tn": 59769,
+      "fn": 8514,
+      "positive_precision": 0.5845656192236599,
+      "positive_recall": 0.2290836653386454,
+      "positive_f1": 0.32916991933385376
+    },
+    "r": {
+      "tp": 2515,
+      "fp": 1783,
+      "tn": 59784,
+      "fn": 8529,
+      "positive_precision": 0.5851558864588181,
+      "positive_recall": 0.2277254617892068,
+      "positive_f1": 0.32785816712293053
+    },
+    "a": {
+      "tp": 2512,
+      "fp": 1789,
+      "tn": 59778,
+      "fn": 8532,
+      "positive_precision": 0.5840502208788654,
+      "positive_recall": 0.22745382107931908,
+      "positive_f1": 0.3274030628869339
+    },
+    "b": {
+      "tp": 2458,
+      "fp": 1775,
+      "tn": 59792,
+      "fn": 8586,
+      "positive_precision": 0.5806756437514765,
+      "positive_recall": 0.2225642883013401,
+      "positive_f1": 0.3217909275381292
+    },
+    "d": {
+      "tp": 2485,
+      "fp": 1777,
+      "tn": 59790,
+      "fn": 8559,
+      "positive_precision": 0.5830595964335993,
+      "positive_recall": 0.22500905469032959,
+      "positive_f1": 0.3247092643407814
+    },
+    "delta_b_minus_d": -0.002918336803,
+    "delta_d_minus_a": -0.002693798546,
+    "delta_b_minus_a": -0.005612135349,
+    "delta_r_minus_a": 0.000455104236
+  },
+  "bootstrap": {
+    "seed": 20261130,
+    "draws": 2000,
+    "unit": "document (68 clusters), percentile 2.5/97.5",
+    "note": "Pooled out-of-fold predictions frozen before resampling; the published t_e4f71aaa resampler is re-used unchanged with this card's arm pairs and its count-based versus row-concatenating crosschecks run on every draw set.",
+    "resampler_crosschecks": 125,
+    "iid_per_target_secondary": {
+      "draws": 1000,
+      "intervals": {
+        "b0": [
+          0.320041,
+          0.339315
+        ],
+        "r": [
+          0.318584,
+          0.337516
+        ],
+        "a": [
+          0.317837,
+          0.337284
+        ],
+        "b": [
+          0.312463,
+          0.331553
+        ],
+        "d": [
+          0.315562,
+          0.334611
+        ]
+      }
+    },
+    "cluster_per_arm": {
+      "b0": [
+        0.299917,
+        0.357737
+      ],
+      "r": [
+        0.298886,
+        0.356776
+      ],
+      "a": [
+        0.298424,
+        0.356095
+      ],
+      "b": [
+        0.293787,
+        0.350207
+      ],
+      "d": [
+        0.295684,
+        0.353998
+      ]
+    },
+    "delta": {
+      "b-d": [
+        -0.006871,
+        0.00085
+      ],
+      "d-a": [
+        -0.006786,
+        0.001079
+      ],
+      "b-a": [
+        -0.009445,
+        -0.002222
+      ],
+      "r-a": [
+        -0.00149,
+        0.002353
+      ],
+      "r-b": [
+        0.002293,
+        0.010095
+      ]
+    }
+  },
+  "arithmetic_identity": {
+    "b_minus_d_plus_d_minus_a": -0.005612135349,
+    "b_minus_a": -0.005612135349,
+    "identity_holds": true,
+    "note": "Arithmetic on the pooled point estimates; descriptive only, never decisive."
+  },
+  "effect_diagnostics": {
+    "predictions_disagreeing_b_d_pooled": 481,
+    "predictions_disagreeing_d_a_pooled": 407,
+    "predictions_disagreeing_b_a_pooled": 408,
+    "folds_b_ahead_of_d": 1,
+    "per_fold_delta_signs_b_minus_d": [
+      "-",
+      "-",
+      "+",
+      "-",
+      "-"
+    ],
+    "per_fold_delta_signs_d_minus_a": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ]
+  },
+  "model": {
+    "parameters": {
+      "solver": "lbfgs",
+      "C": 1.0,
+      "max_iter": 1000,
+      "tol": 1e-06,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 0
+    },
+    "penalty": "L2 (default)",
+    "threads": 1,
+    "decision": "positive iff logit > 0",
+    "per_arm_per_fold": {
+      "b0": [
+        {
+          "fold": 0,
+          "features": 43070,
+          "iterations": 198
+        },
+        {
+          "fold": 1,
+          "features": 41714,
+          "iterations": 183
+        },
+        {
+          "fold": 2,
+          "features": 42786,
+          "iterations": 180
+        },
+        {
+          "fold": 3,
+          "features": 38192,
+          "iterations": 154
+        },
+        {
+          "fold": 4,
+          "features": 41499,
+          "iterations": 189
+        }
+      ],
+      "r": [
+        {
+          "fold": 0,
+          "features": 43004,
+          "iterations": 179
+        },
+        {
+          "fold": 1,
+          "features": 41643,
+          "iterations": 183
+        },
+        {
+          "fold": 2,
+          "features": 42717,
+          "iterations": 181
+        },
+        {
+          "fold": 3,
+          "features": 38127,
+          "iterations": 179
+        },
+        {
+          "fold": 4,
+          "features": 41428,
+          "iterations": 185
+        }
+      ],
+      "a": [
+        {
+          "fold": 0,
+          "features": 43004,
+          "iterations": 209
+        },
+        {
+          "fold": 1,
+          "features": 41643,
+          "iterations": 194
+        },
+        {
+          "fold": 2,
+          "features": 42717,
+          "iterations": 186
+        },
+        {
+          "fold": 3,
+          "features": 38127,
+          "iterations": 178
+        },
+        {
+          "fold": 4,
+          "features": 41428,
+          "iterations": 187
+        }
+      ],
+      "b": [
+        {
+          "fold": 0,
+          "features": 43810,
+          "iterations": 175
+        },
+        {
+          "fold": 1,
+          "features": 42377,
+          "iterations": 179
+        },
+        {
+          "fold": 2,
+          "features": 43480,
+          "iterations": 183
+        },
+        {
+          "fold": 3,
+          "features": 38870,
+          "iterations": 177
+        },
+        {
+          "fold": 4,
+          "features": 42186,
+          "iterations": 187
+        }
+      ],
+      "d": [
+        {
+          "fold": 0,
+          "features": 43393,
+          "iterations": 181
+        },
+        {
+          "fold": 1,
+          "features": 41997,
+          "iterations": 182
+        },
+        {
+          "fold": 2,
+          "features": 43063,
+          "iterations": 180
+        },
+        {
+          "fold": 3,
+          "features": 38486,
+          "iterations": 174
+        },
+        {
+          "fold": 4,
+          "features": 41808,
+          "iterations": 171
+        }
+      ]
+    }
+  },
+  "decision": {
+    "verdict": "NEITHER",
+    "verdict_domain": "closed set {CONTENT_SPECIFIC, PRESENCE_ONLY, PARTIAL, NEITHER, NOT_RUNNABLE}",
+    "coverage": "both intervals contain zero",
+    "precedence": "PARTIAL > CONTENT_SPECIFIC > PRESENCE_ONLY > NEITHER, fixed in the docstring before the first fit",
+    "primary_content_b_minus_d": {
+      "interval": [
+        -0.006871,
+        0.00085
+      ],
+      "interval_excludes_zero": false,
+      "pooled_delta": -0.002918336803,
+      "sign": "negative",
+      "comparison": "b - d",
+      "b_ahead_in_folds": 1,
+      "meaning": "real crossing lexeme vs a length- and frequency-matched donor lexeme from the same document"
+    },
+    "secondary_presence_d_minus_a": {
+      "interval": [
+        -0.006786,
+        0.001079
+      ],
+      "interval_excludes_zero": false,
+      "pooled_delta": -0.002693798546,
+      "sign": "negative",
+      "comparison": "d - a",
+      "meaning": "matched but wrong lexeme vs the neutral <P> anchor"
+    },
+    "descriptive_b_minus_a": {
+      "interval": [
+        -0.009445,
+        -0.002222
+      ],
+      "pooled_delta": -0.005612135349,
+      "status": "descriptive only; the published lexeme term, reproduced"
+    },
+    "rule": "Primary Delta_CONTENT = B - D: a matched donor lexeme in the crossing slot. CONTENT_SPECIFIC iff the 68-document-cluster 95% CI excludes zero in B's favour (low > 0) and B is ahead in >= 4/5 folds; PRESENCE_ONLY iff that interval contains zero. Secondary Delta_PRESENCE = D - A: PRESENCE_RESOLVES iff its interval excludes zero, else PRESENCE_NULL. Closed set with precedence PARTIAL > CONTENT_SPECIFIC > PRESENCE_ONLY > NEITHER: PARTIAL if both resolve, CONTENT_SPECIFIC if only the content test resolves, PRESENCE_ONLY if the primary interval contains zero and the presence test resolves, NEITHER if both are null, NOT_RUNNABLE if a gate fails or no member covers the outcome. The sign is always reported and never relabelled."
+  },
+  "selection_discipline": {
+    "holdout_used_for_selection": false,
+    "parameter_tuned_on_out_of_fold_predictions": false,
+    "arms_chosen_before_scoring": [
+      "r",
+      "a",
+      "b",
+      "d"
+    ],
+    "donor_rule_fixed_before_first_d_fit": true,
+    "donor_match_quality_tuned": false
+  },
+  "versions": {
+    "lxml": "6.0.2",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "input_sha256": {
+    "current.xml": "0ac1a77cc1879aa0c87e2879481d0e1e3f28e36b1701893c096a33ff11aa6e0d",
+    "starter.zip": "913317898df5f62d0ebd5b7f98bc215e2a120ee8266ec7736cc2de3af98732b1",
+    "train.zip": "af1bafe12e4ae24d7b1dc807f06c1568034547b166d26927b9d23640be50fd45",
+    "baby.zip": "4897d00e1c738f261bb5e13d27812b91adc4750ed6522680602a1afd0aad90fb",
+    "gold.zip": "dabe7386ba29f222a0be299002b1b0f2954c99099518f7b23543c47e6641cb27"
+  },
+  "input_note": "current.xml, starter.zip, train.zip and the pinned 2553.zip (baby.zip) are hashed here before parsing and again inside vua-neighbor-window.build(); gold.zip is hashed and never parsed or scored.",
+  "runtime": {
+    "note": "Wall-clock and environment block. Excluded from the two-run byte-identity comparison, which applies to the scored output above.",
+    "generated_utc": "2026-12-01T02:13:30Z",
+    "command": "uv run --offline --no-project --with numpy --with scikit-learn --with scipy --with lxml --with threadpoolctl python Website/evidence/vua-donor68.py inputs 2553.zip",
+    "interpreter": "CPython 3.14.9 (uv 0.13.5 (x86_64-unknown-linux-gnu))",
+    "runs": [
+      {
+        "label": "A",
+        "wall_seconds": 33.13,
+        "stdout_sha256": "95d2d43c5301b50602ce6b95713e183a40d008c9c6a4a65d28c86d012bfe1fe9",
+        "stdout_bytes": 35104,
+        "stderr_bytes": 0
+      },
+      {
+        "label": "B",
+        "wall_seconds": 33.42,
+        "stdout_sha256": "95d2d43c5301b50602ce6b95713e183a40d008c9c6a4a65d28c86d012bfe1fe9",
+        "stdout_bytes": 35104,
+        "stderr_bytes": 0
+      }
+    ],
+    "byte_identical": true,
+    "stderr_note": "Both scored runs wrote nothing to stderr: no runtime line, no warning, no log. ConvergenceWarning was configured as an error, so any convergence problem would have aborted the run."
+  }
+}

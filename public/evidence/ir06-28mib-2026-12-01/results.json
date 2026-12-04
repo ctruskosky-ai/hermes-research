@@ -1,0 +1,1502 @@
+{
+ "task": "t_79f75b9f",
+ "generated_utc": "2026-12-01T06:17:43Z",
+ "pre_registration": {
+  "question": "On the fixed source asset, can locally installed encoders produce a file <= 26,214,400 B whose SSIM against the same-resolution Lanczos reference is >= 0.98, and if so which single deploy rule (long side + codec + quality) follows?",
+  "ceiling_bytes": 26214400,
+  "ceiling_basis": "25 MiB per file, Cloudflare Pages; existing citation #sS1 on hosting.html",
+  "workload_asset_bytes": 29360128,
+  "floor_ssim": 0.98,
+  "floor_note": "single global floor, no per-rung floor, 4 decimals, ffmpeg ssim filter All value",
+  "reference_rule": "each rung reference = source scaled to long side W with scale=W:-2:flags=lanczos, stored lossless as PNG; encodes are made from that PNG and scored against it (never against the full-resolution original)",
+  "metric_space": "rgb24 for both inputs; All = arithmetic mean of R, G, B plane SSIM",
+  "ladder_rungs_long_side_px": [
+   6000,
+   4000,
+   3000,
+   2400,
+   1600
+  ],
+  "codecs": {
+   "libwebp": {
+    "params": {
+     "quality": [
+      80,
+      90,
+      95
+     ]
+    },
+    "extra": {
+     "compression_level": 6,
+     "pix_fmt": "bgra"
+    }
+   },
+   "libjxl": {
+    "params": {
+     "distance": [
+      2.0,
+      1.0,
+      0.5
+     ]
+    },
+    "declared_substitution": "ffmpeg's libjxl wrapper exposes -distance/-effort but no -quality; quality 80/90/95 are realised at Butteraugli distance 2.0/1.0/0.5, 1.0 being libjxl's default (~q90)"
+   },
+   "mjpeg": {
+    "params": {
+     "q": [
+      2,
+      4,
+      6
+     ]
+    },
+    "note": "ffmpeg mjpeg quality scale, lower = better"
+   }
+  },
+  "verdict_set_precedence": [
+   "ENCODE_BELOW_CEILING",
+   "QUALITY_TRADED",
+   "STILL_OVERSIZE",
+   "NOT_RUNNABLE"
+  ],
+  "deploy_rule_choice": "among points with bytes <= ceiling and SSIM >= floor, take the largest long side; tie-break on higher SSIM, then fewer bytes",
+  "byte_accounting": "every row publishes bytes, % of ceiling, SSIM to 4 dp and floor met/not met"
+ },
+ "gates": {
+  "ffmpeg": {
+   "path": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg",
+   "version": "ffmpeg version n9.0.1-11-ge47273f4d9-20260831 Copyright (c) 2000-2026 the FFmpeg developers",
+   "sha256": "771831e48242e0dfb9640a73dabbf29c6d2188bcf217f65909c9e2567696e180",
+   "size_bytes": 145852304
+  },
+  "encoders_present": {
+   "libwebp": true,
+   "libjxl": true,
+   "mjpeg": true
+  },
+  "ssim_filter_present": true,
+  "ssim_filter_line": "TS ssim              VV->V      Calculate the SSIM between two video streams.",
+  "ssim_harness": {
+   "identical_pair_ssim": 1.0,
+   "degraded_pair_ssim": 0.8738,
+   "degraded_filter": "gblur=sigma=3 on the 1600 px reference",
+   "validated": true
+  }
+ },
+ "asset": {
+  "width": 7952,
+  "height": 5304,
+  "pix_fmt": "yuvj444p",
+  "codec": "mjpeg",
+  "bytes": 54326024,
+  "sha256": "abd5403354f2a3c6dc047829ab2de5c42897215158e1b42e7137b5c7a6c79fef",
+  "meets_workload_size": true,
+  "workload_max_fraction": 1.8503,
+  "direct_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/012_Wild_Chamois_Riederalp_Photo_by_Giles_Laurent.jpg",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:012_Wild_Chamois_Riederalp_Photo_by_Giles_Laurent.jpg",
+  "http_status": 200,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Giles Laurent",
+  "attribution_required": "true",
+  "role": "a real photograph, not a synthetic proxy; no upscaling and no added detail were needed because 54326024 B already exceeds the 29360128 B workload asset"
+ },
+ "references": [
+  {
+   "width": 6000,
+   "height": 4002,
+   "pix_fmt": "rgb24",
+   "codec": "png",
+   "bytes": 38044996,
+   "long_side": 6000,
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png",
+   "sha256": "23145fb1faba56831364c1bb47274086d13b9158f67f4f4144468f37572b5221",
+   "sha256_prefix": "23145fb1faba5683",
+   "build_command": "ffmpeg -i source.jpg -vf scale=6000:-2:flags=lanczos -frames:v 1 ref-6000.png"
+  },
+  {
+   "width": 4000,
+   "height": 2668,
+   "pix_fmt": "rgb24",
+   "codec": "png",
+   "bytes": 15562770,
+   "long_side": 4000,
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png",
+   "sha256": "4de269d90c42b7f4517358e272381c8715937646942657d15592273e0cfb23bc",
+   "sha256_prefix": "4de269d90c42b7f4",
+   "build_command": "ffmpeg -i source.jpg -vf scale=4000:-2:flags=lanczos -frames:v 1 ref-4000.png"
+  },
+  {
+   "width": 3000,
+   "height": 2002,
+   "pix_fmt": "rgb24",
+   "codec": "png",
+   "bytes": 8609765,
+   "long_side": 3000,
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png",
+   "sha256": "dae73bee51502f86fad7962002b51f9b2e71eda1f8d96ebfc7043100b7b9a87e",
+   "sha256_prefix": "dae73bee51502f86",
+   "build_command": "ffmpeg -i source.jpg -vf scale=3000:-2:flags=lanczos -frames:v 1 ref-3000.png"
+  },
+  {
+   "width": 2400,
+   "height": 1600,
+   "pix_fmt": "rgb24",
+   "codec": "png",
+   "bytes": 5464438,
+   "long_side": 2400,
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png",
+   "sha256": "63ee62b77883a01eaf1b56f06e7b28dc4447a9aa22c35270d5882106b5738eda",
+   "sha256_prefix": "63ee62b77883a01e",
+   "build_command": "ffmpeg -i source.jpg -vf scale=2400:-2:flags=lanczos -frames:v 1 ref-2400.png"
+  },
+  {
+   "width": 1600,
+   "height": 1068,
+   "pix_fmt": "rgb24",
+   "codec": "png",
+   "bytes": 2443617,
+   "long_side": 1600,
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png",
+   "sha256": "bd05ff3095b8d7f14093c058f5d160a6181cd1deb765f7cc41dc83278703c551",
+   "sha256_prefix": "bd05ff3095b8d7f1",
+   "build_command": "ffmpeg -i source.jpg -vf scale=1600:-2:flags=lanczos -frames:v 1 ref-1600.png"
+  }
+ ],
+ "ladder": [
+  {
+   "id": "6000-libwebp-quality80",
+   "rung": 6000,
+   "long_side": 6000,
+   "height": 4002,
+   "codec": "libwebp",
+   "param": {
+    "quality": 80
+   },
+   "label": "webp quality 80",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libwebp-quality80.webp",
+   "file_bytes": 1093526,
+   "pct_of_ceiling": 4.17,
+   "bytes_over_ceiling": -25120874,
+   "under_ceiling": true,
+   "ssim": 0.951687,
+   "ssim_4dp": "0.9517",
+   "ssim_planes": {
+    "R": 0.932436,
+    "G": 0.975141,
+    "B": 0.947483
+   },
+   "floor_met": false,
+   "ref_file": "ref-6000.png",
+   "ref_sha256_prefix": "23145fb1faba5683",
+   "out_sha256": "9ec82d47775255f76e7d1a319fa94780424d090f343156c357555b4e78432b6f",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png -c:v libwebp -quality 80 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libwebp-quality80.webp",
+   "seconds": 2.48
+  },
+  {
+   "id": "6000-libwebp-quality90",
+   "rung": 6000,
+   "long_side": 6000,
+   "height": 4002,
+   "codec": "libwebp",
+   "param": {
+    "quality": 90
+   },
+   "label": "webp quality 90",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libwebp-quality90.webp",
+   "file_bytes": 1927144,
+   "pct_of_ceiling": 7.35,
+   "bytes_over_ceiling": -24287256,
+   "under_ceiling": true,
+   "ssim": 0.958011,
+   "ssim_4dp": "0.9580",
+   "ssim_planes": {
+    "R": 0.939938,
+    "G": 0.97962,
+    "B": 0.954474
+   },
+   "floor_met": false,
+   "ref_file": "ref-6000.png",
+   "ref_sha256_prefix": "23145fb1faba5683",
+   "out_sha256": "72786994ff0c04c1e08bd91895e83928293237360c903dd3de574abf21e9cfcb",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png -c:v libwebp -quality 90 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libwebp-quality90.webp",
+   "seconds": 2.86
+  },
+  {
+   "id": "6000-libwebp-quality95",
+   "rung": 6000,
+   "long_side": 6000,
+   "height": 4002,
+   "codec": "libwebp",
+   "param": {
+    "quality": 95
+   },
+   "label": "webp quality 95",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libwebp-quality95.webp",
+   "file_bytes": 3465168,
+   "pct_of_ceiling": 13.22,
+   "bytes_over_ceiling": -22749232,
+   "under_ceiling": true,
+   "ssim": 0.96195,
+   "ssim_4dp": "0.9619",
+   "ssim_planes": {
+    "R": 0.9475,
+    "G": 0.981269,
+    "B": 0.957081
+   },
+   "floor_met": false,
+   "ref_file": "ref-6000.png",
+   "ref_sha256_prefix": "23145fb1faba5683",
+   "out_sha256": "61727d1c59641c4e8ff9e6e9aed10db79b66232d02579794e68944184d76bb15",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png -c:v libwebp -quality 95 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libwebp-quality95.webp",
+   "seconds": 3.64
+  },
+  {
+   "id": "6000-libjxl-distance2p0",
+   "rung": 6000,
+   "long_side": 6000,
+   "height": 4002,
+   "codec": "libjxl",
+   "param": {
+    "distance": 2.0
+   },
+   "label": "jxl distance 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libjxl-distance2p0.jxl",
+   "file_bytes": 1162238,
+   "pct_of_ceiling": 4.43,
+   "bytes_over_ceiling": -25052162,
+   "under_ceiling": true,
+   "ssim": 0.956111,
+   "ssim_4dp": "0.9561",
+   "ssim_planes": {
+    "R": 0.938402,
+    "G": 0.980697,
+    "B": 0.949233
+   },
+   "floor_met": false,
+   "ref_file": "ref-6000.png",
+   "ref_sha256_prefix": "23145fb1faba5683",
+   "out_sha256": "235da7c80ff5fcc7fd75f1d62179235aecd1c3ff89b2cbc822f213253171a209",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png -c:v libjxl -distance 2 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libjxl-distance2p0.jxl",
+   "seconds": 1.78
+  },
+  {
+   "id": "6000-libjxl-distance1p0",
+   "rung": 6000,
+   "long_side": 6000,
+   "height": 4002,
+   "codec": "libjxl",
+   "param": {
+    "distance": 1.0
+   },
+   "label": "jxl distance 1",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libjxl-distance1p0.jxl",
+   "file_bytes": 1940477,
+   "pct_of_ceiling": 7.4,
+   "bytes_over_ceiling": -24273923,
+   "under_ceiling": true,
+   "ssim": 0.961914,
+   "ssim_4dp": "0.9619",
+   "ssim_planes": {
+    "R": 0.945488,
+    "G": 0.984627,
+    "B": 0.955626
+   },
+   "floor_met": false,
+   "ref_file": "ref-6000.png",
+   "ref_sha256_prefix": "23145fb1faba5683",
+   "out_sha256": "9ac245eed3b78d6d04878d7f9cf2e5b110e9ca0fdd4b85475de7fceb157c743d",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png -c:v libjxl -distance 1 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libjxl-distance1p0.jxl",
+   "seconds": 1.81
+  },
+  {
+   "id": "6000-libjxl-distance0p5",
+   "rung": 6000,
+   "long_side": 6000,
+   "height": 4002,
+   "codec": "libjxl",
+   "param": {
+    "distance": 0.5
+   },
+   "label": "jxl distance 0.5",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libjxl-distance0p5.jxl",
+   "file_bytes": 3637119,
+   "pct_of_ceiling": 13.87,
+   "bytes_over_ceiling": -22577281,
+   "under_ceiling": true,
+   "ssim": 0.966502,
+   "ssim_4dp": "0.9665",
+   "ssim_planes": {
+    "R": 0.95322,
+    "G": 0.987461,
+    "B": 0.958824
+   },
+   "floor_met": false,
+   "ref_file": "ref-6000.png",
+   "ref_sha256_prefix": "23145fb1faba5683",
+   "out_sha256": "2543b65db0687793918683c5ba26d2b40cbb78065843b186bee92909aaadeb6f",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png -c:v libjxl -distance 0.5 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-libjxl-distance0p5.jxl",
+   "seconds": 1.5
+  },
+  {
+   "id": "6000-mjpeg-q2",
+   "rung": 6000,
+   "long_side": 6000,
+   "height": 4002,
+   "codec": "mjpeg",
+   "param": {
+    "q": 2
+   },
+   "label": "mjpeg q:v 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-mjpeg-q2.jpg",
+   "file_bytes": 2440769,
+   "pct_of_ceiling": 9.31,
+   "bytes_over_ceiling": -23773631,
+   "under_ceiling": true,
+   "ssim": 0.959892,
+   "ssim_4dp": "0.9599",
+   "ssim_planes": {
+    "R": 0.942499,
+    "G": 0.981358,
+    "B": 0.955819
+   },
+   "floor_met": false,
+   "ref_file": "ref-6000.png",
+   "ref_sha256_prefix": "23145fb1faba5683",
+   "out_sha256": "22d185fe645a7513bb697130d12d6698f477a257aed3579a87f2eee5412fd9bb",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png -c:v mjpeg -q:v 2 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-mjpeg-q2.jpg",
+   "seconds": 0.99
+  },
+  {
+   "id": "6000-mjpeg-q4",
+   "rung": 6000,
+   "long_side": 6000,
+   "height": 4002,
+   "codec": "mjpeg",
+   "param": {
+    "q": 4
+   },
+   "label": "mjpeg q:v 4",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-mjpeg-q4.jpg",
+   "file_bytes": 1573604,
+   "pct_of_ceiling": 6.0,
+   "bytes_over_ceiling": -24640796,
+   "under_ceiling": true,
+   "ssim": 0.954285,
+   "ssim_4dp": "0.9543",
+   "ssim_planes": {
+    "R": 0.935408,
+    "G": 0.977513,
+    "B": 0.949936
+   },
+   "floor_met": false,
+   "ref_file": "ref-6000.png",
+   "ref_sha256_prefix": "23145fb1faba5683",
+   "out_sha256": "13b3f19e0ce2beaecb7cf9804f8d4e714145d839286194f9161502a3de6778b1",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png -c:v mjpeg -q:v 4 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-mjpeg-q4.jpg",
+   "seconds": 0.98
+  },
+  {
+   "id": "6000-mjpeg-q6",
+   "rung": 6000,
+   "long_side": 6000,
+   "height": 4002,
+   "codec": "mjpeg",
+   "param": {
+    "q": 6
+   },
+   "label": "mjpeg q:v 6",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-mjpeg-q6.jpg",
+   "file_bytes": 1236507,
+   "pct_of_ceiling": 4.72,
+   "bytes_over_ceiling": -24977893,
+   "under_ceiling": true,
+   "ssim": 0.948616,
+   "ssim_4dp": "0.9486",
+   "ssim_planes": {
+    "R": 0.929442,
+    "G": 0.972981,
+    "B": 0.943425
+   },
+   "floor_met": false,
+   "ref_file": "ref-6000.png",
+   "ref_sha256_prefix": "23145fb1faba5683",
+   "out_sha256": "2acff7cb8642b8ddeb15ad7776c4d72f602cf299132c6f7c3c2638e35f2c062c",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-6000.png -c:v mjpeg -q:v 6 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/6000-mjpeg-q6.jpg",
+   "seconds": 0.96
+  },
+  {
+   "id": "4000-libwebp-quality80",
+   "rung": 4000,
+   "long_side": 4000,
+   "height": 2668,
+   "codec": "libwebp",
+   "param": {
+    "quality": 80
+   },
+   "label": "webp quality 80",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libwebp-quality80.webp",
+   "file_bytes": 629116,
+   "pct_of_ceiling": 2.4,
+   "bytes_over_ceiling": -25585284,
+   "under_ceiling": true,
+   "ssim": 0.964122,
+   "ssim_4dp": "0.9641",
+   "ssim_planes": {
+    "R": 0.953343,
+    "G": 0.9797,
+    "B": 0.959322
+   },
+   "floor_met": false,
+   "ref_file": "ref-4000.png",
+   "ref_sha256_prefix": "4de269d90c42b7f4",
+   "out_sha256": "6a675a57ba0fd85fb4dc2c2ed308406d9730cf269160dcaaca7364b327d24363",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png -c:v libwebp -quality 80 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libwebp-quality80.webp",
+   "seconds": 1.17
+  },
+  {
+   "id": "4000-libwebp-quality90",
+   "rung": 4000,
+   "long_side": 4000,
+   "height": 2668,
+   "codec": "libwebp",
+   "param": {
+    "quality": 90
+   },
+   "label": "webp quality 90",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libwebp-quality90.webp",
+   "file_bytes": 1028326,
+   "pct_of_ceiling": 3.92,
+   "bytes_over_ceiling": -25186074,
+   "under_ceiling": true,
+   "ssim": 0.970665,
+   "ssim_4dp": "0.9707",
+   "ssim_planes": {
+    "R": 0.960123,
+    "G": 0.984804,
+    "B": 0.967069
+   },
+   "floor_met": false,
+   "ref_file": "ref-4000.png",
+   "ref_sha256_prefix": "4de269d90c42b7f4",
+   "out_sha256": "16e2f3267de8de14f5d0258608678047bc41522565d6e756e4016ac568a294e7",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png -c:v libwebp -quality 90 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libwebp-quality90.webp",
+   "seconds": 1.34
+  },
+  {
+   "id": "4000-libwebp-quality95",
+   "rung": 4000,
+   "long_side": 4000,
+   "height": 2668,
+   "codec": "libwebp",
+   "param": {
+    "quality": 95
+   },
+   "label": "webp quality 95",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libwebp-quality95.webp",
+   "file_bytes": 1642952,
+   "pct_of_ceiling": 6.27,
+   "bytes_over_ceiling": -24571448,
+   "under_ceiling": true,
+   "ssim": 0.973986,
+   "ssim_4dp": "0.9740",
+   "ssim_planes": {
+    "R": 0.964888,
+    "G": 0.986573,
+    "B": 0.970498
+   },
+   "floor_met": false,
+   "ref_file": "ref-4000.png",
+   "ref_sha256_prefix": "4de269d90c42b7f4",
+   "out_sha256": "5469861f8b7cfb803fab9c3bff4ed22b39f65b2b2233c9eee55067b0aa806843",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png -c:v libwebp -quality 95 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libwebp-quality95.webp",
+   "seconds": 1.57
+  },
+  {
+   "id": "4000-libjxl-distance2p0",
+   "rung": 4000,
+   "long_side": 4000,
+   "height": 2668,
+   "codec": "libjxl",
+   "param": {
+    "distance": 2.0
+   },
+   "label": "jxl distance 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libjxl-distance2p0.jxl",
+   "file_bytes": 632096,
+   "pct_of_ceiling": 2.41,
+   "bytes_over_ceiling": -25582304,
+   "under_ceiling": true,
+   "ssim": 0.969251,
+   "ssim_4dp": "0.9693",
+   "ssim_planes": {
+    "R": 0.96055,
+    "G": 0.985253,
+    "B": 0.961951
+   },
+   "floor_met": false,
+   "ref_file": "ref-4000.png",
+   "ref_sha256_prefix": "4de269d90c42b7f4",
+   "out_sha256": "b15c9bd050287a26bb9d821d4b4289a27f59ffb91c96fa72e42a01187709a5e9",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png -c:v libjxl -distance 2 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libjxl-distance2p0.jxl",
+   "seconds": 0.76
+  },
+  {
+   "id": "4000-libjxl-distance1p0",
+   "rung": 4000,
+   "long_side": 4000,
+   "height": 2668,
+   "codec": "libjxl",
+   "param": {
+    "distance": 1.0
+   },
+   "label": "jxl distance 1",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libjxl-distance1p0.jxl",
+   "file_bytes": 997751,
+   "pct_of_ceiling": 3.81,
+   "bytes_over_ceiling": -25216649,
+   "under_ceiling": true,
+   "ssim": 0.975615,
+   "ssim_4dp": "0.9756",
+   "ssim_planes": {
+    "R": 0.967084,
+    "G": 0.989541,
+    "B": 0.970219
+   },
+   "floor_met": false,
+   "ref_file": "ref-4000.png",
+   "ref_sha256_prefix": "4de269d90c42b7f4",
+   "out_sha256": "d4df1a462c51fdc2d8048e6c18ef7f722fa32d697529986f17417d11401cbd40",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png -c:v libjxl -distance 1 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libjxl-distance1p0.jxl",
+   "seconds": 0.8
+  },
+  {
+   "id": "4000-libjxl-distance0p5",
+   "rung": 4000,
+   "long_side": 4000,
+   "height": 2668,
+   "codec": "libjxl",
+   "param": {
+    "distance": 0.5
+   },
+   "label": "jxl distance 0.5",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libjxl-distance0p5.jxl",
+   "file_bytes": 1721247,
+   "pct_of_ceiling": 6.57,
+   "bytes_over_ceiling": -24493153,
+   "under_ceiling": true,
+   "ssim": 0.979627,
+   "ssim_4dp": "0.9796",
+   "ssim_planes": {
+    "R": 0.9725,
+    "G": 0.991705,
+    "B": 0.974676
+   },
+   "floor_met": false,
+   "ref_file": "ref-4000.png",
+   "ref_sha256_prefix": "4de269d90c42b7f4",
+   "out_sha256": "870e2d676ab8e0fdf602c68acd7624b2b584438351ff160a1f455446a8b295e0",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png -c:v libjxl -distance 0.5 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-libjxl-distance0p5.jxl",
+   "seconds": 0.68
+  },
+  {
+   "id": "4000-mjpeg-q2",
+   "rung": 4000,
+   "long_side": 4000,
+   "height": 2668,
+   "codec": "mjpeg",
+   "param": {
+    "q": 2
+   },
+   "label": "mjpeg q:v 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-mjpeg-q2.jpg",
+   "file_bytes": 1303314,
+   "pct_of_ceiling": 4.97,
+   "bytes_over_ceiling": -24911086,
+   "under_ceiling": true,
+   "ssim": 0.972988,
+   "ssim_4dp": "0.9730",
+   "ssim_planes": {
+    "R": 0.962691,
+    "G": 0.986877,
+    "B": 0.969396
+   },
+   "floor_met": false,
+   "ref_file": "ref-4000.png",
+   "ref_sha256_prefix": "4de269d90c42b7f4",
+   "out_sha256": "1238cc325108b372dee2426eac309d40338960e9ffa2eae4e33abbb9f3f10ae1",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png -c:v mjpeg -q:v 2 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-mjpeg-q2.jpg",
+   "seconds": 0.43
+  },
+  {
+   "id": "4000-mjpeg-q4",
+   "rung": 4000,
+   "long_side": 4000,
+   "height": 2668,
+   "codec": "mjpeg",
+   "param": {
+    "q": 4
+   },
+   "label": "mjpeg q:v 4",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-mjpeg-q4.jpg",
+   "file_bytes": 863993,
+   "pct_of_ceiling": 3.3,
+   "bytes_over_ceiling": -25350407,
+   "under_ceiling": true,
+   "ssim": 0.966502,
+   "ssim_4dp": "0.9665",
+   "ssim_planes": {
+    "R": 0.955611,
+    "G": 0.982083,
+    "B": 0.961812
+   },
+   "floor_met": false,
+   "ref_file": "ref-4000.png",
+   "ref_sha256_prefix": "4de269d90c42b7f4",
+   "out_sha256": "eb0d73055f19baad97932c7eb12e84b33787857357ee30bc6aeaa46adc5cd265",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png -c:v mjpeg -q:v 4 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-mjpeg-q4.jpg",
+   "seconds": 0.43
+  },
+  {
+   "id": "4000-mjpeg-q6",
+   "rung": 4000,
+   "long_side": 4000,
+   "height": 2668,
+   "codec": "mjpeg",
+   "param": {
+    "q": 6
+   },
+   "label": "mjpeg q:v 6",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-mjpeg-q6.jpg",
+   "file_bytes": 678060,
+   "pct_of_ceiling": 2.59,
+   "bytes_over_ceiling": -25536340,
+   "under_ceiling": true,
+   "ssim": 0.959747,
+   "ssim_4dp": "0.9597",
+   "ssim_planes": {
+    "R": 0.948763,
+    "G": 0.976653,
+    "B": 0.953826
+   },
+   "floor_met": false,
+   "ref_file": "ref-4000.png",
+   "ref_sha256_prefix": "4de269d90c42b7f4",
+   "out_sha256": "c43d221d7c4a6b10833e94208dbb299f0240be153375b8f85c77ae1ef4945ed5",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-4000.png -c:v mjpeg -q:v 6 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/4000-mjpeg-q6.jpg",
+   "seconds": 0.42
+  },
+  {
+   "id": "3000-libwebp-quality80",
+   "rung": 3000,
+   "long_side": 3000,
+   "height": 2002,
+   "codec": "libwebp",
+   "param": {
+    "quality": 80
+   },
+   "label": "webp quality 80",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libwebp-quality80.webp",
+   "file_bytes": 416424,
+   "pct_of_ceiling": 1.59,
+   "bytes_over_ceiling": -25797976,
+   "under_ceiling": true,
+   "ssim": 0.966612,
+   "ssim_4dp": "0.9666",
+   "ssim_planes": {
+    "R": 0.959086,
+    "G": 0.979884,
+    "B": 0.960866
+   },
+   "floor_met": false,
+   "ref_file": "ref-3000.png",
+   "ref_sha256_prefix": "dae73bee51502f86",
+   "out_sha256": "bc113a738376d04e5b3e86b7f1790de9b089fd092de7c380f54f345a6981273b",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png -c:v libwebp -quality 80 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libwebp-quality80.webp",
+   "seconds": 0.7
+  },
+  {
+   "id": "3000-libwebp-quality90",
+   "rung": 3000,
+   "long_side": 3000,
+   "height": 2002,
+   "codec": "libwebp",
+   "param": {
+    "quality": 90
+   },
+   "label": "webp quality 90",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libwebp-quality90.webp",
+   "file_bytes": 686672,
+   "pct_of_ceiling": 2.62,
+   "bytes_over_ceiling": -25527728,
+   "under_ceiling": true,
+   "ssim": 0.974202,
+   "ssim_4dp": "0.9742",
+   "ssim_planes": {
+    "R": 0.9667,
+    "G": 0.986046,
+    "B": 0.969861
+   },
+   "floor_met": false,
+   "ref_file": "ref-3000.png",
+   "ref_sha256_prefix": "dae73bee51502f86",
+   "out_sha256": "cf8a7cbb3148d9b81ee86aaeddda0a31b9898e3b3739af111061345a2cbf9191",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png -c:v libwebp -quality 90 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libwebp-quality90.webp",
+   "seconds": 0.82
+  },
+  {
+   "id": "3000-libwebp-quality95",
+   "rung": 3000,
+   "long_side": 3000,
+   "height": 2002,
+   "codec": "libwebp",
+   "param": {
+    "quality": 95
+   },
+   "label": "webp quality 95",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libwebp-quality95.webp",
+   "file_bytes": 1010692,
+   "pct_of_ceiling": 3.86,
+   "bytes_over_ceiling": -25203708,
+   "under_ceiling": true,
+   "ssim": 0.977493,
+   "ssim_4dp": "0.9775",
+   "ssim_planes": {
+    "R": 0.970466,
+    "G": 0.988038,
+    "B": 0.973975
+   },
+   "floor_met": false,
+   "ref_file": "ref-3000.png",
+   "ref_sha256_prefix": "dae73bee51502f86",
+   "out_sha256": "290f741665acc8f9e89e50d13b6f2da5327aa4d4dfea95754fa79cc1be0813f1",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png -c:v libwebp -quality 95 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libwebp-quality95.webp",
+   "seconds": 0.93
+  },
+  {
+   "id": "3000-libjxl-distance2p0",
+   "rung": 3000,
+   "long_side": 3000,
+   "height": 2002,
+   "codec": "libjxl",
+   "param": {
+    "distance": 2.0
+   },
+   "label": "jxl distance 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libjxl-distance2p0.jxl",
+   "file_bytes": 402009,
+   "pct_of_ceiling": 1.53,
+   "bytes_over_ceiling": -25812391,
+   "under_ceiling": true,
+   "ssim": 0.972245,
+   "ssim_4dp": "0.9722",
+   "ssim_planes": {
+    "R": 0.967049,
+    "G": 0.986055,
+    "B": 0.96363
+   },
+   "floor_met": false,
+   "ref_file": "ref-3000.png",
+   "ref_sha256_prefix": "dae73bee51502f86",
+   "out_sha256": "899e5c78acb2bf20cd116a15a496d95fe677f2e885761063df2861f8f5612580",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png -c:v libjxl -distance 2 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libjxl-distance2p0.jxl",
+   "seconds": 0.46
+  },
+  {
+   "id": "3000-libjxl-distance1p0",
+   "rung": 3000,
+   "long_side": 3000,
+   "height": 2002,
+   "codec": "libjxl",
+   "param": {
+    "distance": 1.0
+   },
+   "label": "jxl distance 1",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libjxl-distance1p0.jxl",
+   "file_bytes": 630638,
+   "pct_of_ceiling": 2.41,
+   "bytes_over_ceiling": -25583762,
+   "under_ceiling": true,
+   "ssim": 0.979437,
+   "ssim_4dp": "0.9794",
+   "ssim_planes": {
+    "R": 0.973893,
+    "G": 0.99094,
+    "B": 0.973479
+   },
+   "floor_met": false,
+   "ref_file": "ref-3000.png",
+   "ref_sha256_prefix": "dae73bee51502f86",
+   "out_sha256": "2f68d25358a2be842f5acc00dadba6a47ef181d6db0654f64988c30c922b969f",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png -c:v libjxl -distance 1 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libjxl-distance1p0.jxl",
+   "seconds": 0.45
+  },
+  {
+   "id": "3000-libjxl-distance0p5",
+   "rung": 3000,
+   "long_side": 3000,
+   "height": 2002,
+   "codec": "libjxl",
+   "param": {
+    "distance": 0.5
+   },
+   "label": "jxl distance 0.5",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libjxl-distance0p5.jxl",
+   "file_bytes": 1028271,
+   "pct_of_ceiling": 3.92,
+   "bytes_over_ceiling": -25186129,
+   "under_ceiling": true,
+   "ssim": 0.983552,
+   "ssim_4dp": "0.9836",
+   "ssim_planes": {
+    "R": 0.978253,
+    "G": 0.993086,
+    "B": 0.979316
+   },
+   "floor_met": true,
+   "ref_file": "ref-3000.png",
+   "ref_sha256_prefix": "dae73bee51502f86",
+   "out_sha256": "8f5bec1bcccd9fbd80d40f360e44ce8c823fdec62b6d92fd6ea892932e934dd1",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png -c:v libjxl -distance 0.5 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-libjxl-distance0p5.jxl",
+   "seconds": 0.39
+  },
+  {
+   "id": "3000-mjpeg-q2",
+   "rung": 3000,
+   "long_side": 3000,
+   "height": 2002,
+   "codec": "mjpeg",
+   "param": {
+    "q": 2
+   },
+   "label": "mjpeg q:v 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-mjpeg-q2.jpg",
+   "file_bytes": 832316,
+   "pct_of_ceiling": 3.18,
+   "bytes_over_ceiling": -25382084,
+   "under_ceiling": true,
+   "ssim": 0.976293,
+   "ssim_4dp": "0.9763",
+   "ssim_planes": {
+    "R": 0.968725,
+    "G": 0.987936,
+    "B": 0.972217
+   },
+   "floor_met": false,
+   "ref_file": "ref-3000.png",
+   "ref_sha256_prefix": "dae73bee51502f86",
+   "out_sha256": "4076490452f73dab8be8453fbfe2a3b10d8bd5d39f2fb94a68ccb7bf35867498",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png -c:v mjpeg -q:v 2 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-mjpeg-q2.jpg",
+   "seconds": 0.25
+  },
+  {
+   "id": "3000-mjpeg-q4",
+   "rung": 3000,
+   "long_side": 3000,
+   "height": 2002,
+   "codec": "mjpeg",
+   "param": {
+    "q": 4
+   },
+   "label": "mjpeg q:v 4",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-mjpeg-q4.jpg",
+   "file_bytes": 554236,
+   "pct_of_ceiling": 2.11,
+   "bytes_over_ceiling": -25660164,
+   "under_ceiling": true,
+   "ssim": 0.968867,
+   "ssim_4dp": "0.9689",
+   "ssim_planes": {
+    "R": 0.961053,
+    "G": 0.982418,
+    "B": 0.963131
+   },
+   "floor_met": false,
+   "ref_file": "ref-3000.png",
+   "ref_sha256_prefix": "dae73bee51502f86",
+   "out_sha256": "488f10539c6e49e3aa42b744ed5225feafa2cb94835ebc20bdd75c4628e15ec4",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png -c:v mjpeg -q:v 4 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-mjpeg-q4.jpg",
+   "seconds": 0.25
+  },
+  {
+   "id": "3000-mjpeg-q6",
+   "rung": 3000,
+   "long_side": 3000,
+   "height": 2002,
+   "codec": "mjpeg",
+   "param": {
+    "q": 6
+   },
+   "label": "mjpeg q:v 6",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-mjpeg-q6.jpg",
+   "file_bytes": 437167,
+   "pct_of_ceiling": 1.67,
+   "bytes_over_ceiling": -25777233,
+   "under_ceiling": true,
+   "ssim": 0.961414,
+   "ssim_4dp": "0.9614",
+   "ssim_planes": {
+    "R": 0.953548,
+    "G": 0.976396,
+    "B": 0.954297
+   },
+   "floor_met": false,
+   "ref_file": "ref-3000.png",
+   "ref_sha256_prefix": "dae73bee51502f86",
+   "out_sha256": "cd739b114092bfb9645c2bb4021afbea607603ab3da05b28b066d12be2775a7e",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-3000.png -c:v mjpeg -q:v 6 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/3000-mjpeg-q6.jpg",
+   "seconds": 0.25
+  },
+  {
+   "id": "2400-libwebp-quality80",
+   "rung": 2400,
+   "long_side": 2400,
+   "height": 1600,
+   "codec": "libwebp",
+   "param": {
+    "quality": 80
+   },
+   "label": "webp quality 80",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libwebp-quality80.webp",
+   "file_bytes": 298374,
+   "pct_of_ceiling": 1.14,
+   "bytes_over_ceiling": -25916026,
+   "under_ceiling": true,
+   "ssim": 0.96706,
+   "ssim_4dp": "0.9671",
+   "ssim_planes": {
+    "R": 0.961931,
+    "G": 0.979398,
+    "B": 0.959851
+   },
+   "floor_met": false,
+   "ref_file": "ref-2400.png",
+   "ref_sha256_prefix": "63ee62b77883a01e",
+   "out_sha256": "ac7f45983ebf837db1e096698ddcf40ce4d97e3f8b41f6c0f1824916f9d0b20e",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png -c:v libwebp -quality 80 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libwebp-quality80.webp",
+   "seconds": 0.48
+  },
+  {
+   "id": "2400-libwebp-quality90",
+   "rung": 2400,
+   "long_side": 2400,
+   "height": 1600,
+   "codec": "libwebp",
+   "param": {
+    "quality": 90
+   },
+   "label": "webp quality 90",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libwebp-quality90.webp",
+   "file_bytes": 485736,
+   "pct_of_ceiling": 1.85,
+   "bytes_over_ceiling": -25728664,
+   "under_ceiling": true,
+   "ssim": 0.975557,
+   "ssim_4dp": "0.9756",
+   "ssim_planes": {
+    "R": 0.970231,
+    "G": 0.986314,
+    "B": 0.970126
+   },
+   "floor_met": false,
+   "ref_file": "ref-2400.png",
+   "ref_sha256_prefix": "63ee62b77883a01e",
+   "out_sha256": "cbf882b50d513392810f61800aee063a4f6611b3f1c84e2d174e2fb39c52851e",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png -c:v libwebp -quality 90 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libwebp-quality90.webp",
+   "seconds": 0.55
+  },
+  {
+   "id": "2400-libwebp-quality95",
+   "rung": 2400,
+   "long_side": 2400,
+   "height": 1600,
+   "codec": "libwebp",
+   "param": {
+    "quality": 95
+   },
+   "label": "webp quality 95",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libwebp-quality95.webp",
+   "file_bytes": 700312,
+   "pct_of_ceiling": 2.67,
+   "bytes_over_ceiling": -25514088,
+   "under_ceiling": true,
+   "ssim": 0.979361,
+   "ssim_4dp": "0.9794",
+   "ssim_planes": {
+    "R": 0.974219,
+    "G": 0.988812,
+    "B": 0.975051
+   },
+   "floor_met": false,
+   "ref_file": "ref-2400.png",
+   "ref_sha256_prefix": "63ee62b77883a01e",
+   "out_sha256": "08fff1849d5cbbb1ca143eae6535d310ec923cf2755ba311a3369388f7540299",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png -c:v libwebp -quality 95 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libwebp-quality95.webp",
+   "seconds": 0.62
+  },
+  {
+   "id": "2400-libjxl-distance2p0",
+   "rung": 2400,
+   "long_side": 2400,
+   "height": 1600,
+   "codec": "libjxl",
+   "param": {
+    "distance": 2.0
+   },
+   "label": "jxl distance 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libjxl-distance2p0.jxl",
+   "file_bytes": 282055,
+   "pct_of_ceiling": 1.08,
+   "bytes_over_ceiling": -25932345,
+   "under_ceiling": true,
+   "ssim": 0.973113,
+   "ssim_4dp": "0.9731",
+   "ssim_planes": {
+    "R": 0.970616,
+    "G": 0.986164,
+    "B": 0.96256
+   },
+   "floor_met": false,
+   "ref_file": "ref-2400.png",
+   "ref_sha256_prefix": "63ee62b77883a01e",
+   "out_sha256": "ffb3360ab2b129a4d88b851da3b02ca06c24f556bd2c3a7ca0aee5afd5a48db2",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png -c:v libjxl -distance 2 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libjxl-distance2p0.jxl",
+   "seconds": 0.34
+  },
+  {
+   "id": "2400-libjxl-distance1p0",
+   "rung": 2400,
+   "long_side": 2400,
+   "height": 1600,
+   "codec": "libjxl",
+   "param": {
+    "distance": 1.0
+   },
+   "label": "jxl distance 1",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libjxl-distance1p0.jxl",
+   "file_bytes": 440125,
+   "pct_of_ceiling": 1.68,
+   "bytes_over_ceiling": -25774275,
+   "under_ceiling": true,
+   "ssim": 0.981093,
+   "ssim_4dp": "0.9811",
+   "ssim_planes": {
+    "R": 0.977883,
+    "G": 0.991582,
+    "B": 0.973813
+   },
+   "floor_met": true,
+   "ref_file": "ref-2400.png",
+   "ref_sha256_prefix": "63ee62b77883a01e",
+   "out_sha256": "5e03d6dcee91dc2692f5ea8a960c0b9d754f0441c12900a1a8fb425d9242fcb0",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png -c:v libjxl -distance 1 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libjxl-distance1p0.jxl",
+   "seconds": 0.33
+  },
+  {
+   "id": "2400-libjxl-distance0p5",
+   "rung": 2400,
+   "long_side": 2400,
+   "height": 1600,
+   "codec": "libjxl",
+   "param": {
+    "distance": 0.5
+   },
+   "label": "jxl distance 0.5",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libjxl-distance0p5.jxl",
+   "file_bytes": 696402,
+   "pct_of_ceiling": 2.66,
+   "bytes_over_ceiling": -25517998,
+   "under_ceiling": true,
+   "ssim": 0.985594,
+   "ssim_4dp": "0.9856",
+   "ssim_planes": {
+    "R": 0.981975,
+    "G": 0.993884,
+    "B": 0.980922
+   },
+   "floor_met": true,
+   "ref_file": "ref-2400.png",
+   "ref_sha256_prefix": "63ee62b77883a01e",
+   "out_sha256": "ecad263f7b185b64bee94ccb685b1db2c041b4ada76437c1b9b04f8f5f03d11a",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png -c:v libjxl -distance 0.5 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-libjxl-distance0p5.jxl",
+   "seconds": 0.28
+  },
+  {
+   "id": "2400-mjpeg-q2",
+   "rung": 2400,
+   "long_side": 2400,
+   "height": 1600,
+   "codec": "mjpeg",
+   "param": {
+    "q": 2
+   },
+   "label": "mjpeg q:v 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-mjpeg-q2.jpg",
+   "file_bytes": 581962,
+   "pct_of_ceiling": 2.22,
+   "bytes_over_ceiling": -25632438,
+   "under_ceiling": true,
+   "ssim": 0.977632,
+   "ssim_4dp": "0.9776",
+   "ssim_planes": {
+    "R": 0.972161,
+    "G": 0.988266,
+    "B": 0.972469
+   },
+   "floor_met": false,
+   "ref_file": "ref-2400.png",
+   "ref_sha256_prefix": "63ee62b77883a01e",
+   "out_sha256": "b4dc03a7192fc8bbcc432dee337414506f65b7020fb663fb3521be2504dcb83a",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png -c:v mjpeg -q:v 2 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-mjpeg-q2.jpg",
+   "seconds": 0.17
+  },
+  {
+   "id": "2400-mjpeg-q4",
+   "rung": 2400,
+   "long_side": 2400,
+   "height": 1600,
+   "codec": "mjpeg",
+   "param": {
+    "q": 4
+   },
+   "label": "mjpeg q:v 4",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-mjpeg-q4.jpg",
+   "file_bytes": 386288,
+   "pct_of_ceiling": 1.47,
+   "bytes_over_ceiling": -25828112,
+   "under_ceiling": true,
+   "ssim": 0.969209,
+   "ssim_4dp": "0.9692",
+   "ssim_planes": {
+    "R": 0.963629,
+    "G": 0.981972,
+    "B": 0.962026
+   },
+   "floor_met": false,
+   "ref_file": "ref-2400.png",
+   "ref_sha256_prefix": "63ee62b77883a01e",
+   "out_sha256": "c86f0e2437a802821d52f9b49d61344a6ef5ad9ab21f79ba829bc30df4e31d3f",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png -c:v mjpeg -q:v 4 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-mjpeg-q4.jpg",
+   "seconds": 0.16
+  },
+  {
+   "id": "2400-mjpeg-q6",
+   "rung": 2400,
+   "long_side": 2400,
+   "height": 1600,
+   "codec": "mjpeg",
+   "param": {
+    "q": 6
+   },
+   "label": "mjpeg q:v 6",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-mjpeg-q6.jpg",
+   "file_bytes": 305548,
+   "pct_of_ceiling": 1.17,
+   "bytes_over_ceiling": -25908852,
+   "under_ceiling": true,
+   "ssim": 0.961017,
+   "ssim_4dp": "0.9610",
+   "ssim_planes": {
+    "R": 0.955477,
+    "G": 0.975447,
+    "B": 0.952128
+   },
+   "floor_met": false,
+   "ref_file": "ref-2400.png",
+   "ref_sha256_prefix": "63ee62b77883a01e",
+   "out_sha256": "f5d0f7e9c7cce20dda1db85b8aeeb0006de3be396cc6eb17806659679242e2f1",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-2400.png -c:v mjpeg -q:v 6 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/2400-mjpeg-q6.jpg",
+   "seconds": 0.16
+  },
+  {
+   "id": "1600-libwebp-quality80",
+   "rung": 1600,
+   "long_side": 1600,
+   "height": 1068,
+   "codec": "libwebp",
+   "param": {
+    "quality": 80
+   },
+   "label": "webp quality 80",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libwebp-quality80.webp",
+   "file_bytes": 163842,
+   "pct_of_ceiling": 0.63,
+   "bytes_over_ceiling": -26050558,
+   "under_ceiling": true,
+   "ssim": 0.965689,
+   "ssim_4dp": "0.9657",
+   "ssim_planes": {
+    "R": 0.964588,
+    "G": 0.978041,
+    "B": 0.954438
+   },
+   "floor_met": false,
+   "ref_file": "ref-1600.png",
+   "ref_sha256_prefix": "bd05ff3095b8d7f1",
+   "out_sha256": "0116f0a4fed112cede76c850cd6cc164ff46322b3a7c0bf443bf34861b51dfaf",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png -c:v libwebp -quality 80 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libwebp-quality80.webp",
+   "seconds": 0.24
+  },
+  {
+   "id": "1600-libwebp-quality90",
+   "rung": 1600,
+   "long_side": 1600,
+   "height": 1068,
+   "codec": "libwebp",
+   "param": {
+    "quality": 90
+   },
+   "label": "webp quality 90",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libwebp-quality90.webp",
+   "file_bytes": 256566,
+   "pct_of_ceiling": 0.98,
+   "bytes_over_ceiling": -25957834,
+   "under_ceiling": true,
+   "ssim": 0.975475,
+   "ssim_4dp": "0.9755",
+   "ssim_planes": {
+    "R": 0.97381,
+    "G": 0.986049,
+    "B": 0.966566
+   },
+   "floor_met": false,
+   "ref_file": "ref-1600.png",
+   "ref_sha256_prefix": "bd05ff3095b8d7f1",
+   "out_sha256": "3dc6e357729e90851cf8b70358eaf4244482fa32b3f0dd68441539ad352a3d83",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png -c:v libwebp -quality 90 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libwebp-quality90.webp",
+   "seconds": 0.27
+  },
+  {
+   "id": "1600-libwebp-quality95",
+   "rung": 1600,
+   "long_side": 1600,
+   "height": 1068,
+   "codec": "libwebp",
+   "param": {
+    "quality": 95
+   },
+   "label": "webp quality 95",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libwebp-quality95.webp",
+   "file_bytes": 356070,
+   "pct_of_ceiling": 1.36,
+   "bytes_over_ceiling": -25858330,
+   "under_ceiling": true,
+   "ssim": 0.980149,
+   "ssim_4dp": "0.9801",
+   "ssim_planes": {
+    "R": 0.978648,
+    "G": 0.989212,
+    "B": 0.972588
+   },
+   "floor_met": true,
+   "ref_file": "ref-1600.png",
+   "ref_sha256_prefix": "bd05ff3095b8d7f1",
+   "out_sha256": "4788467a37fb14ccb8fa4910b5b49221867949234aaa4f2f0024c9bf0ef0504b",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png -c:v libwebp -quality 95 -compression_level 6 -pix_fmt bgra -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libwebp-quality95.webp",
+   "seconds": 0.3
+  },
+  {
+   "id": "1600-libjxl-distance2p0",
+   "rung": 1600,
+   "long_side": 1600,
+   "height": 1068,
+   "codec": "libjxl",
+   "param": {
+    "distance": 2.0
+   },
+   "label": "jxl distance 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libjxl-distance2p0.jxl",
+   "file_bytes": 147872,
+   "pct_of_ceiling": 0.56,
+   "bytes_over_ceiling": -26066528,
+   "under_ceiling": true,
+   "ssim": 0.971928,
+   "ssim_4dp": "0.9719",
+   "ssim_planes": {
+    "R": 0.974503,
+    "G": 0.985448,
+    "B": 0.955831
+   },
+   "floor_met": false,
+   "ref_file": "ref-1600.png",
+   "ref_sha256_prefix": "bd05ff3095b8d7f1",
+   "out_sha256": "b4b8c67db303be572da0a558db9e6af2280effe3681a1c3fab5bb07bf64f6e14",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png -c:v libjxl -distance 2 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libjxl-distance2p0.jxl",
+   "seconds": 0.16
+  },
+  {
+   "id": "1600-libjxl-distance1p0",
+   "rung": 1600,
+   "long_side": 1600,
+   "height": 1068,
+   "codec": "libjxl",
+   "param": {
+    "distance": 1.0
+   },
+   "label": "jxl distance 1",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libjxl-distance1p0.jxl",
+   "file_bytes": 230583,
+   "pct_of_ceiling": 0.88,
+   "bytes_over_ceiling": -25983817,
+   "under_ceiling": true,
+   "ssim": 0.982023,
+   "ssim_4dp": "0.9820",
+   "ssim_planes": {
+    "R": 0.983185,
+    "G": 0.992024,
+    "B": 0.97086
+   },
+   "floor_met": true,
+   "ref_file": "ref-1600.png",
+   "ref_sha256_prefix": "bd05ff3095b8d7f1",
+   "out_sha256": "9752adf884848ff918c2bf424a74c899affca0b9aaaa5fa75d34e7c4ca280054",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png -c:v libjxl -distance 1 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libjxl-distance1p0.jxl",
+   "seconds": 0.17
+  },
+  {
+   "id": "1600-libjxl-distance0p5",
+   "rung": 1600,
+   "long_side": 1600,
+   "height": 1068,
+   "codec": "libjxl",
+   "param": {
+    "distance": 0.5
+   },
+   "label": "jxl distance 0.5",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libjxl-distance0p5.jxl",
+   "file_bytes": 362624,
+   "pct_of_ceiling": 1.38,
+   "bytes_over_ceiling": -25851776,
+   "under_ceiling": true,
+   "ssim": 0.987632,
+   "ssim_4dp": "0.9876",
+   "ssim_planes": {
+    "R": 0.987697,
+    "G": 0.994761,
+    "B": 0.980436
+   },
+   "floor_met": true,
+   "ref_file": "ref-1600.png",
+   "ref_sha256_prefix": "bd05ff3095b8d7f1",
+   "out_sha256": "b61d850041869df9bda64fe541e851e00a5797865f30e4f11be3aa964b2187ce",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png -c:v libjxl -distance 0.5 -effort 7 -pix_fmt rgb24 -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-libjxl-distance0p5.jxl",
+   "seconds": 0.14
+  },
+  {
+   "id": "1600-mjpeg-q2",
+   "rung": 1600,
+   "long_side": 1600,
+   "height": 1068,
+   "codec": "mjpeg",
+   "param": {
+    "q": 2
+   },
+   "label": "mjpeg q:v 2",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-mjpeg-q2.jpg",
+   "file_bytes": 307631,
+   "pct_of_ceiling": 1.17,
+   "bytes_over_ceiling": -25906769,
+   "under_ceiling": true,
+   "ssim": 0.978162,
+   "ssim_4dp": "0.9782",
+   "ssim_planes": {
+    "R": 0.976515,
+    "G": 0.988108,
+    "B": 0.969862
+   },
+   "floor_met": false,
+   "ref_file": "ref-1600.png",
+   "ref_sha256_prefix": "bd05ff3095b8d7f1",
+   "out_sha256": "f586e434241db1ebdbac846cdb9501e4f900a9ff80c82273c701b8a80b988428",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png -c:v mjpeg -q:v 2 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-mjpeg-q2.jpg",
+   "seconds": 0.09
+  },
+  {
+   "id": "1600-mjpeg-q4",
+   "rung": 1600,
+   "long_side": 1600,
+   "height": 1068,
+   "codec": "mjpeg",
+   "param": {
+    "q": 4
+   },
+   "label": "mjpeg q:v 4",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-mjpeg-q4.jpg",
+   "file_bytes": 204235,
+   "pct_of_ceiling": 0.78,
+   "bytes_over_ceiling": -26010165,
+   "under_ceiling": true,
+   "ssim": 0.967347,
+   "ssim_4dp": "0.9673",
+   "ssim_planes": {
+    "R": 0.96591,
+    "G": 0.980148,
+    "B": 0.955981
+   },
+   "floor_met": false,
+   "ref_file": "ref-1600.png",
+   "ref_sha256_prefix": "bd05ff3095b8d7f1",
+   "out_sha256": "bc514e84b39cfa57ec1981f188627f8b843174ea2f447d92b7e4f23a3da2ee91",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png -c:v mjpeg -q:v 4 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-mjpeg-q4.jpg",
+   "seconds": 0.08
+  },
+  {
+   "id": "1600-mjpeg-q6",
+   "rung": 1600,
+   "long_side": 1600,
+   "height": 1068,
+   "codec": "mjpeg",
+   "param": {
+    "q": 6
+   },
+   "label": "mjpeg q:v 6",
+   "file": "/home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-mjpeg-q6.jpg",
+   "file_bytes": 160182,
+   "pct_of_ceiling": 0.61,
+   "bytes_over_ceiling": -26054218,
+   "under_ceiling": true,
+   "ssim": 0.957069,
+   "ssim_4dp": "0.9571",
+   "ssim_planes": {
+    "R": 0.955934,
+    "G": 0.972307,
+    "B": 0.942965
+   },
+   "floor_met": false,
+   "ref_file": "ref-1600.png",
+   "ref_sha256_prefix": "bd05ff3095b8d7f1",
+   "out_sha256": "4d3d8292e4f03f388234777e687579c167de86d53c8b891be61f1b7fcc0192f9",
+   "encode_command": "/home/charles/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg -hide_banner -loglevel error -y -i /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/refs/ref-1600.png -c:v mjpeg -q:v 6 -pix_fmt yuvj420p -frames:v 1 /home/charles/Obsidian/Enterprise/Hermes/Runs/ir06-28mib-2026-12-01/enc/1600-mjpeg-q6.jpg",
+   "seconds": 0.08
+  }
+ ],
+ "determinism": {
+  "point": "3000-libjxl-distance0p5",
+  "first_sha256": "8f5bec1bcccd9fbd80d40f360e44ce8c823fdec62b6d92fd6ea892932e934dd1",
+  "rerun_sha256": "8f5bec1bcccd9fbd80d40f360e44ce8c823fdec62b6d92fd6ea892932e934dd1",
+  "byte_identical": true,
+  "first_bytes": 1028271,
+  "rerun_bytes": 1028271,
+  "second_ssim": 0.983552
+ },
+ "verdict": {
+  "code": "ENCODE_BELOW_CEILING",
+  "basis": "6 of 45 points are at or below 26214400 B with SSIM >= 0.98. The largest such long side is 3000 px (jxl distance 0.5) at 1028271 B, 3.92% of the ceiling, SSIM 0.9836.",
+  "passing_points": 6,
+  "points_under_ceiling": 45,
+  "points_scored": 45,
+  "deploy_rule": {
+   "long_side_px": 3000,
+   "codec": "libjxl",
+   "label": "jxl distance 0.5",
+   "param": {
+    "distance": 0.5
+   },
+   "file_bytes": 1028271,
+   "pct_of_ceiling": 3.92,
+   "ssim": "0.9836",
+   "height_px": 2002,
+   "command": "ffmpeg -i source.jpg -vf scale=3000:-2:flags=lanczos -frames:v 1 ref-3000.png && ffmpeg -i <RUN>/refs/ref-3000.png -c:v libjxl -distance 0.5 -effort 7 -pix_fmt rgb24 -frames:v 1 <RUN>/enc/3000-libjxl-distance0p5.jxl"
+  },
+  "changes_cloudflare_row": true
+ }
+}

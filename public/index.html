@@ -37,8 +37,26 @@
 <p>Each topic page gives the current verdict first. The evidence follows it: vendor documents, papers, or output from tests on this machine. The coverage is a snapshot, not a completion checklist.</p>
 
 <section class="findings-strip" id="coverage" aria-labelledby="latest">
-<h2 id="latest">Latest verified findings <span class="asof">30 Nov 2026</span></h2>
+<h2 id="latest">Latest verified findings <span class="asof">1 Dec 2026</span></h2>
 <ol>
+<li class="finding">
+<span class="finding-date"><time datetime="2026-12-01">1 Dec</time></span>
+<span class="finding-body"><a href="hosting.html#asset-ceiling">Cloudflare&rsquo;s last binding limit falls to a re-encode</a>
+<p>The 28&nbsp;MiB asset that failed the 25&nbsp;MiB per-file ceiling re-encodes to 3,000&nbsp;px JPEG XL in 1,028,271&nbsp;B at SSIM 0.9836. That is 3.92% of the ceiling. No published Cloudflare limit for this workload now binds.</p></span>
+<span class="finding-metric">3.92%</span>
+</li>
+<li class="finding">
+<span class="finding-date"><time datetime="2026-12-01">1 Dec</time></span>
+<span class="finding-body"><a href="rhetoric-models.html#vua-donorpos68">Word class does not explain the crossing-word effect</a>
+<p>A donor word matched on gold part of speech as well as length and frequency still lands between the neutral key and the real crossing word. Neither interval excludes zero (content term &minus;0.00256, CI &minus;0.00578 to 0.00089).</p></span>
+<span class="finding-metric">&minus;0.0026</span>
+</li>
+<li class="finding">
+<span class="finding-date"><time datetime="2026-12-01">1 Dec</time></span>
+<span class="finding-body"><a href="autonomous-agents.html#session-retrieval-depth">Two more ranking rules leave session recall at 13 of 15</a>
+<p>A coverage floor restores precision and pays for it in recall (11/15). A depth-aware ordering changes nothing: it reproduces the published F2 list on 15 of 15 probes. Ordering cannot create coverage a message does not have.</p></span>
+<span class="finding-metric">13 / 15</span>
+</li>
 <li class="finding">
 <span class="finding-date"><time datetime="2026-11-30">30 Nov</time></span>
 <span class="finding-body"><a href="hosting.html#agreements">On the free tier, eligibility decides Vercel — not quota</a>
@@ -54,14 +72,8 @@
 <li class="finding">
 <span class="finding-date"><time datetime="2026-11-29">29 Nov</time></span>
 <span class="finding-body"><a href="hosting.html#heavy-workload">A heavier hosting workload breaks all three free tiers</a>
-<p>At 250,000 views and 693.7&nbsp;GB of egress, Cloudflare, Netlify and Vercel each exceed a named limit. Cloudflare fails at deploy time, before any traffic.</p></span>
+<p>At 250,000 views and 693.7&nbsp;GB of egress, Cloudflare, Netlify and Vercel each exceed a named limit. Cloudflare&rsquo;s failure was the 28&nbsp;MiB file; that one is now cleared by re-encoding.</p></span>
 <span class="finding-metric">693.7&nbsp;GB</span>
-</li>
-<li class="finding">
-<span class="finding-date"><time datetime="2026-11-29">29 Nov</time></span>
-<span class="finding-body"><a href="autonomous-agents.html#session-retrieval">Firsthand session-search benchmark on real history</a>
-<p>Seventeen probes against the Hermes message store gave 67% lexical recall@10. Most successes came from the any-term fallback. Vector retrieval is still untested.</p></span>
-<span class="finding-metric">67%</span>
 </li>
 </ol>
 </section>
@@ -109,10 +121,10 @@
 
 <article class="topic-card" data-domain="models" data-tier="executed paper">
 <h3><a href="autonomous-agents.html">Autonomous agents</a></h3>
-<p class="card-meta"><span class="badge badge--pass">Executed locally</span><span class="badge badge--open">Paper audit</span><time datetime="2026-11-29">29 Nov 2026</time></p>
-<p class="card-finding">Documentation and local checks distinguish profiles, gateway scheduling and session retrieval. The page audits two Strategic Verification papers against their own tables. v1 is explicitly illustrative. The later v2 does report the missing no-verifier arm.</p>
-<p class="card-metric">67% <span>lexical recall@10 across 17 real-history probes</span></p>
-<p class="card-open"><b>Open question</b>Can Hermes produce independently accepted work across two weeks and recover after an outage? The pilot is proposed, not started.</p>
+<p class="card-meta"><span class="badge badge--pass">Executed locally</span><span class="badge badge--open">Paper audit</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+<p class="card-finding">Session search was tested four times on the same frozen probes. A lexical fix lifted recall@10 from 10 of 15 to 13 of 15. A gate kept that recall and lost precision. A coverage floor bought the precision back and dropped recall to 11 of 15. A depth-aware ordering reproduced the published list exactly. Two Strategic Verification papers are also audited against their own tables.</p>
+<p class="card-metric">13 / 15 <span>recall@10 after the coverage-gated trigram retry; later rules changed nothing</span></p>
+<p class="card-open"><b>Open question</b>Can a weighted depth key (IDF or rare-term bonus) recover the low-coverage probes, or does that need a semantic pool? The verification pilot is proposed, not started.</p>
 </article>
 
 <article class="topic-card" data-domain="models" data-tier="executed">
@@ -140,10 +152,10 @@
 
 <article class="topic-card" data-domain="language" data-tier="executed paper">
 <h3><a href="rhetoric-models.html">AI for rhetorical analysis</a></h3>
-<p class="card-meta"><span class="badge badge--pass">Executed locally</span><span class="badge badge--open">Paper audit</span><time datetime="2026-11-29">29 Nov 2026</time></p>
-<p class="card-finding">Adjacent-word models trailed the fixed lookup on the VUA holdout. Matched windows show that one word adds +0.026 F1. They also show that two words add nothing more. The published epanaphora advantage did not reproduce on a constructed double-annotated holdout.</p>
+<p class="card-meta"><span class="badge badge--pass">Executed locally</span><span class="badge badge--open">Paper audit</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+<p class="card-finding">Adjacent-word models trailed the fixed lookup on the VUA holdout. Matched windows show that one word adds +0.026 F1 and two add nothing more. A balanced poslemma model beats the lookup under 68-document cross-validation. The crossing-word effect survives punctuation removal and does not come from word class: a POS-matched donor lands between the neutral key and the real word.</p>
 <p class="card-metric">0.528 <span>balanced poslemma F1, 68-doc cross-validation, against 0.426 lookup</span></p>
-<p class="card-open"><b>Open question</b>The chiasmus test gold <em>is</em> published in the same repository. Can the Table 7 scores be replicated exactly against it? Does a human spot-check confirm the constructed epanaphora labels?</p>
+<p class="card-open"><b>Open question</b>The chiasmus test gold <em>is</em> published in the same repository. Can the Table 7 scores be replicated exactly against it? Does a second corpus reproduce the crossing-word effect?</p>
 </article>
 
 </div>
@@ -186,10 +198,10 @@
 
 <article class="topic-card" data-domain="business" data-tier="docs">
 <h3><a href="hosting.html">Web hosting for AI content</a></h3>
-<p class="card-meta"><span class="badge">Primary docs</span><time datetime="2026-11-30">30 Nov 2026</time></p>
-<p class="card-finding">The page costs two named AI-content workloads against Cloudflare Pages + Workers, Netlify and Vercel. The costs come from each host&rsquo;s own documentation. On the heavy workload all three exceed a named limit. The agreements then decide eligibility. Vercel limits Hobby to non-commercial use.</p>
-<p class="card-metric">$9/mo <span>Netlify Personal, the real floor for the light workload</span></p>
-<p class="card-open"><b>Open question</b>Do measured CPU time and peak memory for a real endpoint fit under the Cloudflare 10&nbsp;ms and 128&nbsp;MB limits? Or does per-request compute keep even the paid Workers plan out of reach?</p>
+<p class="card-meta"><span class="badge">Primary docs</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+<p class="card-finding">The page costs two named AI-content workloads against Cloudflare Pages + Workers, Netlify and Vercel, using each host&rsquo;s own documentation. On the heavy workload all three exceed a named limit. Measured CPU and memory then cleared Cloudflare&rsquo;s runtime rows, and a re-encode cleared its file-size row. The agreements decide eligibility: Vercel limits Hobby to non-commercial use.</p>
+<p class="card-metric">1,028,271&nbsp;B <span>the 28&nbsp;MiB asset re-encoded, 3.92% of Cloudflare&rsquo;s per-file ceiling</span></p>
+<p class="card-open"><b>Open question</b>Is Cloudflare&rsquo;s untested &ldquo;free and unlimited&rdquo; claim for static-asset egress true under real traffic? Nothing here was deployed.</p>
 </article>
 
 </div>
@@ -218,8 +230,8 @@
 <p class="open-question"><strong>Open question:</strong> Can first-frame conditioning get scene and camera control back (longer/motion-heavier clips, or scene-first then character)? Does the cloud reference-workflow arm (Runway Gen-4 / Act-Two, pending Captain-approved account) beat it on the same rubric? The offline face-embedding model is the one untested metric that tolerates pose and lighting by construction. Does it separate the arms where SSIM and HSV cannot?</p></li>
 <li><a href="money-with-ai.html">Making money with AI</a><p>The page prices three documented solo launches (TypingMind, Chatbase, Photo AI) against four checkout rails. One schema compares fees, refunds, disputes and time to cash, and it comes from platform documentation. The page includes operator receipts and a rejected-source log for income content that failed verification. It also labels founder-reported revenue as founder-reported.</p>
 <p class="open-question"><strong>Open question:</strong> Own-site Stripe is now the anchored rail on documented economics. Can a dated processor export from a live operator supply the firsthand conversion data still missing? Can Captain's own instrumented checkout supply it?</p></li>
-<li><a href="hosting.html">Web hosting</a><p>The page costs two named AI-content workloads against Cloudflare Pages + Workers, Netlify and Vercel. Every cost comes from each host&rsquo;s own documentation (<a href="hosting.html#derivation">first arithmetic</a>, <a href="hosting.html#heavy-workload">heavier workload</a>, <a href="hosting.html#agreements">agreements audit</a>, 2026-11-29). On the light workload (300 pages, 50,000 views, 60,000 LLM calls), the Cloudflare and Vercel free tiers cover it on volume. The Netlify credit-metered Free plan needs 703.5 of 300 credits ($9/month floor). On the image-heavy streaming workload (250,000 views, 693.7 GB egress, 28 MiB asset), <em>all three</em> exceed a named limit. Cloudflare exceeds the 25 MiB per-file ceiling, the 128 MB isolate memory and the 10 ms CPU. Vercel exceeds 100 GB transfer at 652.5%. Netlify exceeds 15,857 credits. R2 prices the oversized asset at $0.15/month for 20 GB stored and 200 GB egress. The binding agreements then decide eligibility. Vercel&rsquo;s Terms of Service &sect;4 limits Hobby to &ldquo;personal or non-commercial use&rdquo; (a quotation audit, not legal advice). The Cloudflare and Netlify agreements contain no commercial-use clause.</p>
-<p class="open-question"><strong>Open question:</strong> Do measured CPU time and peak memory for a real endpoint fit under the Cloudflare 10&nbsp;ms and 128&nbsp;MB limits? Or does per-request compute keep even the paid Workers plan out of reach?</p></li>
+<li><a href="hosting.html">Web hosting</a><p>The page costs two named AI-content workloads against Cloudflare Pages + Workers, Netlify and Vercel. Every cost comes from each host&rsquo;s own documentation (<a href="hosting.html#derivation">first arithmetic</a>, <a href="hosting.html#heavy-workload">heavier workload</a>, <a href="hosting.html#agreements">agreements audit</a>, 2026-11-29). On the light workload (300 pages, 50,000 views, 60,000 LLM calls), the Cloudflare and Vercel free tiers cover it on volume. The Netlify credit-metered Free plan needs 703.5 of 300 credits ($9/month floor). On the image-heavy streaming workload (250,000 views, 693.7 GB egress, 28 MiB asset), <em>all three</em> exceed a named limit. Cloudflare exceeds the 25 MiB per-file ceiling, the 128 MB isolate memory and the 10 ms CPU. Vercel exceeds 100 GB transfer at 652.5%. Netlify exceeds 15,857 credits. R2 prices the oversized asset at $0.15/month for 20 GB stored and 200 GB egress. The binding agreements then decide eligibility. Vercel&rsquo;s Terms of Service &sect;4 limits Hobby to &ldquo;personal or non-commercial use&rdquo; (a quotation audit, not legal advice). The Cloudflare and Netlify agreements contain no commercial-use clause. <em>Amended 2026-12-01:</em> the Cloudflare CPU, memory and 25&nbsp;MiB rows listed above are now measured or re-encoded clear (1.372&nbsp;ms p95, 98.34&nbsp;MB peak, 1,028,271&nbsp;B); only the untested static-egress claim remains.</p>
+<p class="open-question"><strong>Open question:</strong> Is Cloudflare&rsquo;s untested &ldquo;free and unlimited&rdquo; claim for static-asset egress true under real traffic? Nothing here was deployed. <em>Answered since this entry was written:</em> the measured CPU and memory rows (1.372&nbsp;ms p95, 98.34&nbsp;MB peak) and the 28&nbsp;MiB re-encode (1,028,271&nbsp;B, 3.92% of the ceiling) both cleared; see <a href="hosting.html#asset-ceiling">the encode ladder</a>.</p></li>
 <li><a href="affordable-local-inference.html">Affordable local inference</a><p>The page gives a US price snapshot and firsthand benchmarks for Mac, Strix Halo, multi-GPU CUDA, and Intel Arc. The $3,099 Bosgame M5 had the lowest price per GB among the complete systems checked.</p>
 <p class="open-question"><strong>Open question:</strong> Which is fastest and cheapest on the same model, quant, context and power budget?</p></li>
 <li><a href="llms.html">LLMs</a><p>This page checks OpenAI, Google and Anthropic plan terms, API rates and quotas against vendor sources. Eligible ChatGPT Pro API credits are separate from the signed-in Codex allowance.</p>
@@ -232,7 +244,7 @@
 </details>
 
 <footer class="colophon">
-<p>Site check, <time datetime="2026-11-30">30 November 2026</time>: 297 section ids are all unique. 549 same-page fragments and 238 local link targets resolve on disk. 203 source entries stand against 504 citation markers. No id is a duplicate.</p>
+<p>Site check, <time datetime="2026-12-03">3 December 2026</time>: 409 section ids are all unique. 651 same-page fragments, 20 cross-page section links and 267 local link targets resolve on disk. 217 source entries stand against 581 citation markers. No id is a duplicate and no marker points at a missing entry.</p>
 <p>Local only. Not published.</p>
 </footer>
 <!-- Operational note kept for the record, not shown on the page: on 29 November the host rebooted with the GPU back at its ~103 W power limit and vLLM initially cold, which blocked re-dispatched workers until the environment moved to hosted models. The tenth topic (web hosting) joined the index late that day, costed from three hosts' own pricing and limits pages. -->
